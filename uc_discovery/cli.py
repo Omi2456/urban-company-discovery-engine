@@ -207,6 +207,78 @@ def export():
     print(summary)
 
 
+@app.command("export-ai-cache")
+def export_ai_cache(path: Path = typer.Option(Path("public_data/ai_label_cache.json"))):
+    """Export successful AI labels with pseudonymous IDs only; no text or URLs."""
+    conn = connect()
+    cache = {"schema_version":1,"screening":[],"detailed":[]}
+    for table, target in (("screening_labels","screening"),("ai_labels","detailed")):
+        rows = conn.execute(
+            f"""SELECT e.id,e.source,e.language,a.provider,a.model,a.prompt_version,
+                       a.labels_json,a.screened_at AS labelled_at,a.error
+                FROM {table} a JOIN evidence e ON e.id=a.evidence_id
+                WHERE COALESCE(a.error,'')='' AND a.labels_json!='{{}}'"""
+        ).fetchall()
+        for row in rows:
+            try:
+                labels = json.loads(row["labels_json"])
+            except (TypeError,json.JSONDecodeError):
+                continue
+            cache[target].append({
+                "annotation_id":hashlib.sha256(row["id"].encode()).hexdigest()[:20],
+                "source":row["source"],"language":row["language"],
+                "provider":row["provider"],"model":row["model"],
+                "prompt_version":row["prompt_version"],"labels":labels,
+                "labelled_at":row["labelled_at"],
+            })
+    conn.close()
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_text(json.dumps(cache,ensure_ascii=False,indent=2),encoding="utf-8")
+    print({"screening_labels":len(cache["screening"]),
+           "detailed_labels":len(cache["detailed"]),
+           "pseudonymous_ids_only":True,"path":str(path)})
+
+
+@app.command("import-ai-cache")
+def import_ai_cache(path: Path = typer.Option(Path("public_data/ai_label_cache.json"))):
+    """Restore prior AI labels by pseudonymous ID after a fresh source collection."""
+    if not path.exists():
+        print({"imported_screening":0,"imported_detailed":0,"status":"cache_not_found"})
+        return
+    from .ai import SCREEN_PROMPT_VERSION
+    conn = connect()
+    id_map = {
+        hashlib.sha256(row["id"].encode()).hexdigest()[:20]:row["id"]
+        for row in conn.execute("SELECT id FROM evidence")
+    }
+    cache = json.loads(path.read_text(encoding="utf-8"))
+    imported_screening = imported_detailed = skipped = 0
+    for target, table, expected_prompt in (
+        ("screening","screening_labels",SCREEN_PROMPT_VERSION),
+        ("detailed","ai_labels",PROMPT_VERSION),
+    ):
+        for item in cache.get(target,[]):
+            evidence_id = id_map.get(item.get("annotation_id",""))
+            if not evidence_id or item.get("prompt_version") != expected_prompt:
+                skipped += 1
+                continue
+            labels_json = json.dumps(item.get("labels",{}),ensure_ascii=False)
+            conn.execute(
+                f"INSERT OR REPLACE INTO {table} VALUES (?,?,?,?,?,?,?)",
+                (evidence_id,item.get("provider","unknown"),item.get("model","unknown"),
+                 expected_prompt,labels_json,item.get("labelled_at") or "", ""),
+            )
+            if target == "screening":
+                imported_screening += 1
+            else:
+                imported_detailed += 1
+    conn.commit()
+    conn.close()
+    print({"imported_screening":imported_screening,
+           "imported_detailed":imported_detailed,"skipped":skipped,
+           "prompt_version_matched":True})
+
+
 @app.command("export-public")
 def export_public():
     """Export aggregate-only, privacy-conscious dashboard data."""
