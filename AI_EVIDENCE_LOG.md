@@ -5,8 +5,8 @@
 
 ## 1. Corpus provenance
 
-Latest completed collection workflow: [GitHub Actions run 48058365834](https://github.com/Omi2456/urban-company-discovery-engine/actions/runs/48058365834)  
-Commit: `5c7069fcd26d4db788fed67fd160ccacc53f4e07`  
+Latest completed collection workflow: [GitHub Actions run 48058790106](https://github.com/Omi2456/urban-company-discovery-engine/actions/runs/48058790106)  
+Commit: `7750d8516732f00d5a4a2c45bde5bed422abe672`  
 Collection timestamp: 8 December 2026, approximately 12:12 UTC.
 
 | Source | Raw records fetched/attempted | Inserted after deduplication | Excluded | Publication date range | Languages |
@@ -43,14 +43,18 @@ The prior unauthenticated Reddit RSS collector returned HTTP 404. Reddit discont
 
 ### Live AI results
 
-- Latest collection run 48058365834: AI was deliberately skipped to avoid consuming the exhausted quota. The public aggregate snapshot now reports the two-pass prompt versions but zero screening or detailed labels.
-- Earlier 20-record pilot: 0 successful labels; 20 failures due to Groq HTTP 429 token-per-day limit.
-- At the time of that pilot, GPT-OSS-20B daily token limit was 200,000 and reported usage was 199,337.
-- Successful first-pass screening: 0
-- Successful second-pass labels: 0
-- Schema issue rate and exact-quote validity: not measurable until a successful pilot completes
+- Latest successful two-pass pilot: workflow run `48058790106` using `qwen/qwen3.8-27b`.
+- Records screened in pass 1: 10.
+- Records selected for detailed pass 2: 1.
+- Successful detailed labels: 1; failed requests: 0.
+- Records with schema issues: 0.
+- Exact evidence quotes: 1 checked, 1 valid.
+- Detailed label stratum: `google_play|en` (one record only).
+- The single detailed record was labelled `provider_comparison` for journey stage and `price_transparency` for friction; category, first-hand status and brand context remained unknown/unclear. This is one exploratory output, not a validated insight.
+- Earlier 20-record pilot: 0 successful labels; 20 failures due to Groq HTTP 429 token-per-day limit on `openai/gpt-oss-20b`.
+- At the time of that earlier pilot, GPT-OSS-20B daily token limit was 200,000 and reported usage was 199,337.
 
-The 20 failed attempts are not model errors or classification disagreements; they are quota failures. They must not be counted as evaluated predictions. The current two-pass prompt has not yet been benchmarked against a successful model run.
+The earlier 20 failures were quota failures, not model errors or classification disagreements. The successful Qwen pilot demonstrates that the two-pass pipeline can run, but 10 screens and one detailed label are far too small for conclusions or model-accuracy claims. Human holdout evaluation remains pending.
 
 ## 4. Human-labelled golden set
 
