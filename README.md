@@ -12,7 +12,7 @@ See [`AI_EVIDENCE_LOG.md`](AI_EVIDENCE_LOG.md) for collection provenance, AI pil
 
 ## Method and evaluator traceability
 
-See [`docs/ENGINE_METHOD.md`](docs/ENGINE_METHOD.md) for a question-by-question mapping from the project brief to engine fields, unit of analysis, pipeline, quality gates and limitations. The AI schema uses a versioned prompt (`uc-discovery-v4`) and deterministic validation; results remain exploratory until independently human-validated.
+See [`docs/ENGINE_METHOD.md`](docs/ENGINE_METHOD.md) for a question-by-question mapping from the project brief to engine fields, unit of analysis, pipeline, quality gates and limitations. The AI pipeline uses a first-pass relevance screen (`uc-screen-v1`) followed by a detailed extractor (`uc-discovery-v5-two-pass`) for candidate records. Deterministic validation checks controlled labels and exact evidence quotes; results remain exploratory until independently human-validated.
 
 ## Architecture
 
@@ -85,7 +85,7 @@ The candidate file is source-balanced and split into development and holdout row
 
 `public_dashboard.py` reads only the aggregate file `public_data/public_insights.json`; it does not read the SQLite research database, show raw review text, or call an LLM on page load. Deploy this file as the Streamlit app entry point after the first aggregate snapshot has been published. Do **not** deploy `app.py` publicly: it is a local research browser that displays source text.
 
-## Responsible collection and interpretation
+## Security controls\n\nSee [`docs/SECURITY_CONTROLS.md`](docs/SECURITY_CONTROLS.md) for API-key handling, Reddit access restrictions, privacy boundaries, quota protection and evidence safeguards.\n\n## Responsible collection and interpretation
 
 - Only use publicly accessible sources and permitted endpoints/libraries.
 - Respect source terms, rate limits, quotas and robots rules. No login, paywall or CAPTCHA bypass; no logged-in UC account/app scraping.
