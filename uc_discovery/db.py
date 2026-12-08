@@ -39,6 +39,15 @@ CREATE TABLE IF NOT EXISTS collection_runs (
  status TEXT NOT NULL,
  notes TEXT DEFAULT ''
 );
+CREATE TABLE IF NOT EXISTS screening_labels (
+ evidence_id TEXT PRIMARY KEY REFERENCES evidence(id),
+ provider TEXT NOT NULL,
+ model TEXT NOT NULL,
+ prompt_version TEXT NOT NULL,
+ labels_json TEXT NOT NULL,
+ screened_at TEXT NOT NULL,
+ error TEXT DEFAULT ''
+);
 CREATE TABLE IF NOT EXISTS ai_labels (
  evidence_id TEXT PRIMARY KEY REFERENCES evidence(id),
  provider TEXT NOT NULL,
