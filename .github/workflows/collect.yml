@@ -15,6 +15,9 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/collect.yml"
+concurrency:
+  group: uc-public-evidence-collection
+  cancel-in-progress: true
 permissions:
   contents: write
   actions: write
