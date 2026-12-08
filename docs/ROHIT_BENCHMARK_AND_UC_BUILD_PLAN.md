@@ -64,9 +64,9 @@ Urban Company adaptation: deterministic workflow for structured home-service pla
 
 ## Urban Company build order
 
-1. Collect public Google Play, Apple RSS and permitted Reddit search evidence; preserve the source URL, publication date, language and source type.
+1. Collect Google Play, Apple public RSS and Reddit only through an already-approved OAuth Data API app; preserve source URL, publication date, language and source type. Reddit's public RSS was discontinued in November 2026 and new public API access requests closed on October 31, 2026.
 2. Audit a deterministic URL sample and report reachability separately from authorship/content validity.
-3. Run a bounded, source-language-stratified AI pilot. The current implementation is a conservative single-pass extractor with deterministic enum and exact-quote validation; it is not yet Rohit's full two-pass relevance/deep-extraction architecture.
+3. Run a bounded, source-language-stratified two-pass AI pilot. The implementation now has a separate first-pass screening table and a second-pass detailed extractor, with deterministic enum and exact-quote validation. The two-pass code is implemented and unit-tested; live AI results are still pending because the previous Groq pilot hit the daily token quota.
 4. Create a source-balanced human annotation candidate set with development and holdout splits. Freeze holdout labels before prompt changes and report per-field metrics.
 5. Publish aggregate-only JSON and a fast read-only dashboard. Keep raw source text and the research database private.
 6. Use primary interviews to test the candidate mechanisms and discover what public posts cannot reveal, especially silent satisfied customers and actual 90-day return behaviour.
@@ -74,9 +74,9 @@ Urban Company adaptation: deterministic workflow for structured home-service pla
 
 ## Current known limitations (8 Dec 2026)
 
-- The verified pre-expansion corpus was 2,066 Google Play reviews; this must not be conflated with the latest multi-source run until its artifact is inspected.
-- Google Play pagination, Apple RSS and Reddit public search are implemented. Apple RSS is limited; Reddit currently collects public posts, not comments.
-- The current classifier is one-pass, not a two-pass staged LLM pipeline. Its pilot is deliberately bounded and source/language stratified.
+- Latest verified collection run (8 Dec 2026, run 48057038720): 7,250 inserted records — 6,833 Google Play and 417 Apple App Store. Google Play fetched 10,213 records (6,740 English + 93 Hindi inserted); Apple feed returned 500 entries, 417 inserted. Reddit inserted 0 because Reddit retired public RSS and the workflow has no approved OAuth credentials configured.
+- Google Play pagination and Apple RSS collection are working. Reddit OAuth collection code is implemented but requires an already-approved Data API app and refresh token; unauthenticated collection is deliberately disabled. No Reddit comments or posts are currently in the verified corpus.
+- The current classifier code is two-pass and source/language stratified. Live classification has not yet succeeded: the previous 20-record GPT-OSS-20B pilot had 0 successful labels because the organisation had used 199,337 of its 200,000 daily tokens. The latest collection run skipped AI by design.
 - A public review is not a unique customer or booking. No public corpus result can calculate the brief's 90-day repeat-booking metric.
 - No human golden-set annotations, primary interviews, or MVP user tests are claimed complete until the corresponding records exist.
-- The public dashboard contains aggregates only; it is not yet a deployed Streamlit app until the deployment is configured and verified.
+- The public dashboard data snapshot is published and aggregate-only. The Streamlit app code exists, but deployment is not yet verified.
