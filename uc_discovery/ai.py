@@ -45,7 +45,9 @@ Coding rules:
 FALLBACKS = {"relevance": "uncertain", "first_hand": "unclear", "brand_context": "unclear",
              "category": "unknown", "journey_stage": "unknown",
              "planned_reactive_or_avoided": "unknown", "friction_theme": "unknown",
-             "repeat_evidence": "none", "confidence": "low"}
+             "repeat_evidence": "none", "confidence": "low",
+             "recommendation_source": "unknown", "household_context": "unknown",
+             "acquisition_channel": "unknown"}
 
 ENUMS = {
     "relevance": {"relevant", "irrelevant", "uncertain"},
