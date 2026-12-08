@@ -87,12 +87,19 @@ jobs:
           else
             echo "No independent human labels supplied yet; evaluation remains unavailable."
           fi
+      - name: Remove previous annotation-sample artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for ARTIFACT_ID in $(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" --jq '.artifacts[] | select(.name=="uc-golden-annotation-sample") | .id'); do
+            gh api --method DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID"
+          done
       - name: Upload PII-redacted annotation sample only
         uses: actions/upload-artifact@v4
         with:
           name: uc-golden-annotation-sample
           path: exports/golden_set_candidates.csv
-          retention-days: 7
+          retention-days: 1
       - name: Export aggregate-only public dashboard data
         run: |
           python -m uc_discovery.cli stats
