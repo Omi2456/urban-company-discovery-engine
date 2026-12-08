@@ -35,3 +35,6 @@ def test_golden_sample_is_source_balanced_and_reproducible(tmp_path, monkeypatch
     assert sum(row["source"] == "reddit" for row in rows) == 4
     assert {row["split"] for row in rows} == {"development", "holdout"}
     assert all(row["annotator_code"] == "" for row in rows)
+    assert all(len(row["annotation_id"]) == 20 for row in rows)
+    assert "evidence_id" not in rows[0]
+    assert "source_url" not in rows[0]
