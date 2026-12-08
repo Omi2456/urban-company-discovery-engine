@@ -1,3 +1,5 @@
+import csv
+import hashlib
 import json
 from pathlib import Path
 import typer
@@ -76,6 +78,56 @@ def collect_reddit_cmd(
 @app.command()
 def audit_urls(sample_per_source: int = typer.Option(10, min=1, max=100)):
     print(json.dumps(audit_source_urls(sample_per_source), indent=2))
+
+
+@app.command("sample-golden")
+def sample_golden(
+    count: int = typer.Option(40, min=10, max=200),
+    seed: str = typer.Option("20261208"),
+):
+    """Create a source-balanced, deterministic human-annotation candidate sample."""
+    conn = connect()
+    sources = [r[0] for r in conn.execute("SELECT DISTINCT source FROM evidence ORDER BY source")]
+    pools = {}
+    for source in sources:
+        pools[source] = conn.execute(
+            "SELECT id,source,source_type,source_url,published_at,rating,title,text FROM evidence WHERE source=?",
+            (source,),
+        ).fetchall()
+        pools[source] = sorted(
+            pools[source],
+            key=lambda row: hashlib.sha256(f"{seed}:{row['id']}".encode()).hexdigest(),
+        )
+    selected = []
+    cursor = 0
+    while len(selected) < count:
+        added = False
+        for source in sources:
+            if cursor < len(pools[source]) and len(selected) < count:
+                selected.append(pools[source][cursor])
+                added = True
+        if not added:
+            break
+        cursor += 1
+    conn.close()
+    EXPORT_DIR.mkdir(parents=True, exist_ok=True)
+    path = EXPORT_DIR / "golden_set_candidates.csv"
+    fields = ["split","evidence_id","source","source_type","source_url","published_at",
+              "rating","title","text","annotator_code","relevance","first_hand",
+              "brand_context","category","city","journey_stage","friction_theme",
+              "repeat_evidence","planned_reactive_or_avoided","evidence_quote","notes"]
+    with path.open("w",encoding="utf-8-sig",newline="") as handle:
+        writer = csv.DictWriter(handle,fieldnames=fields)
+        writer.writeheader()
+        for index,row in enumerate(selected):
+            record=dict(row)
+            record["split"]="development" if index % 2 == 0 else "holdout"
+            record.update({key:"" for key in fields if key not in record})
+            writer.writerow(record)
+    print({"candidate_records":len(selected),"source_counts":{s:sum(r["source"]==s for r in selected) for s in sources},
+           "development":sum(i%2==0 for i in range(len(selected))),
+           "holdout":sum(i%2==1 for i in range(len(selected))),"path":str(path),
+           "warning":"Human labels must be completed independently; AI predictions are intentionally omitted."})
 
 
 @app.command()
