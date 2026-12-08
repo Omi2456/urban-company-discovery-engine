@@ -53,6 +53,7 @@ def audit_source_urls(sample_per_source: int = 10, timeout: int = 15) -> dict:
                     })
                     response.close()
                 except requests.RequestException as exc:
+                    result["audit_status"] = "network_error"
                     result["error"] = str(exc)[:300]
             else:
                 result["audit_status"] = "invalid_host"
