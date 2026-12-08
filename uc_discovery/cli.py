@@ -148,8 +148,14 @@ def analyse(
 
 @app.command("import-human-labels")
 def import_human_labels(path: Path):
-    """Import independently completed human annotations from a CSV."""
+    """Import independently completed annotations using pseudonymous sample IDs."""
     from .evaluation import add_human_label
+    conn = connect()
+    id_map = {
+        hashlib.sha256(row["id"].encode()).hexdigest()[:20]: row["id"]
+        for row in conn.execute("SELECT id FROM evidence")
+    }
+    conn.close()
     label_fields = ["relevance","first_hand","brand_context","category","city",
                     "journey_stage","friction_theme","repeat_evidence",
                     "planned_reactive_or_avoided","evidence_quote"]
@@ -157,6 +163,9 @@ def import_human_labels(path: Path):
     with path.open(encoding="utf-8-sig", newline="") as handle:
         for row in csv.DictReader(handle):
             evidence_id = (row.get("evidence_id") or "").strip()
+            if not evidence_id:
+                annotation_id = (row.get("annotation_id") or "").strip()
+                evidence_id = id_map.get(annotation_id, "")
             annotator = (row.get("annotator_code") or "").strip()
             if not evidence_id or not annotator:
                 skipped += 1
