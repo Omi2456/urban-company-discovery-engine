@@ -1,10 +1,11 @@
 {
-  "generated_at": "2026-12-08T12:34:16.190734+00:00",
+  "generated_at": "2026-12-08T12:37:39.186212+00:00",
   "corpus": {
-    "records": 7250,
+    "records": 7266,
     "by_source": {
       "apple_app_store": 417,
-      "google_play": 6833
+      "google_play": 6833,
+      "reddit": 16
     },
     "source_coverage": [
       {
@@ -33,6 +34,19 @@
           "en": 6740,
           "hi": 93
         }
+      },
+      {
+        "source": "reddit",
+        "records": 16,
+        "first_published": "2024-04-02",
+        "last_published": "2026-12-08",
+        "records_with_rating": 16,
+        "source_types": {
+          "manual_public_search_excerpt": 16
+        },
+        "languages": {
+          "en": 16
+        }
       }
     ]
   },
@@ -40,15 +54,9 @@
     "screening": {
       "successfully_screened": 0,
       "candidate_records": 0,
-      "failed": 1,
+      "failed": 0,
       "prompt_version": "uc-screen-v1",
-      "by_source_language": {
-        "apple_app_store|unknown": {
-          "screened": 0,
-          "candidates": 0,
-          "failed": 1
-        }
-      }
+      "by_source_language": {}
     },
     "successfully_labelled": 0,
     "labelled_by_source_language": {},
@@ -183,9 +191,10 @@
     }
   },
   "source_url_audit": {
-    "sampled_records": 20,
+    "sampled_records": 30,
     "counts": {
-      "reachable": 20
+      "reachable": 20,
+      "unreachable": 10
     },
     "by_source": {
       "apple_app_store": {
@@ -193,6 +202,9 @@
       },
       "google_play": {
         "reachable": 10
+      },
+      "reddit": {
+        "unreachable": 10
       }
     }
   },
@@ -201,7 +213,6 @@
     "Public complaints and praise do not establish whether a customer booked again within 90 days.",
     "AI labels are exploratory until checked against an independently human-labelled holdout set.",
     "URL reachability does not prove authorship or continued visibility of source content.",
-    "Counts describe collected public records, not unique Urban Company customers or bookings.",
-    "Reddit is not represented in this snapshot: public RSS was discontinued in November 2026; collection requires an already-approved OAuth Data API app."
+    "Counts describe collected public records, not unique Urban Company customers or bookings."
   ]
 }
