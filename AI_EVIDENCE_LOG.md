@@ -5,8 +5,8 @@
 
 ## 1. Corpus provenance
 
-Latest completed collection workflow: [GitHub Actions run 48058790106](https://github.com/Omi2456/urban-company-discovery-engine/actions/runs/48058790106)  
-Commit: `7750d8516732f00d5a4a2c45bde5bed422abe672`  
+Latest completed collection workflow: [GitHub Actions run 48061336950](https://github.com/Omi2456/urban-company-discovery-engine/actions/runs/48061336950)  
+Commit: `615012d1da54d6cceb99a0987ab9539868240d43`  
 Collection timestamp: 8 December 2026, approximately 12:12 UTC.
 
 | Source | Raw records fetched/attempted | Inserted after deduplication | Excluded | Publication date range | Languages |
