@@ -10,9 +10,6 @@ from .config import DB_PATH, EXPORT_DIR
 from .evaluation import evaluate
 from .ai import analyse_pending
 from .quality import audit_source_urls
-from .collectors.playstore import collect as collect_playstore
-from .collectors.apple import collect as collect_apple
-from .collectors.reddit import collect as collect_reddit
 
 app = typer.Typer(no_args_is_help=True, help="Urban Company evidence-first discovery pipeline")
 
@@ -48,6 +45,7 @@ def collect_playstore_cmd(
     lang: str = "en",
     country: str = "in",
 ):
+    from .collectors.playstore import collect as collect_playstore
     rows = collect_playstore(app_id, country, count, lang)
     print(ingest_records(rows))
     print(f"Fetched {len(rows)} reviews for language={lang}. Pagination stops when the source returns no next page.")
@@ -59,6 +57,7 @@ def collect_appstore_cmd(
     country: str = "in",
     page: int = typer.Option(1, min=1, max=10),
 ):
+    from .collectors.apple import collect as collect_apple
     rows = collect_apple(app_id, country, page)
     print(ingest_records(rows))
     print(f"Fetched {len(rows)} public RSS reviews. Feed availability and pagination are limited.")
@@ -70,6 +69,7 @@ def collect_reddit_cmd(
     query: str = typer.Option(..., help="Search phrase"),
     count: int = typer.Option(300, min=1, max=1000),
 ):
+    from .collectors.reddit import collect as collect_reddit
     rows = collect_reddit(subreddit, query, count)
     print(ingest_records(rows))
     print(f"Fetched {len(rows)} public posts from r/{subreddit}; Reddit may restrict unauthenticated access.")
