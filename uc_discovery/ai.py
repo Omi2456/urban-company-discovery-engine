@@ -195,7 +195,8 @@ def analyse_pending(limit: int = 50, pause_seconds: float = 2.1, retry_failed: b
     ) for source,language in keys if any(
         row["source"] == source and (row["language"] or "unknown") == language for row in rows
     )}
-    done = failed = quote_invalid = schema_invalid = 0\n    rate_limited = False
+    done = failed = quote_invalid = schema_invalid = 0
+    rate_limited = False
     for row in rows:
         try:
             labels = classify(row["text"])
