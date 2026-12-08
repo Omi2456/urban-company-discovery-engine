@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T12:25:35.213228+00:00",
+  "generated_at": "2026-12-08T12:30:45.845628+00:00",
   "corpus": {
     "records": 7250,
     "by_source": {
@@ -41,7 +41,8 @@
       "successfully_screened": 0,
       "candidate_records": 0,
       "failed": 0,
-      "prompt_version": "uc-screen-v1"
+      "prompt_version": "uc-screen-v1",
+      "by_source_language": {}
     },
     "successfully_labelled": 0,
     "labelled_by_source_language": {},
