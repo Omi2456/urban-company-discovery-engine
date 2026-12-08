@@ -194,6 +194,7 @@
     "Public complaints and praise do not establish whether a customer booked again within 90 days.",
     "AI labels are exploratory until checked against an independently human-labelled holdout set.",
     "URL reachability does not prove authorship or continued visibility of source content.",
-    "Counts describe collected public records, not unique Urban Company customers or bookings."
+    "Counts describe collected public records, not unique Urban Company customers or bookings.",
+    "Reddit is not represented in this snapshot: public RSS was discontinued in November 2026; collection requires an already-approved OAuth Data API app."
   ]
 }
