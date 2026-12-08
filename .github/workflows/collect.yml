@@ -29,13 +29,27 @@ jobs:
           python-version: "3.11"
           cache: pip
       - run: pip install -e ".[collectors,ai]"
-      - name: Collect public Play Store reviews
+      - name: Initialise evidence database
+        run: python -m uc_discovery.cli init
+      - name: Collect public Google Play reviews
         run: |
-          python -m uc_discovery.cli init
           COUNT="${{ inputs.playstore_count || '3000' }}"
           python -m uc_discovery.cli collect-playstore --app-id com.urbanclap.urbanclap --count "$COUNT" --lang en --country in
           python -m uc_discovery.cli collect-playstore --app-id com.urbanclap.urbanclap --count "$COUNT" --lang hi --country in
-      - name: Run AI analysis when Groq credentials are configured
+      - name: Collect public Apple App Store reviews
+        continue-on-error: true
+        run: |
+          for PAGE in 1 2 3 4 5 6 7 8 9 10; do
+            python -m uc_discovery.cli collect-appstore --app-id 1032480595 --country in --page "$PAGE" || break
+          done
+      - name: Collect public Reddit discussions
+        continue-on-error: true
+        run: |
+          python -m uc_discovery.cli collect-reddit --subreddit mumbai --query '"Urban Company"' --count 100 || true
+          python -m uc_discovery.cli collect-reddit --subreddit india --query '"Urban Company"' --count 100 || true
+          python -m uc_discovery.cli collect-reddit --subreddit pune --query '"Urban Company"' --count 100 || true
+          python -m uc_discovery.cli collect-reddit --subreddit bangalore --query '"Urban Company"' --count 100 || true
+      - name: Run small AI pilot when Groq credentials are configured
         env:
           AI_PROVIDER: groq
           AI_BASE_URL: https://api.groq.com/openai/v1
