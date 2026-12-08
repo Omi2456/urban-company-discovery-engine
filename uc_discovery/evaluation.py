@@ -3,7 +3,8 @@ from collections import Counter
 from .db import connect
 
 FIELDS = ["relevance", "first_hand", "brand_context", "category", "journey_stage",
-          "friction_theme", "repeat_evidence", "planned_reactive_or_avoided"]
+          "friction_theme", "repeat_evidence", "planned_reactive_or_avoided",
+          "recommendation_source", "household_context", "acquisition_channel"]
 UNKNOWN = {"", "unknown", "unclear", "not_stated", "none", "null"}
 
 
@@ -44,12 +45,14 @@ def _field_metrics(pairs):
     }
 
 
-def evaluate(db_path=None) -> dict:
+def evaluate(db_path=None, split: str | None = None) -> dict:
     conn = connect(db_path)
     rows = conn.execute("""SELECT h.evidence_id,h.labels_json AS human,a.labels_json AS ai
       FROM human_labels h JOIN ai_labels a ON a.evidence_id=h.evidence_id
       WHERE COALESCE(a.error,'') = '' AND a.labels_json != '{}'""").fetchall()
-    report = {"matched_items": len(rows), "fields": {}}
+    if split:
+        rows = [row for row in rows if json.loads(row["human"]).get("__split") == split]
+    report = {"matched_items": len(rows), "split": split or "all_annotated_rows", "fields": {}}
     for field in FIELDS:
         pairs = []
         excluded_unknown = 0
