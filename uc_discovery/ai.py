@@ -305,6 +305,8 @@ def analyse_pending(limit: int = 50, pause_seconds: float = 2.1, retry_failed: b
             continue
 
         candidate_count += 1
+        # Space the two model calls to stay within per-minute token/request limits.
+        time.sleep(max(0, pause_seconds))
         try:
             labels = classify(row["text"])
             labels, invalid_fields = validate_labels(labels, row["text"])
