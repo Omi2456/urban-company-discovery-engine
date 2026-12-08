@@ -234,7 +234,6 @@ def export_public():
         """SELECT a.labels_json,e.source,e.language FROM ai_labels a
            JOIN evidence e ON e.id=a.evidence_id
            WHERE COALESCE(a.error,'')='' AND a.labels_json!='{}'""").fetchall()
-    screen_rows = conn.execute("SELECT labels_json,error FROM screening_labels").fetchall()
     screened_success = 0
     screened_candidates = 0
     screened_failed = 0
