@@ -1,0 +1,37 @@
+categories:
+  - AC repair and servicing
+  - appliance repair
+  - cleaning
+  - beauty and grooming
+  - plumbing
+  - electrical
+  - pest control
+  - painting
+  - carpentry and handyman
+  - bathroom and kitchen
+  - other
+journey_stages:
+  - need_recognition
+  - information_search
+  - provider_comparison
+  - booking_decision
+  - service_delivery
+  - payment
+  - issue_resolution
+  - post_service
+  - repeat_consideration
+  - unknown
+themes:
+  - trust_and_safety
+  - professional_quality
+  - reliability_and_punctuality
+  - price_transparency
+  - scope_and_expectation_mismatch
+  - convenience_and_effort
+  - availability_and_matching
+  - customer_support_and_recovery
+  - platform_usability
+  - alternatives_and_off_platform
+  - recurring_need_and_reminders
+  - household_planning
+  - other
