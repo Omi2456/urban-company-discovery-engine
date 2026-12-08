@@ -22,11 +22,11 @@ One collected public source record (for example, one app review or one Reddit po
 1. Public-source collection with original URLs and source metadata.
 2. Normalisation, minimum-text filtering, stable identifiers and content-hash deduplication.
 3. Deterministic URL host/reachability audit on a fixed sample.
-4. Conservative AI extraction using a versioned prompt and controlled enums.
+4. Two-pass AI analysis: first-pass relevance/first-hand/brand-context screening, then detailed extraction for candidate records using a versioned prompt and controlled enums.
 5. Deterministic output validation: enum fallbacks, exact quote substring check and 25-word quote cap.
 6. Source-balanced human annotation candidates with separate development and holdout splits.
 7. Per-field agreement, macro precision/recall/F1 and confusion matrices against human labels.
-8. Aggregate-only JSON snapshot for the read-only dashboard; raw review text remains in the private artifact.
+8. Aggregate-only JSON snapshot for the read-only dashboard. Raw review text and the research database are not uploaded as public workflow artifacts or committed to the public repository.
 
 ## Quality gates before an insight is promoted
 - Evidence is relevant to Urban Company or clearly tagged as general-market/competitor context.
@@ -39,7 +39,7 @@ One collected public source record (for example, one app review or one Reddit po
 - A single public post or a high-frequency complaint is never described as a population-level insight.
 
 ## Bias and limitations
-Public app reviews skew toward people motivated to leave feedback. Reddit search results depend on query and subreddit coverage and may omit deleted/private/locked discussions. The Apple RSS feed is limited. The current Reddit collector collects posts, not comments. Public sources over-represent strong experiences and do not reveal silent satisfied customers or the true denominator of completed bookings. The source audit verifies URL reachability only. AI output is a hypothesis until independently checked by humans.
+Public app reviews skew toward people motivated to leave feedback. Reddit's public RSS feeds were discontinued in November 2026. The current collector requires an already-approved OAuth Data API app and collects public posts only; if approved credentials are unavailable, Reddit is explicitly skipped. The Apple RSS feed is limited. Public sources over-represent strong experiences and do not reveal silent satisfied customers or the true denominator of completed bookings. The source audit verifies URL reachability only. AI output is a hypothesis until independently checked by humans.
 
 ## How to report
 Always show raw records by source, date coverage, language, AI-labelled count, URL-audit sample and result, human-labelled count, holdout n, field-level scores, quote-validation rate, known failure examples and unknown rates. Separate collection volume from relevant first-hand UC evidence. Do not claim a 90-day retention rate from this corpus.
