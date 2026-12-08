@@ -1,6 +1,7 @@
 import csv
 import hashlib
 import json
+import os
 from pathlib import Path
 import typer
 from rich import print
@@ -363,6 +364,29 @@ def export_public():
     holdout_evaluation = evaluate(split="holdout")
     audit_path = EXPORT_DIR / "source_url_audit.json"
     audit = json.loads(audit_path.read_text(encoding="utf-8")) if audit_path.exists() else {}
+    public_snapshot_path = Path("public_data/public_insights.json")
+    historical_ai_pilots = []
+    if public_snapshot_path.exists():
+        try:
+            previous_snapshot = json.loads(public_snapshot_path.read_text(encoding="utf-8"))
+            historical_ai_pilots = previous_snapshot.get("historical_ai_pilots", [])
+        except (OSError, json.JSONDecodeError):
+            historical_ai_pilots = []
+    current_run_id = os.getenv("GITHUB_RUN_ID", "")
+    if screened_success or screened_failed or len(ai_rows):
+        if not any(str(item.get("run_id","")) == current_run_id and current_run_id
+                   for item in historical_ai_pilots):
+            historical_ai_pilots.append({
+                "run_id": current_run_id or None,
+                "generated_at": datetime.now(timezone.utc).isoformat(),
+                "model": AI_MODEL,
+                "screened": screened_success,
+                "candidates": screened_candidates,
+                "screening_failures": screened_failed,
+                "detailed_labels": len(ai_rows),
+                "schema_issue_records": schema_issue_records,
+                "exact_quote_checks": {"checked": quote_total, "valid": quote_valid},
+            })
     limitations = [
         "Public reviews and forum posts are self-selected and are not representative of all customers.",
         "Public complaints and praise do not establish whether a customer booked again within 90 days.",
@@ -370,14 +394,19 @@ def export_public():
         "URL reachability does not prove authorship or continued visibility of source content.",
         "Counts describe collected public records, not unique Urban Company customers or bookings.",
     ]
-    if sources.get("reddit", 0) == 0:
+    if sources.get("reddit", 0) > 0:
+        limitations.append(
+            "Reddit includes a small manually curated public search-index excerpt sample, not a full automated post/comment corpus."
+        )
+    else:
         limitations.append(
             "Reddit is not represented in this snapshot: public RSS was discontinued in November 2026; "
-            "collection requires an already-approved OAuth Data API app."
+            "automated collection requires an already-approved OAuth Data API app."
         )
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "corpus": {"records": total, "by_source": sources, "source_coverage": coverage},
+        "historical_ai_pilots": historical_ai_pilots,
         "ai_pilot": {
             "screening": {
                 "successfully_screened": screened_success,
