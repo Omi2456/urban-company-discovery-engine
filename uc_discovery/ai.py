@@ -72,6 +72,8 @@ def validate_labels(labels: dict, source_text: str) -> tuple[dict, list[str]]:
     invalid = []
     for field, allowed in ENUMS.items():
         value = cleaned.get(field)
+        if not isinstance(value, str):
+            value = None
         if field == "category" and isinstance(value, str):
             match = next((item for item in allowed if item.lower() == value.strip().lower()), None)
             value = match
