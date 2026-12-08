@@ -37,7 +37,7 @@ def collect(subreddit: str, query: str, limit: int = 100, sort: str = "new",
     params = urlencode({"q": query, "restrict_sr": "1", "sort": sort, "t": "all"})
     url = f"{BASE}/r/{subreddit}/search.rss?{params}"
     headers = {
-        "User-Agent": "UC-Discovery-Research/1.0 (public product research; contact: research@example.invalid)",
+        "User-Agent": "UC-Discovery-Research/1.0 (public product research)",
         "Accept": "application/atom+xml, application/rss+xml, application/xml, text/xml",
     }
     response = client.get(url, headers=headers, timeout=30)
