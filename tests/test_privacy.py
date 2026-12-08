@@ -17,3 +17,15 @@ def test_redact_pii_masks_long_numeric_identifiers():
     redacted = redact_pii("Reference number 123456789012")
     assert "123456789012" not in redacted
     assert "[ID_NUMBER]" in redacted
+
+
+
+def test_redact_pii_masks_names_in_common_contexts():
+    redacted = redact_pii(
+        "Complaint against Rishabh Kumar. I spoke to Rashid Mulani. "
+        "Urban Company customer service."
+    )
+    assert "Rishabh Kumar" not in redacted
+    assert "Rashid Mulani" not in redacted
+    assert "Urban Company" in redacted
+    assert redacted.count("[PERSON]") == 2
