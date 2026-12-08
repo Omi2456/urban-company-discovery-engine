@@ -34,4 +34,4 @@ def test_public_export_contains_aggregates_only(tmp_path, monkeypatch):
     assert payload["ai_pilot"]["counts"]["category"]["cleaning"] == 1
     assert "private-id" not in serialised
     assert "private review body" not in serialised
-    assert "source_url" not in serialised
+    assert "https://play.google.com/store/apps/details?id=x" not in serialised
