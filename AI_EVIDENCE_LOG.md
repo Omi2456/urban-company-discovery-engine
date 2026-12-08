@@ -5,8 +5,8 @@
 
 ## 1. Corpus provenance
 
-Latest completed collection workflow: [GitHub Actions run 48061336950](https://github.com/Omi2456/urban-company-discovery-engine/actions/runs/48061336950)  
-Commit: `615012d1da54d6cceb99a0987ab9539868240d43`
+Latest completed collection workflow: [GitHub Actions run 48062109346](https://github.com/Omi2456/urban-company-discovery-engine/actions/runs/48062109346)  
+Commit: `f4025ab807d3a4bb38181c5f1ccaeb0e994289f1`
 
 | Source | Raw records fetched/attempted | Inserted after deduplication | Excluded | Publication date range | Languages |
 |---|---:|---:|---:|---|---|
@@ -25,7 +25,7 @@ To include a transparent third-source signal without bypassing access controls, 
 
 ## 2. Collection and URL quality
 
-- Latest workflow run: `48061336950`
+- Latest workflow run: `48062109346`
 - URL audit sample: 30 records (10 Google Play, 10 Apple App Store, 10 Reddit)
 - Google Play and Apple: 20/20 reachable
 - Reddit: 10/10 returned HTTP 403 to the GitHub runner (access restricted, not classified as broken links)
@@ -65,7 +65,7 @@ The successful 10-record pilot proves the two-pass path can run, but one detaile
 - Blind holdout candidates: 20
 - Independently human-labelled records: 0
 - Human annotators: pending
-- Artifact: `uc-golden-annotation-sample` from run `48061336950`; best-effort PII redaction, pseudonymous IDs, no source URLs or author metadata
+- Artifact: `uc-golden-annotation-sample` from run `48062109346`; best-effort PII redaction, pseudonymous IDs, no source URLs or author metadata
 
 The candidate sample is a deterministic, source-balanced convenience sample, not a statistically representative sample. Human labels must be completed without viewing AI predictions. If only one annotator is available, report single-annotator labels and do not claim inter-annotator agreement.
 
