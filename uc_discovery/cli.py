@@ -134,7 +134,7 @@ def sample_golden(
 @app.command()
 def analyse(
     limit: int = typer.Option(50, min=1, max=3000),
-    retry_failed: bool = typer.Option(False, help="Retry previously failed records, excluding known 429 quota failures."),
+    retry_failed: bool = typer.Option(False, help="Explicitly retry failed records after checking provider quota."),
 ):
     print(analyse_pending(limit, pause_seconds=2.1, retry_failed=retry_failed))
 
