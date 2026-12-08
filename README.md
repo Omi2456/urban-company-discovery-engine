@@ -1,71 +1,81 @@
 # Urban Company Discovery Engine
 
-An evidence-first research pipeline for analysing public conversations about Urban Company and the wider Indian home-services market.
+An evidence-first discovery pipeline for public conversations about Urban Company and the wider Indian home-services market.
 
-## Project status
+## Honest project status
 
-This repository is being built for the NextLeap Product Manager Fellowship graduation project. The system is designed to make its collection coverage, exclusions, AI labels, evaluation results and source evidence inspectable.
-
-**Important:** the repository starts with an empty evidence corpus. No collection volume, model accuracy, customer finding or interview result is claimed until it has actually been collected and evaluated.
+This repository contains collection and analysis code. **No real corpus volume, AI accuracy, customer insight, or user research result is claimed until a collection/evaluation run has completed.** Synthetic examples are not evidence.
 
 ## Architecture
 
-1. **Collect** permitted public data from configured sources (Google Play, Apple App Store, Reddit/public forums, YouTube when an API key is configured, and public company disclosures).
-2. **Normalise** records into a common schema, remove duplicates and retain source URLs and collection metadata.
-3. **Filter** for relevant first-hand home-service experiences without silently discarding excluded records.
-4. **Analyse** records with a configurable AI provider. Model output is stored separately from source text and includes model/prompt metadata.
-5. **Validate** evidence spans and exact quotes deterministically; compare model labels with a human-labelled golden set.
-6. **Export** aggregate findings and evidence records for the public dashboard.
-
-The collection/analysis pipeline runs separately from the dashboard. The dashboard must never need private API keys to display already-exported evidence.
+1. Collect public Google Play reviews with continuation-token pagination; optionally collect public Reddit search results and Apple's public review RSS feed.
+2. Normalise and deduplicate records while preserving source URL, date, rating, language and source metadata. Do not retain reviewer usernames.
+3. Run relevance and journey analysis with a configurable OpenAI-compatible model (Groq supported).
+4. Validate exact evidence quotes and compare predictions against a human-labelled golden set and blind holdout.
+5. Export precomputed JSON and aggregates for a fast read-only research dashboard. The public dashboard should not collect data or call an LLM at page load.
 
 ## Quick start
 
-Requirements: Python 3.11+
+Python 3.11+:
 
 ```bash
 python -m venv .venv
 # Windows: .venv\\Scripts\\activate
 # macOS/Linux: source .venv/bin/activate
-pip install -e ".[dev]"
+pip install -e ".[collectors,ai,dev]"
 cp .env.example .env
 python -m uc_discovery.cli init
-python -m uc_discovery.cli stats
 ```
 
-Optional integrations are configured through environment variables. Do not commit secrets.
+## Collection
 
-## Commands
+Urban Company India Play Store package used by the workflow: `com.urbanclap.urbanclap`.
 
 ```bash
-python -m uc_discovery.cli init
-python -m uc_discovery.cli import-csv data/sample_evidence.csv
-python -m uc_discovery.cli collect-playstore --help
-python -m uc_discovery.cli analyse --help
-python -m uc_discovery.cli evaluate --help
-python -m uc_discovery.cli export
+python -m uc_discovery.cli collect-playstore --app-id com.urbanclap.urbanclap --count 3000 --lang en --country in
+python -m uc_discovery.cli collect-playstore --app-id com.urbanclap.urbanclap --count 3000 --lang hi --country in
+python -m uc_discovery.cli collect-reddit --subreddit india --query "Urban Company" --count 100
 python -m uc_discovery.cli stats
 ```
 
-Some collectors require network access and may be limited by source availability, terms, rate limits or API quotas. Each run records attempted, fetched, unique, excluded and failed counts. A missing source/API key is reported as skipped, not as zero customer demand.
+Play Store count is a per-language maximum, not a guarantee. Pagination may end early. Reddit's unauthenticated public endpoint may return 403/429 or limited results; the collector stops rather than bypassing restrictions. Expand to relevant subreddits only after checking actual availability and relevance. Apple RSS is optional and limited.
 
-## Responsible collection
+### GitHub Actions collection
 
-- Only collect publicly accessible material through permitted endpoints/libraries.
-- Respect source terms, robots rules, rate limits and API quotas. No login bypass, paywall bypass, CAPTCHA bypass or scraping of private Urban Company account/app surfaces.
-- Do not store reviewer usernames, phone numbers, email addresses, addresses or other unnecessary personal data.
-- Keep source URLs, dates, source type and short evidence excerpts so claims can be audited.
-- Treat public reviews as a biased sample, not a representative estimate of all customers.
-- Never infer a 90-day repeat booking unless the evidence explicitly supports it.
+Open **Actions → Collect public evidence → Run workflow**. The workflow collects English and Hindi Play Store reviews and uploads a short-lived private artifact. AI analysis is optional. To enable it, add repository secret `GROQ_API_KEY` and repository variable `GROQ_MODEL` (use a model currently enabled in your Groq account), then select `run_ai=true`. Never place the key in source code, commit history, or chat. The workflow artifact is private to repository collaborators and expires after seven days.
 
-## AI and evaluation
+## AI configuration
 
-AI labels are hypotheses, not ground truth. The project includes a human annotation template and evaluation scripts. Report sample sizes, per-field performance, failure cases and corrections. Do not present assistant-generated labels as independent human validation.
+```bash
+AI_PROVIDER=groq
+AI_BASE_URL=https://api.groq.com/openai/v1
+AI_API_KEY=your_key_in_environment_only
+AI_MODEL=your_enabled_groq_model
+```
 
-## Data policy
+The model is a labelling assistant, not ground truth. Preserve unknown/not-stated values. Do not infer 90-day repeat behaviour from a review. Exact quotes must be substrings of source text. Record prompt/model version and report errors and per-field evaluation.
 
-The repository contains code, schemas, documentation and synthetic examples only. Add collected data locally or through approved workflows; do not commit bulk copyrighted review text or personal data. Publish aggregate statistics and minimal evidence excerpts with links where appropriate.
+## Evaluation protocol
+
+- Build a human-labelled sample before looking at model predictions (target at least 20 records; 30 is preferable if time permits).
+- Keep a separate blind holdout; never tune prompts on it.
+- Report sample size and per-field agreement/precision/recall/F1 where meaningful.
+- Include disagreements, rejected AI labels, quote failures and examples of uncertainty.
+- Do not call an AI-generated label "human validated". A second model is not an independent human annotator.
+
+## Responsible collection and interpretation
+
+- Only use publicly accessible sources and permitted endpoints/libraries.
+- Respect source terms, rate limits, quotas and robots rules. No login, paywall or CAPTCHA bypass; no logged-in UC account/app scraping.
+- Do not collect usernames, phone numbers, email addresses, home addresses or other unnecessary personal data.
+- Public reviews over-represent people motivated to post and cannot establish population-level repeat rates. Silence is not evidence of non-repeat.
+- Do not infer customer identity, household details, city or repeat booking unless explicitly supported.
+- Keep collection volumes by source, date range, language, query and exclusions visible.
+
+## Repository contents
+
+Code, schemas, annotation guidance and synthetic examples only. Bulk copyrighted review text should not be committed to the public repository. Publish aggregate findings and minimal auditable excerpts with source links where appropriate.
 
 ## License
 
-Code: MIT. Third-party source content remains subject to its original terms and rights.
+Code: MIT. Third-party source content remains subject to original terms and rights.
