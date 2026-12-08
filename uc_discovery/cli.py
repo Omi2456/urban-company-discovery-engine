@@ -120,7 +120,8 @@ def sample_golden(
         writer = csv.DictWriter(handle,fieldnames=fields)
         writer.writeheader()
         for index,row in enumerate(selected):
-            record=dict(row)
+            record={key: row[key] for key in ("source","source_type","source_url","published_at","rating","title","text")}
+            record["evidence_id"]=row["id"]
             record["split"]="development" if index % 2 == 0 else "holdout"
             record.update({key:"" for key in fields if key not in record})
             writer.writerow(record)
