@@ -64,18 +64,19 @@ Urban Company adaptation: deterministic workflow for structured home-service pla
 
 ## Urban Company build order
 
-1. Finish the bounded 50-record AI pilot and inspect raw outputs.
-2. Verify source URLs on a sample; report reachable, redirected, unavailable and malformed separately.
-3. Add App Store and permitted public Reddit collection; record actual fetched/inserted/excluded counts.
-4. Freeze a small human-labelled golden set and untouched holdout.
-5. Tune extraction prompts and deterministic rules against disagreements.
-6. Export precomputed aggregates and a reviewer-facing evidence browser.
-7. Only after research identifies a validated problem, build the MVP and run target-user tests.
+1. Collect public Google Play, Apple RSS and permitted Reddit search evidence; preserve the source URL, publication date, language and source type.
+2. Audit a deterministic URL sample and report reachability separately from authorship/content validity.
+3. Run a bounded, source-language-stratified AI pilot. The current implementation is a conservative single-pass extractor with deterministic enum and exact-quote validation; it is not yet Rohit's full two-pass relevance/deep-extraction architecture.
+4. Create a source-balanced human annotation candidate set with development and holdout splits. Freeze holdout labels before prompt changes and report per-field metrics.
+5. Publish aggregate-only JSON and a fast read-only dashboard. Keep raw source text and the research database private.
+6. Use primary interviews to test the candidate mechanisms and discover what public posts cannot reveal, especially silent satisfied customers and actual 90-day return behaviour.
+7. Only after a problem is supported by triangulated evidence, build the AI-native MVP and run target-user task tests.
 
 ## Current known limitations (8 Dec 2026)
 
-- The verified corpus before the current run contained 2,066 Google Play reviews.
-- These records are not yet individually link-audited.
-- The latest Groq pilot is running; no AI-label count or quality score is claimed here.
-- Apple and Reddit collectors exist in code, but their current workflow coverage and live yield must be verified.
-- No human golden set, primary interviews, or MVP user tests are claimed complete.
+- The verified pre-expansion corpus was 2,066 Google Play reviews; this must not be conflated with the latest multi-source run until its artifact is inspected.
+- Google Play pagination, Apple RSS and Reddit public search are implemented. Apple RSS is limited; Reddit currently collects public posts, not comments.
+- The current classifier is one-pass, not a two-pass staged LLM pipeline. Its pilot is deliberately bounded and source/language stratified.
+- A public review is not a unique customer or booking. No public corpus result can calculate the brief's 90-day repeat-booking metric.
+- No human golden-set annotations, primary interviews, or MVP user tests are claimed complete until the corresponding records exist.
+- The public dashboard contains aggregates only; it is not yet a deployed Streamlit app until the deployment is configured and verified.
