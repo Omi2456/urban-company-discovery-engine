@@ -1,0 +1,37 @@
+# Golden-set protocol
+
+## Purpose
+The golden set checks whether the AI can extract explicit evidence from public home-service conversations. It is not a survey of Urban Company customers and cannot estimate the 90-day repeat-booking rate.
+
+## Candidate generation
+After a collection run, execute:
+
+```bash
+python -m uc_discovery.cli sample-golden --count 40 --seed 20261208
+```
+
+The command writes `exports/golden_set_candidates.csv`. It balances candidates across available source platforms using a deterministic hash order. It assigns alternating rows to development and holdout. The sample is reproducible for a fixed database and seed; it is not a statistically representative sample.
+
+## Annotation procedure
+1. Hide or ignore any AI outputs while annotating.
+2. Read the full source text and its source URL.
+3. Complete every field only when the source supports it. Use `unknown`, `unclear`, or `none` when evidence is absent.
+4. Preserve an exact evidence quote for key claims; keep it to 25 words or fewer.
+5. Record an annotator code, not a person's name.
+6. If two annotators are available, annotate independently before adjudicating disagreements. If only one annotator is available, disclose that limitation; do not call it inter-annotator agreement.
+7. Freeze the holdout labels before inspecting model predictions. Do not tune prompts on holdout rows.
+
+## Split use
+- Development rows: use to refine the taxonomy and prompt. Record every prompt change.
+- Holdout rows: use once for final diagnostic evaluation after the prompt is frozen.
+- Report field-level n, exact agreement, macro precision/recall/F1, and confusion matrices. Do not collapse fields into a single accuracy score.
+- Report unknown-label exclusions and exact-quote validity separately.
+- With 20 holdout rows, results are directional diagnostics, not a robust estimate of production accuracy.
+
+## Important interpretation limits
+- Public app reviews and public forum posts over-represent people motivated to post; positive/negative ratings are not representative of all bookings.
+- A complaint is not evidence of churn. A positive review is not evidence of repeat booking.
+- Public text generally cannot establish whether a later booking happened within 90 days.
+- Do not infer city, household composition, income, customer tenure, or acquisition channel unless explicitly stated.
+- A reachable URL validates a link check, not authorship, uniqueness, or continued visibility of the underlying content.
+- Do not publish full raw review text or personal identifiers. The public evidence log should contain aggregate counts, limited paraphrased examples, and source links where appropriate.
