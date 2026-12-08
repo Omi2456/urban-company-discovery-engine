@@ -1,0 +1,2 @@
+source,source_type,source_url,published_at,title,text,rating,category,city,language
+synthetic_example,synthetic,https://example.org/example,2026-01-01,Illustrative example,"This is a synthetic example record for testing the ingestion pipeline. It is not a real customer review and must never be used as research evidence.",,unknown,unknown,en
