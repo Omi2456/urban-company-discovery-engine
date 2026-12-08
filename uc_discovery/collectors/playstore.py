@@ -1,29 +1,66 @@
-from datetime import datetime, timezone
+import time
 from uuid import uuid4
+from google_play_scraper import Sort, reviews
 
-def collect(app_id: str, country: str = "in", count: int = 100, lang: str = "en") -> list[dict]:
-    """Fetch a bounded page of public Play Store reviews. Install the collectors extra first."""
-    try:
-        from google_play_scraper import Sort, reviews
-    except ImportError as exc:
-        raise RuntimeError('Install with: pip install -e ".[collectors]"') from exc
-    rows, _ = reviews(app_id, lang=lang, country=country, sort=Sort.NEWEST, count=min(max(count,1),200))
+
+def collect(
+    app_id: str,
+    country: str = "in",
+    count: int = 5000,
+    lang: str = "en",
+    page_size: int = 200,
+    pause_seconds: float = 0.35,
+) -> list[dict]:
+    """Paginate public Play Store reviews using continuation tokens.
+
+    The upstream library/source may return fewer records or stop pagination.
+    Usernames are deliberately not retained.
+    """
+    target = max(1, min(int(count), 20000))
+    page_size = max(1, min(int(page_size), 200))
+    token = None
+    seen = set()
     out = []
-    for r in rows:
-        body = (r.get("content") or "").strip()
-        if not body: continue
-        review_id = str(r.get("reviewId") or uuid4())
-        at = r.get("at")
-        out.append({
-          "id": "gplay-" + review_id,
-          "source":"google_play",
-          "source_type":"app_review",
-          "source_url":f"https://play.google.com/store/apps/details?id={app_id}&reviewId={review_id}",
-          "published_at":at.isoformat() if at else None,
-          "title":"",
-          "text":body,
-          "rating":r.get("score"),
-          "language":lang,
-          "metadata":{"app_id":app_id,"thumbs_up":r.get("thumbsUpCount"),"app_version":r.get("reviewCreatedVersion")}
-        })
+    while len(out) < target:
+        batch, next_token = reviews(
+            app_id,
+            lang=lang,
+            country=country,
+            sort=Sort.NEWEST,
+            count=min(page_size, target - len(out)),
+            continuation_token=token,
+        )
+        if not batch:
+            break
+        for item in batch:
+            body = (item.get("content") or "").strip()
+            review_id = str(item.get("reviewId") or "")
+            if not body:
+                continue
+            key = review_id or (body, item.get("at"))
+            if key in seen:
+                continue
+            seen.add(key)
+            at = item.get("at")
+            out.append({
+                "id": "gplay-" + (review_id or str(uuid4())),
+                "source": "google_play",
+                "source_type": "app_review",
+                "source_url": f"https://play.google.com/store/apps/details?id={app_id}" + (f"&reviewId={review_id}" if review_id else ""),
+                "published_at": at.isoformat() if at else None,
+                "title": "",
+                "text": body,
+                "rating": item.get("score"),
+                "language": lang,
+                "metadata": {
+                    "app_id": app_id,
+                    "thumbs_up": item.get("thumbsUpCount"),
+                    "app_version": item.get("reviewCreatedVersion"),
+                    "sort": "newest",
+                },
+            })
+        if not next_token or next_token == token or len(batch) < 1:
+            break
+        token = next_token
+        time.sleep(max(0, pause_seconds))
     return out
