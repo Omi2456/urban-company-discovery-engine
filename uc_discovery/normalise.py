@@ -4,6 +4,7 @@ from urllib.parse import urlsplit, urlunsplit
 
 
 def clean_text(value: str) -> str:
+    # Some feeds escape line breaks as the two characters backslash+n.
     return re.sub(r"\\n|\s+", " ", (value or "")).strip()
 
 
