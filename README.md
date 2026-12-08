@@ -40,8 +40,8 @@ python -m uc_discovery.cli init
 Urban Company India Play Store package used by the workflow: `com.urbanclap.urbanclap`.
 
 ```bash
-python -m uc_discovery.cli collect-playstore --app-id com.urbanclap.urbanclap --count 3000 --lang en --country in
-python -m uc_discovery.cli collect-playstore --app-id com.urbanclap.urbanclap --count 3000 --lang hi --country in
+python -m uc_discovery.cli collect-playstore --app-id com.urbanclap.urbanclap --count 10000 --lang en --country in
+python -m uc_discovery.cli collect-playstore --app-id com.urbanclap.urbanclap --count 10000 --lang hi --country in
 python -m uc_discovery.cli collect-reddit --subreddit india --query "Urban Company" --count 100
 python -m uc_discovery.cli stats
 ```
@@ -50,7 +50,7 @@ Play Store count is a per-language maximum, not a guarantee. Pagination may end 
 
 ### GitHub Actions collection
 
-Open **Actions → Collect public evidence → Run workflow**. The workflow collects English and Hindi Play Store reviews, attempts the public Apple RSS feed and public Reddit search, audits a deterministic sample of source URLs, builds a 40-row human-annotation candidate file, and uploads the private raw-data artifact. When `GROQ_API_KEY` is configured, it runs a small 50-record AI pilot. Never place the key in source code, commit history, or chat. The private research artifact expires after seven days. The workflow also publishes only aggregate counts to `public_data/public_insights.json` for the read-only dashboard; it does not publish raw review text, usernames, or evidence IDs.
+Open **Actions → Collect public evidence → Run workflow**. The workflow targets up to 10,000 English and 10,000 Hindi Play Store reviews (actual pagination yield may be lower), attempts the public Apple RSS feed and public Reddit search, audits a deterministic sample of source URLs, builds a 40-row human-annotation candidate file, and uploads the private raw-data artifact. When `GROQ_API_KEY` is configured, it runs a bounded 20-record source/language-stratified AI pilot. Never place the key in source code, commit history, or chat. The private research artifact expires after seven days. The workflow also publishes only aggregate counts to `public_data/public_insights.json` for the read-only dashboard; it does not publish raw review text, usernames, or evidence IDs.
 
 ## AI configuration
 
