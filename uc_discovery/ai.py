@@ -157,8 +157,33 @@ def classify(text: str) -> dict:
 
 def analyse_pending(limit: int = 50, pause_seconds: float = 2.1) -> dict:
     conn = connect()
-    rows = conn.execute("""SELECT e.id,e.text FROM evidence e LEFT JOIN ai_labels a ON a.evidence_id=e.id
-      WHERE a.evidence_id IS NULL OR a.error != '' ORDER BY e.collected_at LIMIT ?""", (limit,)).fetchall()
+    candidates = conn.execute("""SELECT e.id,e.text,e.source,e.language
+      FROM evidence e LEFT JOIN ai_labels a ON a.evidence_id=e.id
+      WHERE a.evidence_id IS NULL OR a.error != ''
+      ORDER BY e.source,e.language,e.collected_at,e.id""").fetchall()
+    # Deterministic round-robin across source-language strata avoids a single
+    # high-volume platform/language consuming the entire AI pilot.
+    strata = {}
+    for candidate in candidates:
+        key = (candidate["source"], candidate["language"] or "unknown")
+        strata.setdefault(key, []).append(candidate)
+    keys = sorted(strata)
+    rows = []
+    cursor = 0
+    while len(rows) < limit:
+        added = False
+        for key in keys:
+            if cursor < len(strata[key]) and len(rows) < limit:
+                rows.append(strata[key][cursor])
+                added = True
+        if not added:
+            break
+        cursor += 1
+    sampled_strata = {f"{source}|{language}": sum(
+        1 for row in rows if row["source"] == source and (row["language"] or "unknown") == language
+    ) for source,language in keys if any(
+        row["source"] == source and (row["language"] or "unknown") == language for row in rows
+    )}
     done = failed = quote_invalid = schema_invalid = 0
     for row in rows:
         try:
@@ -183,4 +208,4 @@ def analyse_pending(limit: int = 50, pause_seconds: float = 2.1) -> dict:
     conn.close()
     return {"attempted": len(rows), "analysed": done, "failed": failed,
             "invalid_or_missing_quotes": quote_invalid, "records_with_schema_issues": schema_invalid, "prompt_version": PROMPT_VERSION,
-            "provider": AI_PROVIDER, "model": AI_MODEL}
+            "provider": AI_PROVIDER, "model": AI_MODEL, "sampled_strata": sampled_strata}
