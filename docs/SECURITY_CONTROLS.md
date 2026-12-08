@@ -1,0 +1,37 @@
+# Security and operational controls
+
+## Data boundaries
+
+- Collect only publicly accessible Google Play reviews, Apple's public customer-review RSS feed, and Reddit public RSS search results.
+- Do not use logged-in Urban Company accounts, private groups, paywalls, CAPTCHA bypasses, browser cookies, or unauthorised APIs.
+- Reddit's unauthenticated JSON endpoints are not used. The collector uses public RSS, applies conservative pacing, and stops on access/rate-limit errors.
+- Reviewer usernames and profile data are not retained.
+- The public repository and public dashboard must not contain the SQLite research database, raw review text, source-level identifiers, or the human-annotation candidate CSV.
+- Only aggregate-only public_insights.json is published. The dashboard reads this file and does not query the database or call an LLM on page load.
+- app.py is a local research browser and must not be deployed publicly.
+
+## API-key handling and quota protection
+
+- API keys are read from environment variables or GitHub Actions secrets. Never commit keys, print them, or put them in frontend code.
+- The default collection workflow does not call the LLM.
+- AI analysis is opt-in through a manual workflow dispatch and limited to 10 records per run.
+- The OpenAI-compatible client has automatic retries disabled. A 429 is recorded and stops the current batch immediately; it does not trigger a second format-fallback request.
+- Failed rows are not automatically retried on future collection runs. Retrying requires an explicit retry_failed request after the quota has recovered.
+- The evaluator-facing public dashboard is precomputed and does not consume model quota.
+
+## Evidence and model safeguards
+
+- Source text is treated as untrusted input, not instructions.
+- Model output is parsed as JSON and controlled labels are checked against enumerations.
+- Evidence quotes must be exact source substrings and no longer than 25 words.
+- Unknown or unstated values remain unknown. City, household context, referral source, acquisition channel, and repeat evidence must not be inferred.
+- Positive or negative reviews do not prove 90-day repeat or non-repeat.
+- Human labels remain separate from AI labels. Holdout evaluation uses only independently supplied human labels.
+
+## Operational limitations
+
+- Apple RSS is an undocumented public feed with a limited recent-review window, intermittent empty pages, and no guarantee of complete coverage.
+- Reddit public RSS can be throttled or blocked. If it refuses access, the collector stops; it must not attempt to evade controls.
+- Google Play pagination can return fewer reviews than the requested maximum.
+- Public conversations are self-selected and cannot establish population-level booking or retention rates.
+- A successful workflow run means the steps completed; it does not mean all sources returned records or that AI classification was accurate. Always report actual per-source counts and AI success/failure counts.
