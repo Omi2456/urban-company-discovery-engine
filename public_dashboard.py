@@ -76,6 +76,23 @@ for key,title in [("friction_theme","Friction themes"),("journey_stage","Journey
             st.caption("No AI labels available yet.")
 
 audit=data.get("source_url_audit",{})
+st.subheader("Human evaluation")
+human=data.get("human_annotation",{})
+ha,hb=st.columns(2)
+ha.metric("Human-labelled records",human.get("labelled_records",0))
+hb.metric("Blind holdout records matched",human.get("by_split",{}).get("holdout",0))
+holdout=human.get("holdout_evaluation",{})
+if holdout.get("matched_items"):
+    st.caption("Holdout-only diagnostic. Scores are shown per field; this small sample is not a production accuracy estimate.")
+    st.dataframe(pd.DataFrame([{
+        "Field":field.replace("_"," ").title(),
+        "n":metrics.get("n",0),
+        "Agreement":metrics.get("agreement"),
+        "Macro F1":metrics.get("macro_f1"),
+    } for field,metrics in holdout.get("fields",{}).items()]),use_container_width=True,hide_index=True)
+else:
+    st.caption("No independently human-labelled holdout results have been imported yet. No accuracy claim is made.")
+
 st.subheader("Source-link quality check")
 st.write(f"Checked {audit.get('sampled_records',0)} deterministic sample URLs. This is a reachability check, not proof of source authorship.")
 if audit.get("by_source"):
