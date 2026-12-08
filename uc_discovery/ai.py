@@ -127,7 +127,7 @@ def _client():
         from openai import OpenAI
     except ImportError as exc:
         raise RuntimeError('Install AI client with: pip install -e ".[ai]"') from exc
-    return OpenAI(base_url=AI_BASE_URL, api_key=AI_API_KEY, max_retries=2, timeout=45)
+    return OpenAI(base_url=AI_BASE_URL, api_key=AI_API_KEY, max_retries=0, timeout=45)
 
 
 def classify(text: str) -> dict:
@@ -139,6 +139,10 @@ def classify(text: str) -> dict:
             model=AI_MODEL, temperature=0,
             messages=messages, response_format={"type": "json_object"})
     except Exception as first_error:
+        # A 429 is a quota/rate-limit response, not a JSON-mode compatibility issue.
+        # Never issue a second request after a rate-limit response.
+        if getattr(first_error, "status_code", None) == 429:
+            raise
         # Some OpenAI-compatible endpoints do not implement JSON response_format.
         try:
             response = client.chat.completions.create(
@@ -155,12 +159,19 @@ def classify(text: str) -> dict:
     return labels
 
 
-def analyse_pending(limit: int = 50, pause_seconds: float = 2.1) -> dict:
+def analyse_pending(limit: int = 50, pause_seconds: float = 2.1, retry_failed: bool = False) -> dict:
     conn = connect()
-    candidates = conn.execute("""SELECT e.id,e.text,e.source,e.language
-      FROM evidence e LEFT JOIN ai_labels a ON a.evidence_id=e.id
-      WHERE a.evidence_id IS NULL OR a.error != ''
-      ORDER BY e.source,e.language,e.collected_at,e.id""").fetchall()
+    if retry_failed:
+        query = """SELECT e.id,e.text,e.source,e.language
+          FROM evidence e LEFT JOIN ai_labels a ON a.evidence_id=e.id
+          WHERE a.evidence_id IS NULL OR (a.error != '' AND a.error NOT LIKE '%429%')
+          ORDER BY e.source,e.language,e.collected_at,e.id"""
+    else:
+        query = """SELECT e.id,e.text,e.source,e.language
+          FROM evidence e LEFT JOIN ai_labels a ON a.evidence_id=e.id
+          WHERE a.evidence_id IS NULL
+          ORDER BY e.source,e.language,e.collected_at,e.id"""
+    candidates = conn.execute(query).fetchall()
     # Deterministic round-robin across source-language strata avoids a single
     # high-volume platform/language consuming the entire AI pilot.
     strata = {}
@@ -184,7 +195,7 @@ def analyse_pending(limit: int = 50, pause_seconds: float = 2.1) -> dict:
     ) for source,language in keys if any(
         row["source"] == source and (row["language"] or "unknown") == language for row in rows
     )}
-    done = failed = quote_invalid = schema_invalid = 0
+    done = failed = quote_invalid = schema_invalid = 0\n    rate_limited = False
     for row in rows:
         try:
             labels = classify(row["text"])
@@ -204,9 +215,16 @@ def analyse_pending(limit: int = 50, pause_seconds: float = 2.1) -> dict:
                 (row["id"], AI_PROVIDER, AI_MODEL, PROMPT_VERSION, "{}",
                  datetime.now(timezone.utc).isoformat(), str(exc)[:1000]))
             failed += 1
+            if getattr(exc, "status_code", None) == 429 or "429" in str(exc):
+                rate_limited = True
         conn.commit()
+        if rate_limited:
+            break
         time.sleep(max(0, pause_seconds))
     conn.close()
-    return {"attempted": len(rows), "analysed": done, "failed": failed,
-            "invalid_or_missing_quotes": quote_invalid, "records_with_schema_issues": schema_invalid, "prompt_version": PROMPT_VERSION,
-            "provider": AI_PROVIDER, "model": AI_MODEL, "sampled_strata": sampled_strata}
+    return {"selected": len(rows), "analysed": done, "failed": failed,
+            "not_attempted_after_rate_limit": max(0, len(rows) - done - failed),
+            "rate_limited": rate_limited,
+            "invalid_or_missing_quotes": quote_invalid, "records_with_schema_issues": schema_invalid,
+            "prompt_version": PROMPT_VERSION, "provider": AI_PROVIDER, "model": AI_MODEL,
+            "sampled_strata": sampled_strata}
