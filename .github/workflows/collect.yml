@@ -1,4 +1,4 @@
-name: Collect public evidence # reproducible multi-source pipeline v4.8
+name: Collect public evidence # reproducible multi-source pipeline v4.9
 on:
   workflow_dispatch:
     inputs:
@@ -85,7 +85,7 @@ jobs:
           if [ -z "$AI_API_KEY" ]; then
             echo "GROQ_API_KEY is not configured; skipping AI analysis."
           else
-            python -m uc_discovery.cli analyse --limit 40 --retry-failed
+            python -m uc_discovery.cli analyse --limit 10 --retry-failed
           fi
       - name: Export pseudonymous AI label cache
         run: python -m uc_discovery.cli export-ai-cache --path public_data/ai_label_cache.json
