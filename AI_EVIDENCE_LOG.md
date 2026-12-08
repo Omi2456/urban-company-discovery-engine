@@ -43,18 +43,16 @@ The prior unauthenticated Reddit RSS collector returned HTTP 404. Reddit discont
 
 ### Live AI results
 
-- Latest successful two-pass pilot: workflow run `48058790106` using `qwen/qwen3.8-27b`.
-- Records screened in pass 1: 10.
-- Records selected for detailed pass 2: 1.
-- Successful detailed labels: 1; failed requests: 0.
-- Records with schema issues: 0.
-- Exact evidence quotes: 1 checked, 1 valid.
-- Detailed label stratum: `google_play|en` (one record only).
-- The single detailed record was labelled `provider_comparison` for journey stage and `price_transparency` for friction; category, first-hand status and brand context remained unknown/unclear. This is one exploratory output, not a validated insight.
-- Earlier 20-record pilot: 0 successful labels; 20 failures due to Groq HTTP 429 token-per-day limit on `openai/gpt-oss-20b`.
-- At the time of that earlier pilot, GPT-OSS-20B daily token limit was 200,000 and reported usage was 199,337.
+- Successful 10-record two-pass pilot: workflow run `48058790106` using `qwen/qwen3.8-27b`.
+- Pass 1 screened: 10; candidates: 1.
+- Pass 2 detailed labels: 1; failed requests: 0.
+- Schema issue records: 0; exact evidence quotes: 1 checked, 1 valid.
+- The one detailed label was in `google_play|en`; it was exploratory and not human-validated.
+- Subsequent 40-record pilot: workflow run `48060758151`; 40 records selected, first screening request returned HTTP 429, 0 records screened, 0 detailed labels, 1 failed request and 39 not attempted. This is an API rate-limit/quota failure, not a classification error.
+- Earlier GPT-OSS-20B pilot: 20 failed attempts due to HTTP 429; the observed daily token usage at that time was 199,337 / 200,000.
+- The first successful Qwen pilot occurred before the persistent pseudonymous cache was added, so its row-level labels were not retained; only its aggregate result is documented here.
 
-The earlier 20 failures were quota failures, not model errors or classification disagreements. The successful Qwen pilot demonstrates that the two-pass pipeline can run, but 10 screens and one detailed label are far too small for conclusions or model-accuracy claims. Human holdout evaluation remains pending.
+The successful 10-record pilot proves the two-pass path can run, but one detailed label is far too small for conclusions or model-accuracy claims. The later 40-record attempt was blocked by HTTP 429. Human holdout evaluation remains pending.
 
 ## 4. Human-labelled golden set
 
