@@ -164,7 +164,7 @@ def analyse_pending(limit: int = 50, pause_seconds: float = 2.1, retry_failed: b
     if retry_failed:
         query = """SELECT e.id,e.text,e.source,e.language
           FROM evidence e LEFT JOIN ai_labels a ON a.evidence_id=e.id
-          WHERE a.evidence_id IS NULL OR (a.error != '' AND a.error NOT LIKE '%429%')
+          WHERE a.evidence_id IS NULL OR a.error != ''
           ORDER BY e.source,e.language,e.collected_at,e.id"""
     else:
         query = """SELECT e.id,e.text,e.source,e.language
