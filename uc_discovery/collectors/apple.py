@@ -54,7 +54,7 @@ def _parse_json(payload, app_id, page):
             "id": "appstore-" + rid,
             "source": "apple_app_store",
             "source_type": "app_review",
-            "source_url": f"https://apps.apple.com/{app_id}",
+            "source_url": f"https://apps.apple.com/app/id{app_id}",
             "published_at": updated or None,
             "title": title[:500],
             "text": content[:12000],
