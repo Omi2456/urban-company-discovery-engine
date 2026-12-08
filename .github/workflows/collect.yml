@@ -11,6 +11,10 @@ on:
         required: true
         type: boolean
         default: false
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/collect.yml"
 permissions:
   contents: read
   actions: write
@@ -28,8 +32,9 @@ jobs:
       - name: Collect public Play Store reviews
         run: |
           python -m uc_discovery.cli init
-          python -m uc_discovery.cli collect-playstore --app-id com.urbanclap.urbanclap --count ${{ inputs.playstore_count }} --lang en --country in
-          python -m uc_discovery.cli collect-playstore --app-id com.urbanclap.urbanclap --count ${{ inputs.playstore_count }} --lang hi --country in
+          COUNT="${{ inputs.playstore_count || '3000' }}"
+          python -m uc_discovery.cli collect-playstore --app-id com.urbanclap.urbanclap --count "$COUNT" --lang en --country in
+          python -m uc_discovery.cli collect-playstore --app-id com.urbanclap.urbanclap --count "$COUNT" --lang hi --country in
       - name: Run AI analysis (optional)
         if: ${{ inputs.run_ai }}
         env:
