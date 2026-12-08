@@ -99,7 +99,9 @@ def screen(text: str) -> dict:
     labels["candidate"] = labels.get("candidate") is True and labels["relevance"] == "relevant"
     labels["reason"] = str(labels.get("reason", ""))[:120]
     return labels
-\n\nFALLBACKS = {"relevance": "uncertain", "first_hand": "unclear", "brand_context": "unclear",
+
+
+FALLBACKS = {"relevance": "uncertain", "first_hand": "unclear", "brand_context": "unclear",
              "category": "unknown", "journey_stage": "unknown",
              "planned_reactive_or_avoided": "unknown", "friction_theme": "unknown",
              "repeat_evidence": "none", "confidence": "low",
