@@ -49,6 +49,8 @@ jobs:
           python -m uc_discovery.cli collect-reddit --subreddit india --query '"Urban Company"' --count 100 || true
           python -m uc_discovery.cli collect-reddit --subreddit pune --query '"Urban Company"' --count 100 || true
           python -m uc_discovery.cli collect-reddit --subreddit bangalore --query '"Urban Company"' --count 100 || true
+      - name: Audit a sample of original source URLs
+        run: python -m uc_discovery.cli audit-urls --sample-per-source 10
       - name: Run small AI pilot when Groq credentials are configured
         env:
           AI_PROVIDER: groq
