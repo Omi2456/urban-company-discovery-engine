@@ -23,6 +23,9 @@ Required keys and permitted values:
 - outcome: explicit reported outcome, or unknown
 - friction_theme: trust_and_safety | professional_quality | reliability_and_punctuality | price_transparency | scope_and_expectation_mismatch | convenience_and_effort | availability_and_matching | customer_support_and_recovery | platform_usability | alternatives_and_off_platform | recurring_need_and_reminders | household_planning | other | unknown
 - alternative_or_workaround: explicit alternative/workaround, or unknown
+- recommendation_source: friends_family | society_neighbour | online_reviews | social_media_creator | professional_referral | brand_app_search | other | unknown
+- household_context: individual | family_household | shared_household | landlord_tenant | office_commercial | other | unknown
+- acquisition_channel: referral | organic_search | paid_ad | social_media | direct_brand | marketplace_browse | offline_discovery | other | unknown
 - repeat_evidence: explicit_repeat | explicit_non_repeat | none
 - evidence_quote: exact contiguous substring from source, maximum 25 words; use empty string if no safe supporting span
 - confidence: low | medium | high
