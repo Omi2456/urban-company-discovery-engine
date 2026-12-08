@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T12:37:39.186212+00:00",
+  "generated_at": "2026-12-08T12:42:07.172905+00:00",
   "corpus": {
     "records": 7266,
     "by_source": {
@@ -213,7 +213,6 @@
     "Public complaints and praise do not establish whether a customer booked again within 90 days.",
     "AI labels are exploratory until checked against an independently human-labelled holdout set.",
     "URL reachability does not prove authorship or continued visibility of source content.",
-    "Counts describe collected public records, not unique Urban Company customers or bookings.",
-    "Reddit evidence is a 16-record manually curated public search-index excerpt sample, not a full automated post/comment corpus. Reddit returned HTTP 403 to the GitHub runner's URL audit."
+    "Counts describe collected public records, not unique Urban Company customers or bookings."
   ]
 }
