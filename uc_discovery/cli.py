@@ -266,6 +266,18 @@ def export_public():
     holdout_evaluation = evaluate(split="holdout")
     audit_path = EXPORT_DIR / "source_url_audit.json"
     audit = json.loads(audit_path.read_text(encoding="utf-8")) if audit_path.exists() else {}
+    limitations = [
+        "Public reviews and forum posts are self-selected and are not representative of all customers.",
+        "Public complaints and praise do not establish whether a customer booked again within 90 days.",
+        "AI labels are exploratory until checked against an independently human-labelled holdout set.",
+        "URL reachability does not prove authorship or continued visibility of source content.",
+        "Counts describe collected public records, not unique Urban Company customers or bookings.",
+    ]
+    if sources.get("reddit", 0) == 0:
+        limitations.append(
+            "Reddit is not represented in this snapshot: public RSS was discontinued in November 2026; "
+            "collection requires an already-approved OAuth Data API app."
+        )
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "corpus": {"records": total, "by_source": sources, "source_coverage": coverage},
@@ -289,13 +301,7 @@ def export_public():
             "counts": audit.get("counts",{}),
             "by_source": audit.get("by_source",{}),
         },
-        "limitations": [
-            "Public reviews and forum posts are self-selected and are not representative of all customers.",
-            "Public complaints and praise do not establish whether a customer booked again within 90 days.",
-            "AI labels are exploratory until checked against an independently human-labelled holdout set.",
-            "URL reachability does not prove authorship or continued visibility of source content.",
-            "Counts describe collected public records, not unique Urban Company customers or bookings.",
-        ],
+        "limitations": limitations,
     }
     EXPORT_DIR.mkdir(parents=True,exist_ok=True)
     path=EXPORT_DIR / "public_insights.json"
