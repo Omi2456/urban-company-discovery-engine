@@ -213,9 +213,10 @@ def export_ai_cache(path: Path = typer.Option(Path("public_data/ai_label_cache.j
     conn = connect()
     cache = {"schema_version":1,"screening":[],"detailed":[]}
     for table, target in (("screening_labels","screening"),("ai_labels","detailed")):
+        time_column = "screened_at" if table == "screening_labels" else "analysed_at"
         rows = conn.execute(
             f"""SELECT e.id,e.source,e.language,a.provider,a.model,a.prompt_version,
-                       a.labels_json,a.screened_at AS labelled_at,a.error
+                       a.labels_json,a.{time_column} AS labelled_at,a.error
                 FROM {table} a JOIN evidence e ON e.id=a.evidence_id
                 WHERE COALESCE(a.error,'')='' AND a.labels_json!='{{}}'"""
         ).fetchall()
