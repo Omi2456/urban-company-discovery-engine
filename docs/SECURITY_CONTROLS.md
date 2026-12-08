@@ -6,8 +6,9 @@
 - Do not use logged-in Urban Company accounts, private groups, paywalls, CAPTCHA bypasses, browser cookies, or unauthorised APIs.
 - Reddit's public RSS feeds were discontinued in November 2026 and unauthenticated JSON endpoints are not used. Reddit collection requires an already-approved OAuth Data API app and refresh token; otherwise it is explicitly skipped. No cookies, browser sessions, password grants, proxies, or access-control bypasses are used.
 - Reviewer usernames and profile data are not retained.
-- The public repository and public dashboard must not contain the SQLite research database, raw review text, source-level identifiers, or the human-annotation candidate CSV.
-- Only aggregate-only public_insights.json is published. The dashboard reads this file and does not query the database or call an LLM on page load.
+- The public repository and public dashboard must not contain the SQLite research database, full raw review corpus, source URLs, usernames or direct source identifiers.
+- A 40-row, best-effort PII-redacted annotation sample may be uploaded as a short-lived GitHub Actions artifact. It contains pseudonymous IDs, no source URLs or author names, and redacts common email, phone, URL and long numeric identifiers. This is a small research sample, not a guarantee of perfect anonymisation.
+- Only aggregate-only public_insights.json is published to the dashboard. The dashboard reads this file and does not query the database or call an LLM on page load.
 - app.py is a local research browser and must not be deployed publicly.
 
 ## API-key handling and quota protection
