@@ -70,6 +70,20 @@ if coverage:
     } for row in coverage]),use_container_width=True,hide_index=True)
 
 
+historical= data.get("historical_ai_pilots",[])
+if historical:
+    st.subheader("Historical AI pilot runs")
+    st.caption("These are real prior runs, kept separate from the current collection snapshot. Failed quota attempts are shown rather than hidden.")
+    st.dataframe(pd.DataFrame([{
+        "Run":item.get("run_id") or "Local",
+        "Model":item.get("model",""),
+        "Pass 1 screened":item.get("screened",0),
+        "Candidates":item.get("candidates",0),
+        "Pass 2 labels":item.get("detailed_labels",0),
+        "Screening failures":item.get("screening_failures",0),
+        "Exact quotes valid":f"{item.get('exact_quote_checks',{}).get('valid',0)}/{item.get('exact_quote_checks',{}).get('checked',0)}",
+    } for item in historical]),use_container_width=True,hide_index=True)
+
 st.subheader("What the AI pilot is extracting")
 st.caption(f"Prompt version: {pilot.get('prompt_version','not available')} · Exploratory labels only; not a validated model score.")
 st.caption(f"Records with schema issues: {pilot.get('records_with_schema_issues',0)} · Exact quote checks: {pilot.get('exact_quote_checks',{}).get('valid',0)}/{pilot.get('exact_quote_checks',{}).get('checked',0)} valid")
