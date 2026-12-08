@@ -223,7 +223,7 @@ def analyse_pending(limit: int = 50, pause_seconds: float = 2.1, retry_failed: b
             break
         time.sleep(max(0, pause_seconds))
     conn.close()
-    return {"selected": len(rows), "analysed": done, "failed": failed,
+    return {"selected": len(rows), "attempted": done + failed, "analysed": done, "failed": failed,
             "not_attempted_after_rate_limit": max(0, len(rows) - done - failed),
             "rate_limited": rate_limited,
             "invalid_or_missing_quotes": quote_invalid, "records_with_schema_issues": schema_invalid,
