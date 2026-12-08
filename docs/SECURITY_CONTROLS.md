@@ -4,7 +4,7 @@
 
 - Collect only publicly accessible Google Play reviews, Apple's public customer-review RSS feed, and Reddit public RSS search results.
 - Do not use logged-in Urban Company accounts, private groups, paywalls, CAPTCHA bypasses, browser cookies, or unauthorised APIs.
-- Reddit's unauthenticated JSON endpoints are not used. The collector uses public RSS, applies conservative pacing, and stops on access/rate-limit errors.
+- Reddit's public RSS feeds were discontinued in November 2026 and unauthenticated JSON endpoints are not used. Reddit collection requires an already-approved OAuth Data API app and refresh token; otherwise it is explicitly skipped. No cookies, browser sessions, password grants, proxies, or access-control bypasses are used.
 - Reviewer usernames and profile data are not retained.
 - The public repository and public dashboard must not contain the SQLite research database, raw review text, source-level identifiers, or the human-annotation candidate CSV.
 - Only aggregate-only public_insights.json is published. The dashboard reads this file and does not query the database or call an LLM on page load.
@@ -31,7 +31,7 @@
 ## Operational limitations
 
 - Apple RSS is an undocumented public feed with a limited recent-review window, intermittent empty pages, and no guarantee of complete coverage.
-- Reddit public RSS can be throttled or blocked. If it refuses access, the collector stops; it must not attempt to evade controls.
+- Reddit has discontinued public RSS and is transitioning Data API access. New public API access requests closed October 31, 2026; only already-approved app access may be usable. If no approved credentials exist, Reddit remains unavailable and the limitation must be disclosed.
 - Google Play pagination can return fewer reviews than the requested maximum.
 - Public conversations are self-selected and cannot establish population-level booking or retention rates.
 - A successful workflow run means the steps completed; it does not mean all sources returned records or that AI classification was accurate. Always report actual per-source counts and AI success/failure counts.
