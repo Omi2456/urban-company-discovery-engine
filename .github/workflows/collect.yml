@@ -1,4 +1,4 @@
-name: Collect public evidence # reproducible multi-source pipeline v4.6
+name: Collect public evidence # reproducible multi-source pipeline v4.7
 on:
   workflow_dispatch:
     inputs:
