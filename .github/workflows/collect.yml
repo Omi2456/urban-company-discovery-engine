@@ -1,4 +1,4 @@
-name: Collect public evidence # reproducible multi-source pipeline v4.7
+name: Collect public evidence # reproducible multi-source pipeline v4.8
 on:
   workflow_dispatch:
     inputs:
@@ -63,6 +63,8 @@ jobs:
             python -m uc_discovery.cli collect-reddit --subreddit pune --query '"Urban Company"' --count 100
             python -m uc_discovery.cli collect-reddit --subreddit bangalore --query '"Urban Company"' --count 100
           fi
+      - name: Import curated public Reddit search-index excerpts
+        run: python -m uc_discovery.cli import-csv data/reddit_manual_seed.csv
       - name: Restore pseudonymous AI labels from previous runs
         run: |
           if [ -f public_data/ai_label_cache.json ]; then
