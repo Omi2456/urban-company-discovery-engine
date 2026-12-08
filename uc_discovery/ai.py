@@ -39,6 +39,69 @@ Coding rules:
 8. evidence_quote must be copied exactly from source text. Never fabricate or paraphrase a quote.
 9. Use unknown, unclear, none, or [] rather than guessing. Do not turn missing evidence into negative evidence.
 10. Do not include personally identifying information in extracted fields or quotes."""
+ENUMS = {
+    "relevance": {"relevant", "irrelevant", "uncertain"},
+    "first_hand": {"yes", "no", "unclear"},
+    "brand_context": {"urban_company", "competitor", "general_market", "unclear"},
+    "category": {"AC repair and servicing", "appliance repair", "cleaning", "beauty and grooming",
+                 "plumbing", "electrical", "pest control", "painting", "carpentry and handyman",
+                 "bathroom and kitchen", "other", "unknown"},
+    "journey_stage": {"need_recognition", "information_search", "provider_comparison",
+                      "booking_decision", "service_delivery", "payment", "issue_resolution",
+                      "post_service", "repeat_consideration", "unknown"},
+    "planned_reactive_or_avoided": {"planned", "reactive", "avoided", "mixed", "unknown"},
+    "friction_theme": {"trust_and_safety", "professional_quality", "reliability_and_punctuality",
+                       "price_transparency", "scope_and_expectation_mismatch",
+                       "convenience_and_effort", "availability_and_matching",
+                       "customer_support_and_recovery", "platform_usability",
+                       "alternatives_and_off_platform", "recurring_need_and_reminders",
+                       "household_planning", "other", "unknown"},
+    "repeat_evidence": {"explicit_repeat", "explicit_non_repeat", "none"},
+    "confidence": {"low", "medium", "high"},
+}
+
+
+def validate_labels(labels: dict, source_text: str) -> tuple[dict, list[str]]:
+    """Deterministically constrain model output and verify evidence spans."""
+    cleaned = dict(labels)
+    invalid = []
+    for field, allowed in ENUMS.items():
+        value = cleaned.get(field)
+        if field == "category" and isinstance(value, str):
+            match = next((item for item in allowed if item.lower() == value.strip().lower()), None)
+            value = match
+        elif isinstance(value, str):
+            value = value.strip().lower()
+        if value not in allowed:
+            cleaned[field] = "unknown" if field not in {"repeat_evidence"} else "none"
+            invalid.append(field)
+        else:
+            cleaned[field] = value
+    factors = cleaned.get("decision_factors", [])
+    if not isinstance(factors, list):
+        cleaned["decision_factors"] = []
+        invalid.append("decision_factors")
+    else:
+        cleaned["decision_factors"] = [str(x).strip()[:160] for x in factors[:8] if str(x).strip()]
+    for field in ("need_or_trigger", "expectation", "outcome", "alternative_or_workaround",
+                  "uncertainty_note", "city"):
+        value = cleaned.get(field, "unknown")
+        if not isinstance(value, str):
+            cleaned[field] = "unknown"
+            invalid.append(field)
+        else:
+            cleaned[field] = value.strip()[:500] or "unknown"
+    quote = cleaned.get("evidence_quote", "")
+    if not isinstance(quote, str):
+        quote = ""
+    quote = quote.strip()
+    valid_quote = bool(quote) and quote in source_text and len(quote.split()) <= 25
+    cleaned["evidence_quote"] = quote if valid_quote else ""
+    cleaned["evidence_quote_valid"] = valid_quote
+    if not valid_quote:
+        invalid.append("evidence_quote")
+    return cleaned, invalid
+
 
 def _client():
     if AI_PROVIDER in ("none", ""):
@@ -81,16 +144,15 @@ def analyse_pending(limit: int = 50, pause_seconds: float = 2.1) -> dict:
     conn = connect()
     rows = conn.execute("""SELECT e.id,e.text FROM evidence e LEFT JOIN ai_labels a ON a.evidence_id=e.id
       WHERE a.evidence_id IS NULL OR a.error != '' ORDER BY e.collected_at LIMIT ?""", (limit,)).fetchall()
-    done = failed = quote_invalid = 0
+    done = failed = quote_invalid = schema_invalid = 0
     for row in rows:
         try:
             labels = classify(row["text"])
-            quote = str(labels.get("evidence_quote", "")).strip()
-            valid = bool(quote) and quote in row["text"]
-            labels["evidence_quote_valid"] = valid
-            if not valid:
-                labels["evidence_quote"] = ""
+            labels, invalid_fields = validate_labels(labels, row["text"])
+            if "evidence_quote" in invalid_fields:
                 quote_invalid += 1
+            if invalid_fields:
+                schema_invalid += 1
             conn.execute("INSERT OR REPLACE INTO ai_labels VALUES (?,?,?,?,?,?,?)",
                 (row["id"], AI_PROVIDER, AI_MODEL, PROMPT_VERSION,
                  json.dumps(labels, ensure_ascii=False),
@@ -105,5 +167,5 @@ def analyse_pending(limit: int = 50, pause_seconds: float = 2.1) -> dict:
         time.sleep(max(0, pause_seconds))
     conn.close()
     return {"attempted": len(rows), "analysed": done, "failed": failed,
-            "invalid_or_missing_quotes": quote_invalid, "prompt_version": PROMPT_VERSION,
+            "invalid_or_missing_quotes": quote_invalid, "records_with_schema_issues": schema_invalid, "prompt_version": PROMPT_VERSION,
             "provider": AI_PROVIDER, "model": AI_MODEL}
