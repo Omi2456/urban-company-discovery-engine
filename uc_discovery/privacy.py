@@ -10,7 +10,7 @@ _KNOWN_NON_PERSON_PHRASES = {
     "excellent excellent", "fraud one", "need fabrication", "plumber he",
 }
 _NAME_CONTEXT = re.compile(
-    r"(?i)\b(complaint against|against|with|the|by|called|contacted|spoke to|talked to|"
+    r"\b((?i:complaint against|against|with|the|by|called|contacted|spoke to|talked to|
     r"technician|professional|agent|executive)\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+){1,2})"
 )
 _LEADING_NAME = re.compile(
