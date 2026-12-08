@@ -8,6 +8,7 @@ from .config import DB_PATH, EXPORT_DIR
 from .evaluation import evaluate
 from .ai import analyse_pending
 from .collectors.playstore import collect as collect_playstore
+from .collectors.apple import collect as collect_apple
 
 app=typer.Typer(no_args_is_help=True, help="Urban Company evidence-first discovery pipeline")
 
@@ -39,11 +40,18 @@ def collect_playstore_cmd(app_id: str=typer.Option(...,help="Google Play app pac
     print(ingest_records(rows))
     print(f"Fetched {len(rows)} reviews. Check source terms and collector coverage before scaling.")
 
+@app.command("collect-appstore")
+def collect_appstore_cmd(app_id: str=typer.Option(...,help="Apple App Store numeric app ID"),
+                         country: str="in", page: int=typer.Option(1,min=1,max=10)):
+    rows=collect_apple(app_id,country,page)
+    print(ingest_records(rows))
+    print(f"Fetched {len(rows)} public RSS reviews. Feed availability and pagination are limited.")
+
 @app.command()
 def analyse(limit: int=typer.Option(50,min=1,max=1000)):
     print(analyse_pending(limit))
 
-@app.command()
+@app.command("evaluate")
 def evaluate_cmd():
     print(json.dumps(evaluate(),indent=2))
 
