@@ -39,6 +39,11 @@ Coding rules:
 8. evidence_quote must be copied exactly from source text. Never fabricate or paraphrase a quote.
 9. Use unknown, unclear, none, or [] rather than guessing. Do not turn missing evidence into negative evidence.
 10. Do not include personally identifying information in extracted fields or quotes."""
+FALLBACKS = {"relevance": "uncertain", "first_hand": "unclear", "brand_context": "unclear",
+             "category": "unknown", "journey_stage": "unknown",
+             "planned_reactive_or_avoided": "unknown", "friction_theme": "unknown",
+             "repeat_evidence": "none", "confidence": "low"}
+
 ENUMS = {
     "relevance": {"relevant", "irrelevant", "uncertain"},
     "first_hand": {"yes", "no", "unclear"},
@@ -73,7 +78,7 @@ def validate_labels(labels: dict, source_text: str) -> tuple[dict, list[str]]:
         elif isinstance(value, str):
             value = value.strip().lower()
         if value not in allowed:
-            cleaned[field] = "unknown" if field not in {"repeat_evidence"} else "none"
+            cleaned[field] = FALLBACKS[field]
             invalid.append(field)
         else:
             cleaned[field] = value
