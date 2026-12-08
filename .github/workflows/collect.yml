@@ -54,7 +54,7 @@ jobs:
           python -m uc_discovery.cli collect-reddit --subreddit bangalore --query '"Urban Company"' --count 100 || true
       - name: Audit a sample of original source URLs
         run: python -m uc_discovery.cli audit-urls --sample-per-source 10
-      - name: Run small AI pilot when Groq credentials are configured
+      - name: Run bounded 20-record AI pilot when Groq credentials are configured
         env:
           AI_PROVIDER: groq
           AI_BASE_URL: https://api.groq.com/openai/v1
@@ -64,7 +64,7 @@ jobs:
           if [ -z "$AI_API_KEY" ]; then
             echo "GROQ_API_KEY is not configured; preserving raw evidence and skipping AI analysis."
           else
-            python -m uc_discovery.cli analyse --limit 50
+            python -m uc_discovery.cli analyse --limit 20
           fi
       - name: Build human-annotation candidate sample
         run: python -m uc_discovery.cli sample-golden --count 40 --seed 20261208
