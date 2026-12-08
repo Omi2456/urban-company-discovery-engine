@@ -49,3 +49,6 @@ python -m uc_discovery.cli evaluate --split development
 ```
 
 The import stores human labels separately from AI labels. Do not add model predictions to the human-label columns. For the final report, evaluate the frozen holdout split separately; do not use development rows as the headline score. The import preserves the split in the human-label record. Use `--split holdout` for the final diagnostic; use `--split development` only while iterating. Do not use the all-rows score as the headline result.
+
+
+The `recommendation_source`, `household_context`, and `acquisition_channel` fields directly support the brief's questions about who customers turn to and differences by household/acquisition source. Expect substantial unknowns in public posts; do not fill gaps using subreddit membership or demographics. Validate these dimensions in primary interviews.
