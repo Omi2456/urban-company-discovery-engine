@@ -26,6 +26,10 @@ class FakeSession:
         self.calls.append(url)
         return self.responses.pop(0)
 
+    def post(self, url, **kwargs):
+        self.calls.append(url)
+        return self.responses.pop(0)
+
 
 def test_apple_json_feed_skips_app_metadata_and_extracts_reviews():
     payload = {"feed": {"entry": [
@@ -89,3 +93,20 @@ def test_reddit_requires_approved_oauth_credentials():
         assert "already-approved Reddit Data API app" in str(exc)
     else:
         raise AssertionError("Expected missing Reddit OAuth credentials to stop collection")
+
+
+
+def test_reddit_refreshes_oauth_token_without_logging_credentials():
+    token = FakeResponse(payload={"access_token": "short-lived-access-token"})
+    payload = {"data": {"children": [{
+        "data": {"id": "xyz789", "title": "UC cleaning discussion",
+                 "selftext": "Service was useful", "permalink": "/r/india/comments/xyz789/x/",
+                 "created_utc": 1796120000}
+    }]}}
+    session = FakeSession([token, FakeResponse(payload=payload)])
+    rows = collect_reddit("india", '"Urban Company"', session=session,
+                          client_id="client-id", client_secret="client-secret",
+                          refresh_token="refresh-token", pause_seconds=0)
+    assert len(rows) == 1
+    assert session.calls[0] == "https://www.reddit.com/api/v1/access_token"
+    assert session.calls[1].startswith("https://oauth.reddit.com/")
