@@ -10,6 +10,7 @@ from .config import DB_PATH, EXPORT_DIR
 from .evaluation import evaluate
 from .ai import analyse_pending, PROMPT_VERSION, SCREEN_PROMPT_VERSION
 from .quality import audit_source_urls
+from .privacy import redact_pii
 
 app = typer.Typer(no_args_is_help=True, help="Urban Company evidence-first discovery pipeline")
 
@@ -85,13 +86,13 @@ def sample_golden(
     count: int = typer.Option(40, min=10, max=200),
     seed: str = typer.Option("20261208"),
 ):
-    """Create a source-balanced, deterministic human-annotation candidate sample."""
+    """Create a source-balanced, PII-redacted human-annotation candidate sample."""
     conn = connect()
     sources = [r[0] for r in conn.execute("SELECT DISTINCT source FROM evidence ORDER BY source")]
     pools = {}
     for source in sources:
         pools[source] = conn.execute(
-            "SELECT id,source,source_type,source_url,published_at,rating,title,text FROM evidence WHERE source=?",
+            "SELECT id,source,source_type,published_at,rating,title,text FROM evidence WHERE source=?",
             (source,),
         ).fetchall()
         pools[source] = sorted(
@@ -112,23 +113,28 @@ def sample_golden(
     conn.close()
     EXPORT_DIR.mkdir(parents=True, exist_ok=True)
     path = EXPORT_DIR / "golden_set_candidates.csv"
-    fields = ["split","evidence_id","source","source_type","source_url","published_at",
-              "rating","title","text","annotator_code","relevance","first_hand",
-              "brand_context","category","city","journey_stage","friction_theme",
-              "repeat_evidence","planned_reactive_or_avoided","evidence_quote","notes"]
+    fields = ["split","annotation_id","source","source_type","published_at","rating",
+              "title","text","annotator_code","relevance","first_hand","brand_context",
+              "category","city","journey_stage","friction_theme","repeat_evidence",
+              "planned_reactive_or_avoided","evidence_quote","notes"]
     with path.open("w",encoding="utf-8-sig",newline="") as handle:
         writer = csv.DictWriter(handle,fieldnames=fields)
         writer.writeheader()
         for index,row in enumerate(selected):
-            record={key: row[key] for key in ("source","source_type","source_url","published_at","rating","title","text")}
-            record["evidence_id"]=row["id"]
-            record["split"]="development" if index % 2 == 0 else "holdout"
+            record = {key: row[key] for key in ("source","source_type","published_at","rating")}
+            record["annotation_id"] = hashlib.sha256(row["id"].encode()).hexdigest()[:20]
+            record["title"] = redact_pii(row["title"] or "")
+            record["text"] = redact_pii(row["text"] or "")
+            record["split"] = "development" if index % 2 == 0 else "holdout"
             record.update({key:"" for key in fields if key not in record})
+            record["notes"] = "PII redaction applied; source URL and author identifiers omitted."
             writer.writerow(record)
-    print({"candidate_records":len(selected),"source_counts":{s:sum(r["source"]==s for r in selected) for s in sources},
+    print({"candidate_records":len(selected),
+           "source_counts":{s:sum(r["source"]==s for r in selected) for s in sources},
            "development":sum(i%2==0 for i in range(len(selected))),
-           "holdout":sum(i%2==1 for i in range(len(selected))),"path":str(path),
-           "warning":"Human labels must be completed independently; AI predictions are intentionally omitted."})
+           "holdout":sum(i%2==1 for i in range(len(selected))),
+           "path":str(path),
+           "warning":"Best-effort PII redaction is not perfect. Human labels must be completed independently; AI predictions are intentionally omitted."})
 
 
 @app.command()
