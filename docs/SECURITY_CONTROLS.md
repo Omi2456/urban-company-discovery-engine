@@ -4,7 +4,7 @@
 
 - Collect only publicly accessible Google Play reviews, Apple's public customer-review RSS feed, and Reddit public RSS search results.
 - Do not use logged-in Urban Company accounts, private groups, paywalls, CAPTCHA bypasses, browser cookies, or unauthorised APIs.
-- Reddit's public RSS feeds were discontinued in November 2026 and unauthenticated JSON endpoints are not used. Reddit collection requires an already-approved OAuth Data API app and refresh token; otherwise it is explicitly skipped. No cookies, browser sessions, password grants, proxies, or access-control bypasses are used.
+- Reddit's public RSS feeds were discontinued in November 2026 and unauthenticated JSON endpoints are not used. Automated Reddit collection requires an already-approved OAuth Data API app and refresh token; otherwise it is explicitly skipped. A separate 16-record public search-index excerpt seed is manually curated, source-linked and clearly marked as a convenience sample; it is not a full-post scrape. No cookies, browser sessions, password grants, proxies, or access-control bypasses are used.
 - Reviewer usernames and profile data are not retained.
 - The public repository and public dashboard must not contain the SQLite research database, full raw review corpus, source URLs, usernames or direct source identifiers.
 - A 40-row, best-effort PII-redacted annotation sample may be uploaded as a short-lived GitHub Actions artifact. It contains pseudonymous IDs, no source URLs or author metadata, and redacts common email, phone, URL and long numeric identifiers. This is a small research sample, not a guarantee of perfect anonymisation.
@@ -32,7 +32,7 @@
 ## Operational limitations
 
 - Apple RSS is an undocumented public feed with a limited recent-review window, intermittent empty pages, and no guarantee of complete coverage.
-- Reddit has discontinued public RSS and is transitioning Data API access. New public API access requests closed October 31, 2026; only already-approved app access may be usable. If no approved credentials exist, Reddit remains unavailable and the limitation must be disclosed.
+- Reddit has discontinued public RSS and is transitioning Data API access. New public API access requests closed October 31, 2026; only already-approved app access may be usable. The manual search-index seed is limited and non-representative; disclose that it is not an automated Reddit corpus.
 - Google Play pagination can return fewer reviews than the requested maximum.
 - Public conversations are self-selected and cannot establish population-level booking or retention rates.
 - A successful workflow run means the steps completed; it does not mean all sources returned records or that AI classification was accurate. Always report actual per-source counts and AI success/failure counts.
