@@ -31,10 +31,13 @@ if not DATA_PATH.exists():
 data=json.loads(DATA_PATH.read_text(encoding="utf-8"))
 corpus=data.get("corpus",{})
 pilot=data.get("ai_pilot",{})
-a,b,c=st.columns(3)
+screening=pilot.get("screening",{})
+a,b,c,d=st.columns(4)
 a.metric("Public records collected",f"{corpus.get('records',0):,}")
-b.metric("AI pilot labels",f"{pilot.get('successfully_labelled',0):,}")
-c.metric("URL audit sample",f"{data.get('source_url_audit',{}).get('sampled_records',0):,}")
+b.metric("Pass 1 screened",f"{screening.get('successfully_screened',0):,}")
+c.metric("Pass 2 detailed labels",f"{pilot.get('successfully_labelled',0):,}")
+d.metric("URL audit sample",f"{data.get('source_url_audit',{}).get('sampled_records',0):,}")
+st.caption(f"Pass 1 candidates: {screening.get('candidate_records',0):,} · Screening failures: {screening.get('failed',0):,}")
 
 st.markdown('<div class="uc-note"><b>Interpretation guardrail:</b> These are public records, not unique customers or bookings. Reviews and forum posts are self-selected. A complaint or positive review does not prove repeat or non-repeat behaviour.</div>',unsafe_allow_html=True)
 
