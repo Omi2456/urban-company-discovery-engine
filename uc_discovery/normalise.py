@@ -4,7 +4,7 @@ from urllib.parse import urlsplit, urlunsplit
 
 
 def clean_text(value: str) -> str:
-    return re.sub(r"\s+", " ", (value or "")).strip()
+    return re.sub(r"\\n|\s+", " ", (value or "")).strip()
 
 
 def canonical_url(url: str) -> str:
