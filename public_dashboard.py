@@ -1,0 +1,71 @@
+import json
+from pathlib import Path
+
+import pandas as pd
+import streamlit as st
+
+DATA_PATH = Path("public_data/public_insights.json")
+
+st.set_page_config(page_title="Urban Company | Evidence Intelligence", page_icon="UC", layout="wide")
+st.markdown("""
+<style>
+.stApp{background:#fff;color:#17131f}
+.block-container{max-width:1280px;padding-top:2rem}
+.uc-line{height:5px;background:#6E42E5;border-radius:6px;margin-bottom:22px}
+.uc-kicker{color:#6E42E5;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.uc-title{font-size:36px;font-weight:800;letter-spacing:-1.1px;margin:4px 0}
+.uc-sub{font-size:15px;color:#615c69;max-width:850px;line-height:1.55}
+.uc-note{background:#F5F2FD;border-left:4px solid #6E42E5;padding:13px 16px;border-radius:7px;margin:18px 0}
+[data-testid="stMetric"]{border:1px solid #e8e4ef;border-radius:10px;padding:14px}
+</style>
+<div class="uc-line"></div>
+<div class="uc-kicker">Consumer growth · Public evidence</div>
+<div class="uc-title">What brings customers back?</div>
+<div class="uc-sub">An evidence-first exploration of public conversations about home services in India—from need recognition and provider choice to service outcomes and repeat consideration.</div>
+""",unsafe_allow_html=True)
+
+if not DATA_PATH.exists():
+    st.info("The public aggregate dataset has not been published yet. This page intentionally does not read the private research database or display raw review text.")
+    st.stop()
+
+data=json.loads(DATA_PATH.read_text(encoding="utf-8"))
+corpus=data.get("corpus",{})
+pilot=data.get("ai_pilot",{})
+a,b,c=st.columns(3)
+a.metric("Public records collected",f"{corpus.get('records',0):,}")
+b.metric("AI pilot labels",f"{pilot.get('successfully_labelled',0):,}")
+c.metric("URL audit sample",f"{data.get('source_url_audit',{}).get('sampled_records',0):,}")
+
+st.markdown('<div class="uc-note"><b>Interpretation guardrail:</b> These are public records, not unique customers or bookings. Reviews and forum posts are self-selected. A complaint or positive review does not prove repeat or non-repeat behaviour.</div>',unsafe_allow_html=True)
+
+st.subheader("Source coverage")
+source_data=corpus.get("by_source",{})
+if source_data:
+    frame=pd.DataFrame([{"Source":k.replace("_"," ").title(),"Records":v} for k,v in source_data.items()])
+    st.bar_chart(frame.set_index("Source"))
+else:
+    st.caption("No verified source counts are available yet.")
+
+st.subheader("What the AI pilot is extracting")
+st.caption(f"Prompt version: {pilot.get('prompt_version','not available')} · Exploratory labels only; not a validated model score.")
+counts=pilot.get("counts",{})
+for key,title in [("friction_theme","Friction themes"),("journey_stage","Journey stages"),("category","Service categories"),("planned_reactive_or_avoided","Need context"),("repeat_evidence","Explicit repeat evidence")]:
+    values=counts.get(key,{})
+    with st.expander(title,expanded=(key=="friction_theme")):
+        if values:
+            frame=pd.DataFrame([{"Label":k.replace("_"," ").title(),"Records":v} for k,v in values.items() if k not in ("unknown","not_stated")])
+            if not frame.empty: st.bar_chart(frame.set_index("Label"))
+            else: st.caption("No non-unknown labels in the current pilot.")
+        else:
+            st.caption("No AI labels available yet.")
+
+audit=data.get("source_url_audit",{})
+st.subheader("Source-link quality check")
+st.write(f"Checked {audit.get('sampled_records',0)} deterministic sample URLs. This is a reachability check, not proof of source authorship.")
+if audit.get("by_source"):
+    st.dataframe(pd.DataFrame([{"Source":k,"Results":str(v)} for k,v in audit["by_source"].items()]),use_container_width=True,hide_index=True)
+
+st.subheader("Limitations")
+for item in data.get("limitations",[]): st.markdown(f"- {item}")
+st.caption(f"Aggregate export generated: {data.get('generated_at','not available')}")
+st.caption("Independent research prototype · Not affiliated with or endorsed by Urban Company · No raw review text, usernames, or customer identifiers are displayed.")
