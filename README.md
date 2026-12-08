@@ -16,7 +16,7 @@ See [`docs/ENGINE_METHOD.md`](docs/ENGINE_METHOD.md) for a question-by-question 
 
 ## Architecture
 
-1. Collect public Google Play reviews with continuation-token pagination; optionally collect public Reddit search results and Apple's public review RSS feed.
+1. Collect public Google Play reviews with continuation-token pagination, Apple's public customer-review RSS feed, and Reddit public RSS search results. Reddit collection is paced and stops on access/rate-limit errors.
 2. Normalise and deduplicate records while preserving source URL, date, rating, language and source metadata. Do not retain reviewer usernames.
 3. Run relevance and journey analysis with a configurable OpenAI-compatible model (Groq supported).
 4. Validate exact evidence quotes and compare predictions against a human-labelled golden set and blind holdout.
@@ -46,11 +46,11 @@ python -m uc_discovery.cli collect-reddit --subreddit india --query "Urban Compa
 python -m uc_discovery.cli stats
 ```
 
-Play Store count is a per-language maximum, not a guarantee. Pagination may end early. Reddit's unauthenticated public endpoint may return 403/429 or limited results; the collector stops rather than bypassing restrictions. Expand to relevant subreddits only after checking actual availability and relevance. Apple RSS is optional and limited.
+Play Store count is a per-language maximum, not a guarantee. Pagination may end early. Reddit uses public RSS only because unauthenticated JSON access has been restricted. RSS availability and rate limits may constrain coverage; the collector stops rather than bypassing restrictions. Apple's public RSS feed is also limited to a small recent-review window and can return empty cached pages; the collector tries alternate feed representations and records actual yield.
 
 ### GitHub Actions collection
 
-Open **Actions → Collect public evidence → Run workflow**. The workflow targets up to 10,000 English and 10,000 Hindi Play Store reviews (actual pagination yield may be lower), attempts the public Apple RSS feed and public Reddit search, audits a deterministic sample of source URLs, builds a 40-row human-annotation candidate file, and uploads the private raw-data artifact. When `GROQ_API_KEY` is configured, it runs a bounded 20-record source/language-stratified AI pilot. Never place the key in source code, commit history, or chat. The private research artifact expires after seven days. The workflow also publishes only aggregate counts to `public_data/public_insights.json` for the read-only dashboard; it does not publish raw review text, usernames, or evidence IDs.
+Open **Actions → Collect public evidence → Run workflow**. The workflow targets up to 10,000 English and 10,000 Hindi Play Store reviews (actual pagination yield may be lower), collects from the public Apple RSS feed and Reddit RSS search, audits a deterministic sample of source URLs, and creates a 40-row human-annotation candidate file on the runner. Raw review text and the research database are never uploaded as public workflow artifacts or committed to this public repository. The AI pilot is opt-in (`run_ai=true`) and limited to 10 records per manual run; the default collection run does not consume LLM quota. Never place the key in source code, commit history, logs, or chat. The workflow publishes only aggregate counts to `public_data/public_insights.json` for the read-only dashboard; it does not publish raw review text, usernames, or evidence IDs.
 
 ## AI configuration
 
@@ -65,13 +65,13 @@ The model is a labelling assistant, not ground truth. Preserve unknown/not-state
 
 ## Golden set and evaluation protocol
 
-After a collection run, the workflow creates `exports/golden_set_candidates.csv` in the private artifact. The same sample can be reproduced locally with:
+After a collection run, the workflow creates `exports/golden_set_candidates.csv` on the ephemeral runner. The same sample can be reproduced locally when the local research database is available with:
 
 ```bash
 python -m uc_discovery.cli sample-golden --count 40 --seed 20261208
 ```
 
-The candidate file is source-balanced and split into development and holdout rows. It is a convenience sample, not a statistically representative sample. Follow `docs/GOLDEN_SET_PROTOCOL.md`; annotate independently without seeing AI predictions and freeze holdout labels before evaluation.
+The candidate file is source-balanced and split into development and holdout rows. The workflow does not publish this raw-text annotation file because the repository is public. It is a convenience sample, not a statistically representative sample. Follow `docs/GOLDEN_SET_PROTOCOL.md`; annotate independently without seeing AI predictions and freeze holdout labels before evaluation.
 
 
 
