@@ -136,6 +136,33 @@ def analyse(limit: int = typer.Option(50, min=1, max=3000)):
     print(analyse_pending(limit, pause_seconds=2.1))
 
 
+
+@app.command("import-human-labels")
+def import_human_labels(path: Path):
+    """Import independently completed human annotations from a CSV."""
+    from .evaluation import add_human_label
+    label_fields = ["relevance","first_hand","brand_context","category","city",
+                    "journey_stage","friction_theme","repeat_evidence",
+                    "planned_reactive_or_avoided","evidence_quote"]
+    imported = skipped = 0
+    with path.open(encoding="utf-8-sig", newline="") as handle:
+        for row in csv.DictReader(handle):
+            evidence_id = (row.get("evidence_id") or "").strip()
+            annotator = (row.get("annotator_code") or "").strip()
+            if not evidence_id or not annotator:
+                skipped += 1
+                continue
+            labels = {key:(row.get(key) or "").strip() for key in label_fields}
+            labels = {key:value for key,value in labels.items() if value}
+            if not labels:
+                skipped += 1
+                continue
+            add_human_label(evidence_id, annotator, labels, (row.get("notes") or "").strip())
+            imported += 1
+    print({"human_labels_imported":imported,"rows_skipped":skipped,
+           "note":"Human labels remain separate from AI predictions; annotate without viewing AI outputs."})
+
+
 @app.command("evaluate")
 def evaluate_cmd():
     print(json.dumps(evaluate(), indent=2))
