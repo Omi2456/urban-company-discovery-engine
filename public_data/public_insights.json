@@ -214,5 +214,36 @@
     "AI labels are exploratory until checked against an independently human-labelled holdout set.",
     "URL reachability does not prove authorship or continued visibility of source content.",
     "Counts describe collected public records, not unique Urban Company customers or bookings."
+  ],
+  "historical_ai_pilots": [
+    {
+      "run_id": "48058790106",
+      "generated_at": "2026-12-08T12:17:00Z",
+      "model": "qwen/qwen3.8-27b",
+      "screened": 10,
+      "candidates": 1,
+      "screening_failures": 0,
+      "detailed_labels": 1,
+      "schema_issue_records": 0,
+      "exact_quote_checks": {
+        "checked": 1,
+        "valid": 1
+      }
+    },
+    {
+      "run_id": "48060758151",
+      "generated_at": "2026-12-08T12:32:00Z",
+      "model": "qwen/qwen3.8-27b",
+      "screened": 0,
+      "candidates": 0,
+      "screening_failures": 1,
+      "detailed_labels": 0,
+      "schema_issue_records": 0,
+      "exact_quote_checks": {
+        "checked": 0,
+        "valid": 0
+      },
+      "note": "First screening request returned HTTP 429; 39 of 40 selected records were not attempted."
+    }
   ]
 }
