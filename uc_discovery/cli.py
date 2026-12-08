@@ -9,7 +9,7 @@ from .db import connect
 from .ingest import import_csv, ingest_records
 from .config import DB_PATH, EXPORT_DIR
 from .evaluation import evaluate
-from .ai import analyse_pending, PROMPT_VERSION, SCREEN_PROMPT_VERSION
+from .ai import analyse_pending, PROMPT_VERSION, SCREEN_PROMPT_VERSION, AI_MODEL
 from .quality import audit_source_urls
 from .privacy import redact_pii
 
