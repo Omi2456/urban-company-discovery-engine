@@ -63,6 +63,13 @@ jobs:
             python -m uc_discovery.cli collect-reddit --subreddit pune --query '"Urban Company"' --count 100
             python -m uc_discovery.cli collect-reddit --subreddit bangalore --query '"Urban Company"' --count 100
           fi
+      - name: Restore pseudonymous AI labels from previous runs
+        run: |
+          if [ -f public_data/ai_label_cache.json ]; then
+            python -m uc_discovery.cli import-ai-cache --path public_data/ai_label_cache.json
+          else
+            echo "No prior AI cache; this run starts with unlabelled evidence."
+          fi
       - name: Audit a sample of original source URLs
         run: python -m uc_discovery.cli audit-urls --sample-per-source 10
       - name: Run bounded AI pilot only when explicitly requested
@@ -78,6 +85,8 @@ jobs:
           else
             python -m uc_discovery.cli analyse --limit 40 --retry-failed
           fi
+      - name: Export pseudonymous AI label cache
+        run: python -m uc_discovery.cli export-ai-cache --path public_data/ai_label_cache.json
       - name: Build human-annotation candidate sample
         run: python -m uc_discovery.cli sample-golden --count 40 --seed 20261208
       - name: Import independent human annotations when available
@@ -104,19 +113,21 @@ jobs:
         run: |
           python -m uc_discovery.cli stats
           python -m uc_discovery.cli export-public
-      - name: Publish aggregate-only dashboard snapshot
+      - name: Publish aggregate snapshot and pseudonymous AI cache
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir -p public_data
-          CONTENT="$(base64 -w 0 exports/public_insights.json)"
-          SHA="$(gh api "repos/$GITHUB_REPOSITORY/contents/public_data/public_insights.json" --jq .sha 2>/dev/null || true)"
-          if [ -n "$SHA" ]; then
-            gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/public_data/public_insights.json" \
-              -f message="Publish aggregate public evidence snapshot" \
-              -f content="$CONTENT" -f sha="$SHA"
-          else
-            gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/public_data/public_insights.json" \
-              -f message="Publish aggregate public evidence snapshot" \
-              -f content="$CONTENT"
-          fi
+          cp exports/public_insights.json public_data/public_insights.json
+          for FILE in public_insights.json ai_label_cache.json; do
+            CONTENT="$(base64 -w 0 "public_data/$FILE")"
+            SHA="$(gh api "repos/$GITHUB_REPOSITORY/contents/public_data/$FILE" --jq .sha 2>/dev/null || true)"
+            if [ -n "$SHA" ]; then
+              gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/public_data/$FILE" \
+                -f message="Publish aggregate evidence and pseudonymous AI cache" \
+                -f content="$CONTENT" -f sha="$SHA"
+            else
+              gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/public_data/$FILE" \
+                -f message="Publish aggregate evidence and pseudonymous AI cache" \
+                -f content="$CONTENT"
+            fi
+          done
