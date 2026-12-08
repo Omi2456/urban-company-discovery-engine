@@ -12,3 +12,5 @@ data/processed/*
 !data/processed/.gitkeep
 .streamlit/secrets.toml
 .DS_Store
+exports/*
+!exports/.gitkeep
