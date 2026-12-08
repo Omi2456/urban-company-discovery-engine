@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T12:12:31.648509+00:00",
+  "generated_at": "2026-12-08T12:20:26.751951+00:00",
   "corpus": {
     "records": 7250,
     "by_source": {
@@ -37,10 +37,16 @@
     ]
   },
   "ai_pilot": {
+    "screening": {
+      "successfully_screened": 0,
+      "candidate_records": 0,
+      "failed": 0,
+      "prompt_version": "uc-screen-v1"
+    },
     "successfully_labelled": 0,
     "labelled_by_source_language": {},
     "records_with_schema_issues": 0,
-    "prompt_version": "uc-discovery-v4",
+    "prompt_version": "uc-discovery-v5-two-pass",
     "counts": {
       "category": {},
       "journey_stage": {},
