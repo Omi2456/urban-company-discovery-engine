@@ -35,7 +35,7 @@ The prior unauthenticated Reddit RSS collector returned HTTP 404. Reddit discont
 ### Latest implementation
 
 - Provider: Groq-compatible OpenAI API
-- Configured model default: `openai/gpt-oss-20b`
+- Current workflow default model: `qwen/qwen3.8-27b` (not yet evaluated). The earlier failed pilot used `openai/gpt-oss-20b`.
 - Pass 1 prompt: `uc-screen-v1` — relevance, first-hand status, brand context and candidate screening
 - Pass 2 prompt: `uc-discovery-v5-two-pass` — detailed journey, need, category, expectation, outcome, friction, workaround and explicit repeat evidence
 - Deterministic checks: controlled enums, exact source-substring quote validation (maximum 25 words), unknown-preserving rules
