@@ -46,6 +46,19 @@ if source_data:
 else:
     st.caption("No verified source counts are available yet.")
 
+coverage=corpus.get("source_coverage",[])
+if coverage:
+    st.caption("Collection coverage by platform (publication dates are source-provided; missing dates remain missing).")
+    st.dataframe(pd.DataFrame([{
+        "Source":row.get("source","").replace("_"," ").title(),
+        "Records":row.get("records",0),
+        "Earliest publication":row.get("first_published") or "Not available",
+        "Latest publication":row.get("last_published") or "Not available",
+        "Rated records":row.get("records_with_rating",0),
+        "Languages":", ".join(f"{k}: {v}" for k,v in row.get("languages",{}).items())
+    } for row in coverage]),use_container_width=True,hide_index=True)
+
+
 st.subheader("What the AI pilot is extracting")
 st.caption(f"Prompt version: {pilot.get('prompt_version','not available')} · Exploratory labels only; not a validated model score.")
 counts=pilot.get("counts",{})
