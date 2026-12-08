@@ -46,14 +46,23 @@ jobs:
             python -m uc_discovery.cli collect-appstore --app-id 1032480595 --country in --page "$PAGE" || echo "Apple page $PAGE unavailable; continuing to later pages."
             sleep 1
           done
-      - name: Collect public Reddit discussions (RSS only; respectful pacing)
+      - name: Collect public Reddit discussions through approved OAuth API
         continue-on-error: true
+        env:
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+          REDDIT_REFRESH_TOKEN: ${{ secrets.REDDIT_REFRESH_TOKEN }}
+          REDDIT_USER_AGENT: UCDiscoveryEngine/1.0 (public product research)
         run: |
-          set -e
-          python -m uc_discovery.cli collect-reddit --subreddit mumbai --query '"Urban Company"' --count 100
-          python -m uc_discovery.cli collect-reddit --subreddit india --query '"Urban Company"' --count 100
-          python -m uc_discovery.cli collect-reddit --subreddit pune --query '"Urban Company"' --count 100
-          python -m uc_discovery.cli collect-reddit --subreddit bangalore --query '"Urban Company"' --count 100
+          if [ -z "$REDDIT_CLIENT_ID" ] || [ -z "$REDDIT_CLIENT_SECRET" ] || [ -z "$REDDIT_REFRESH_TOKEN" ]; then
+            echo "Reddit skipped: an already-approved Reddit Data API app is required. Unauthenticated JSON/RSS collection is not attempted."
+          else
+            set -e
+            python -m uc_discovery.cli collect-reddit --subreddit mumbai --query '"Urban Company"' --count 100
+            python -m uc_discovery.cli collect-reddit --subreddit india --query '"Urban Company"' --count 100
+            python -m uc_discovery.cli collect-reddit --subreddit pune --query '"Urban Company"' --count 100
+            python -m uc_discovery.cli collect-reddit --subreddit bangalore --query '"Urban Company"' --count 100
+          fi
       - name: Audit a sample of original source URLs
         run: python -m uc_discovery.cli audit-urls --sample-per-source 10
       - name: Run bounded AI pilot only when explicitly requested
