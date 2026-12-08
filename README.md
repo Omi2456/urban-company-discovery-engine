@@ -16,7 +16,7 @@ See [`docs/ENGINE_METHOD.md`](docs/ENGINE_METHOD.md) for a question-by-question 
 
 ## Architecture
 
-1. Collect public Google Play reviews with continuation-token pagination, Apple's public customer-review RSS feed, and Reddit public RSS search results. Reddit collection is paced and stops on access/rate-limit errors.
+1. Collect public Google Play reviews with continuation-token pagination, Apple's public customer-review RSS feed, and Reddit public posts through an already-approved OAuth Data API app.
 2. Normalise and deduplicate records while preserving source URL, date, rating, language and source metadata. Do not retain reviewer usernames.
 3. Run relevance and journey analysis with a configurable OpenAI-compatible model (Groq supported).
 4. Validate exact evidence quotes and compare predictions against a human-labelled golden set and blind holdout.
@@ -46,11 +46,11 @@ python -m uc_discovery.cli collect-reddit --subreddit india --query "Urban Compa
 python -m uc_discovery.cli stats
 ```
 
-Play Store count is a per-language maximum, not a guarantee. Pagination may end early. Reddit uses public RSS only because unauthenticated JSON access has been restricted. RSS availability and rate limits may constrain coverage; the collector stops rather than bypassing restrictions. Apple's public RSS feed is also limited to a small recent-review window and can return empty cached pages; the collector tries alternate feed representations and records actual yield.
+Play Store count is a per-language maximum, not a guarantee. Pagination may end early. Reddit discontinued public RSS in November 2026 and unauthenticated JSON access is restricted. The collector therefore requires an already-approved OAuth Data API app; it skips Reddit rather than attempting unauthenticated access. New Data API access requests closed on October 31, 2026, so this may not be obtainable for a new project. Apple's public RSS feed is limited to a small recent-review window and can return empty cached pages; the collector tries alternate feed representations and records actual yield.
 
 ### GitHub Actions collection
 
-Open **Actions → Collect public evidence → Run workflow**. The workflow targets up to 10,000 English and 10,000 Hindi Play Store reviews (actual pagination yield may be lower), collects from the public Apple RSS feed and Reddit RSS search, audits a deterministic sample of source URLs, and creates a 40-row human-annotation candidate file on the runner. Raw review text and the research database are never uploaded as public workflow artifacts or committed to this public repository. The AI pilot is opt-in (`run_ai=true`) and limited to 10 records per manual run; the default collection run does not consume LLM quota. Never place the key in source code, commit history, logs, or chat. The workflow publishes only aggregate counts to `public_data/public_insights.json` for the read-only dashboard; it does not publish raw review text, usernames, or evidence IDs.
+Open **Actions → Collect public evidence → Run workflow**. The workflow targets up to 10,000 English and 10,000 Hindi Play Store reviews (actual pagination yield may be lower), collects from the public Apple RSS feed and uses Reddit OAuth only when approved credentials are configured, audits a deterministic sample of source URLs, and creates a 40-row human-annotation candidate file on the runner. Raw review text and the research database are never uploaded as public workflow artifacts or committed to this public repository. The AI pilot is opt-in (`run_ai=true`) and limited to 10 records per manual run; the default collection run does not consume LLM quota. Never place API keys or OAuth credentials in source code, commit history, logs, or chat. Reddit secrets, if you already have approved access, are `REDDIT_CLIENT_ID`, `REDDIT_CLIENT_SECRET`, and `REDDIT_REFRESH_TOKEN` in GitHub Actions secrets. The workflow publishes only aggregate counts to `public_data/public_insights.json` for the read-only dashboard; it does not publish raw review text, usernames, or evidence IDs.
 
 ## AI configuration
 
