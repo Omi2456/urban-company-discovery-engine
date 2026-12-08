@@ -74,7 +74,7 @@ def collect_reddit_cmd(
 
 @app.command()
 def analyse(limit: int = typer.Option(50, min=1, max=3000)):
-    print(analyse_pending(limit))
+    print(analyse_pending(limit, pause_seconds=2.1))
 
 
 @app.command("evaluate")
