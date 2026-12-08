@@ -238,9 +238,16 @@ def export_public():
     screened_success = 0
     screened_candidates = 0
     screened_failed = 0
-    for screen_row in screen_rows:
+    screening_by_stratum = {}
+    for screen_row in conn.execute(
+        """SELECT s.labels_json,s.error,e.source,e.language
+           FROM screening_labels s JOIN evidence e ON e.id=s.evidence_id"""
+    ):
+        stratum = str(screen_row["source"]) + "|" + str(screen_row["language"] or "unknown")
+        bucket = screening_by_stratum.setdefault(stratum, {"screened":0,"candidates":0,"failed":0})
         if screen_row["error"]:
             screened_failed += 1
+            bucket["failed"] += 1
             continue
         try:
             screen_labels = json.loads(screen_row["labels_json"] or "{}")
@@ -248,7 +255,10 @@ def export_public():
             screen_labels = {}
         if screen_labels:
             screened_success += 1
-            screened_candidates += bool(screen_labels.get("candidate"))
+            bucket["screened"] += 1
+            if screen_labels.get("candidate"):
+                screened_candidates += 1
+                bucket["candidates"] += 1
     ai_by_stratum = {}
     schema_issue_records = 0
     counters = {key: Counter() for key in (
@@ -302,6 +312,7 @@ def export_public():
                 "candidate_records": screened_candidates,
                 "failed": screened_failed,
                 "prompt_version": SCREEN_PROMPT_VERSION,
+                "by_source_language": screening_by_stratum,
             },
             "successfully_labelled": len(ai_rows),
             "labelled_by_source_language": ai_by_stratum,
