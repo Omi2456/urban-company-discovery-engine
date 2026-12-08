@@ -43,7 +43,9 @@ After annotating the CSV offline, keep the original candidate file private. Impo
 
 ```bash
 python -m uc_discovery.cli import-human-labels exports/golden_set_candidates.csv
-python -m uc_discovery.cli evaluate
+python -m uc_discovery.cli evaluate --split holdout
+# Development diagnostic, if needed:
+python -m uc_discovery.cli evaluate --split development
 ```
 
-The import stores human labels separately from AI labels. Do not add model predictions to the human-label columns. For the final report, evaluate the frozen holdout split separately; do not use development rows as the headline score. If the current CLI report combines all matched rows, filter the exported annotation file by `split=holdout` and use a separate holdout-only database or evaluation script for the final diagnostic.
+The import stores human labels separately from AI labels. Do not add model predictions to the human-label columns. For the final report, evaluate the frozen holdout split separately; do not use development rows as the headline score. The import preserves the split in the human-label record. Use `--split holdout` for the final diagnostic; use `--split development` only while iterating. Do not use the all-rows score as the headline result.
