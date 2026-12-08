@@ -38,6 +38,14 @@ b.metric("Pass 1 screened",f"{screening.get('successfully_screened',0):,}")
 c.metric("Pass 2 detailed labels",f"{pilot.get('successfully_labelled',0):,}")
 d.metric("URL audit sample",f"{data.get('source_url_audit',{}).get('sampled_records',0):,}")
 st.caption(f"Pass 1 candidates: {screening.get('candidate_records',0):,} · Screening failures: {screening.get('failed',0):,}")
+if screening.get("by_source_language"):
+    st.dataframe(pd.DataFrame([
+        {"Source / language":key,
+         "Screened":value.get("screened",0),
+         "Candidates":value.get("candidates",0),
+         "Failures":value.get("failed",0)}
+        for key,value in screening["by_source_language"].items()
+    ]),use_container_width=True,hide_index=True)
 
 st.markdown('<div class="uc-note"><b>Interpretation guardrail:</b> These are public records, not unique customers or bookings. Reviews and forum posts are self-selected. A complaint or positive review does not prove repeat or non-repeat behaviour.</div>',unsafe_allow_html=True)
 
