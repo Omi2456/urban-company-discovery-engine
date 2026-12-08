@@ -35,16 +35,18 @@ jobs:
           COUNT="${{ inputs.playstore_count || '3000' }}"
           python -m uc_discovery.cli collect-playstore --app-id com.urbanclap.urbanclap --count "$COUNT" --lang en --country in
           python -m uc_discovery.cli collect-playstore --app-id com.urbanclap.urbanclap --count "$COUNT" --lang hi --country in
-      - name: Run AI analysis (optional)
-        if: ${{ inputs.run_ai }}
+      - name: Run AI analysis when Groq credentials are configured
         env:
           AI_PROVIDER: groq
           AI_BASE_URL: https://api.groq.com/openai/v1
           AI_API_KEY: ${{ secrets.GROQ_API_KEY }}
           AI_MODEL: ${{ vars.GROQ_MODEL }}
         run: |
-          test -n "$AI_API_KEY" || (echo "GROQ_API_KEY secret is missing" && exit 1)
-          python -m uc_discovery.cli analyse --limit 3000
+          if [ -z "$AI_API_KEY" ]; then
+            echo "GROQ_API_KEY is not configured; preserving raw evidence and skipping AI analysis."
+          else
+            python -m uc_discovery.cli analyse --limit 3000
+          fi
       - name: Export and upload private research artifact
         run: python -m uc_discovery.cli export
       - uses: actions/upload-artifact@v4
