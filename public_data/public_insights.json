@@ -194,7 +194,7 @@
     "sampled_records": 30,
     "counts": {
       "reachable": 20,
-      "unreachable": 10
+      "access_restricted": 10
     },
     "by_source": {
       "apple_app_store": {
@@ -204,7 +204,7 @@
         "reachable": 10
       },
       "reddit": {
-        "unreachable": 10
+        "access_restricted": 10
       }
     }
   },
@@ -213,6 +213,7 @@
     "Public complaints and praise do not establish whether a customer booked again within 90 days.",
     "AI labels are exploratory until checked against an independently human-labelled holdout set.",
     "URL reachability does not prove authorship or continued visibility of source content.",
-    "Counts describe collected public records, not unique Urban Company customers or bookings."
+    "Counts describe collected public records, not unique Urban Company customers or bookings.",
+    "Reddit evidence is a 16-record manually curated public search-index excerpt sample, not a full automated post/comment corpus. Reddit returned HTTP 403 to the GitHub runner's URL audit."
   ]
 }
