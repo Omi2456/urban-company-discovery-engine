@@ -5,7 +5,7 @@ on:
       playstore_count:
         description: "Maximum Play Store reviews per language"
         required: true
-        default: "3000"
+        default: "10000"
       run_ai:
         description: "Run AI classification after collection"
         required: true
@@ -36,7 +36,7 @@ jobs:
         run: python -m uc_discovery.cli init
       - name: Collect public Google Play reviews
         run: |
-          COUNT="${{ inputs.playstore_count || '3000' }}"
+          COUNT="${{ inputs.playstore_count || '10000' }}"
           python -m uc_discovery.cli collect-playstore --app-id com.urbanclap.urbanclap --count "$COUNT" --lang en --country in
           python -m uc_discovery.cli collect-playstore --app-id com.urbanclap.urbanclap --count "$COUNT" --lang hi --country in
       - name: Collect public Apple App Store reviews
