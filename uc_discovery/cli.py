@@ -198,6 +198,20 @@ def export_public():
     total = conn.execute("SELECT COUNT(*) FROM evidence").fetchone()[0]
     sources = {r["source"]: r["n"] for r in conn.execute(
         "SELECT source,COUNT(*) n FROM evidence GROUP BY source ORDER BY source")}
+    coverage = []
+    for source_row in conn.execute("SELECT DISTINCT source FROM evidence ORDER BY source"):
+        source = source_row["source"]
+        dates = conn.execute(
+            "SELECT MIN(published_at) first_published,MAX(published_at) last_published,COUNT(*) records,SUM(CASE WHEN rating IS NOT NULL THEN 1 ELSE 0 END) rated FROM evidence WHERE source=?",
+            (source,),
+        ).fetchone()
+        source_types = {r["source_type"]:r["n"] for r in conn.execute(
+            "SELECT source_type,COUNT(*) n FROM evidence WHERE source=? GROUP BY source_type ORDER BY source_type",(source,))}
+        languages = {r["language"]:r["n"] for r in conn.execute(
+            "SELECT language,COUNT(*) n FROM evidence WHERE source=? GROUP BY language ORDER BY language",(source,))}
+        coverage.append({"source":source,"records":dates["records"],
+                         "first_published":dates["first_published"],"last_published":dates["last_published"],
+                         "records_with_rating":dates["rated"],"source_types":source_types,"languages":languages})
     ai_rows = conn.execute(
         "SELECT labels_json FROM ai_labels WHERE COALESCE(error,'')='' AND labels_json!='{}'").fetchall()
     counters = {key: Counter() for key in (
@@ -219,7 +233,7 @@ def export_public():
     audit = json.loads(audit_path.read_text(encoding="utf-8")) if audit_path.exists() else {}
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "corpus": {"records": total, "by_source": sources},
+        "corpus": {"records": total, "by_source": sources, "source_coverage": coverage},
         "ai_pilot": {
             "successfully_labelled": len(ai_rows),
             "prompt_version": PROMPT_VERSION,
