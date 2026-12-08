@@ -1,0 +1,193 @@
+{
+  "generated_at": "2026-12-08T12:12:31.648509+00:00",
+  "corpus": {
+    "records": 7250,
+    "by_source": {
+      "apple_app_store": 417,
+      "google_play": 6833
+    },
+    "source_coverage": [
+      {
+        "source": "apple_app_store",
+        "records": 417,
+        "first_published": "2026-10-22T07:21:14-07:00",
+        "last_published": "2026-12-06T22:25:24-07:00",
+        "records_with_rating": 417,
+        "source_types": {
+          "app_review": 417
+        },
+        "languages": {
+          "unknown": 417
+        }
+      },
+      {
+        "source": "google_play",
+        "records": 6833,
+        "first_published": "2016-02-22T10:39:37",
+        "last_published": "2026-12-07T12:04:44",
+        "records_with_rating": 6833,
+        "source_types": {
+          "app_review": 6833
+        },
+        "languages": {
+          "en": 6740,
+          "hi": 93
+        }
+      }
+    ]
+  },
+  "ai_pilot": {
+    "successfully_labelled": 0,
+    "labelled_by_source_language": {},
+    "records_with_schema_issues": 0,
+    "prompt_version": "uc-discovery-v4",
+    "counts": {
+      "category": {},
+      "journey_stage": {},
+      "friction_theme": {},
+      "brand_context": {},
+      "first_hand": {},
+      "relevance": {},
+      "repeat_evidence": {},
+      "planned_reactive_or_avoided": {},
+      "recommendation_source": {},
+      "household_context": {},
+      "acquisition_channel": {}
+    },
+    "exact_quote_checks": {
+      "checked": 0,
+      "valid": 0
+    }
+  },
+  "human_annotation": {
+    "labelled_records": 0,
+    "by_split": {},
+    "holdout_evaluation": {
+      "matched_items": 0,
+      "split": "holdout",
+      "fields": {
+        "relevance": {
+          "n": 0,
+          "agreement": null,
+          "macro_precision": null,
+          "macro_recall": null,
+          "macro_f1": null,
+          "confusion": {},
+          "human_unknown_excluded": 0
+        },
+        "first_hand": {
+          "n": 0,
+          "agreement": null,
+          "macro_precision": null,
+          "macro_recall": null,
+          "macro_f1": null,
+          "confusion": {},
+          "human_unknown_excluded": 0
+        },
+        "brand_context": {
+          "n": 0,
+          "agreement": null,
+          "macro_precision": null,
+          "macro_recall": null,
+          "macro_f1": null,
+          "confusion": {},
+          "human_unknown_excluded": 0
+        },
+        "category": {
+          "n": 0,
+          "agreement": null,
+          "macro_precision": null,
+          "macro_recall": null,
+          "macro_f1": null,
+          "confusion": {},
+          "human_unknown_excluded": 0
+        },
+        "journey_stage": {
+          "n": 0,
+          "agreement": null,
+          "macro_precision": null,
+          "macro_recall": null,
+          "macro_f1": null,
+          "confusion": {},
+          "human_unknown_excluded": 0
+        },
+        "friction_theme": {
+          "n": 0,
+          "agreement": null,
+          "macro_precision": null,
+          "macro_recall": null,
+          "macro_f1": null,
+          "confusion": {},
+          "human_unknown_excluded": 0
+        },
+        "repeat_evidence": {
+          "n": 0,
+          "agreement": null,
+          "macro_precision": null,
+          "macro_recall": null,
+          "macro_f1": null,
+          "confusion": {},
+          "human_unknown_excluded": 0
+        },
+        "planned_reactive_or_avoided": {
+          "n": 0,
+          "agreement": null,
+          "macro_precision": null,
+          "macro_recall": null,
+          "macro_f1": null,
+          "confusion": {},
+          "human_unknown_excluded": 0
+        },
+        "recommendation_source": {
+          "n": 0,
+          "agreement": null,
+          "macro_precision": null,
+          "macro_recall": null,
+          "macro_f1": null,
+          "confusion": {},
+          "human_unknown_excluded": 0
+        },
+        "household_context": {
+          "n": 0,
+          "agreement": null,
+          "macro_precision": null,
+          "macro_recall": null,
+          "macro_f1": null,
+          "confusion": {},
+          "human_unknown_excluded": 0
+        },
+        "acquisition_channel": {
+          "n": 0,
+          "agreement": null,
+          "macro_precision": null,
+          "macro_recall": null,
+          "macro_f1": null,
+          "confusion": {},
+          "human_unknown_excluded": 0
+        }
+      },
+      "interpretation": "Agreement is measured only on human-labelled, non-unknown values. This is a small-sample diagnostic, not a population accuracy estimate."
+    }
+  },
+  "source_url_audit": {
+    "sampled_records": 20,
+    "counts": {
+      "reachable": 20
+    },
+    "by_source": {
+      "apple_app_store": {
+        "reachable": 10
+      },
+      "google_play": {
+        "reachable": 10
+      }
+    }
+  },
+  "limitations": [
+    "Public reviews and forum posts are self-selected and are not representative of all customers.",
+    "Public complaints and praise do not establish whether a customer booked again within 90 days.",
+    "AI labels are exploratory until checked against an independently human-labelled holdout set.",
+    "URL reachability does not prove authorship or continued visibility of source content.",
+    "Counts describe collected public records, not unique Urban Company customers or bookings."
+  ]
+}
