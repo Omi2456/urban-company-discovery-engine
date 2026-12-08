@@ -62,7 +62,7 @@ if coverage:
 st.subheader("What the AI pilot is extracting")
 st.caption(f"Prompt version: {pilot.get('prompt_version','not available')} · Exploratory labels only; not a validated model score.")
 counts=pilot.get("counts",{})
-for key,title in [("friction_theme","Friction themes"),("journey_stage","Journey stages"),("category","Service categories"),("planned_reactive_or_avoided","Need context"),("repeat_evidence","Explicit repeat evidence")]:
+for key,title in [("friction_theme","Friction themes"),("journey_stage","Journey stages"),("category","Service categories"),("planned_reactive_or_avoided","Need context"),("repeat_evidence","Explicit repeat evidence"),("recommendation_source","Who influenced the choice"),("household_context","Household context"),("acquisition_channel","Discovery channel")]:
     values=counts.get(key,{})
     with st.expander(title,expanded=(key=="friction_theme")):
         if values:
