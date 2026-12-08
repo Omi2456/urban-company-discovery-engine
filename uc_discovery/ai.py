@@ -57,10 +57,10 @@ def classify(text: str) -> dict:
     return labels
 
 
-def analyse_pending(limit: int = 50, pause_seconds: float = 0.2) -> dict:
+def analyse_pending(limit: int = 50, pause_seconds: float = 2.1) -> dict:
     conn = connect()
     rows = conn.execute("""SELECT e.id,e.text FROM evidence e LEFT JOIN ai_labels a ON a.evidence_id=e.id
-      WHERE a.evidence_id IS NULL ORDER BY e.collected_at LIMIT ?""", (limit,)).fetchall()
+      WHERE a.evidence_id IS NULL OR a.error != '' ORDER BY e.collected_at LIMIT ?""", (limit,)).fetchall()
     done = failed = quote_invalid = 0
     for row in rows:
         try:
