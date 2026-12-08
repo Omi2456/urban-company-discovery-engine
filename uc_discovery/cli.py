@@ -160,5 +160,64 @@ def export():
     print(summary)
 
 
+@app.command("export-public")
+def export_public():
+    """Export aggregate-only, privacy-conscious dashboard data."""
+    from collections import Counter
+    from datetime import datetime, timezone
+    conn = connect()
+    total = conn.execute("SELECT COUNT(*) FROM evidence").fetchone()[0]
+    sources = {r["source"]: r["n"] for r in conn.execute(
+        "SELECT source,COUNT(*) n FROM evidence GROUP BY source ORDER BY source")}
+    ai_rows = conn.execute(
+        "SELECT labels_json FROM ai_labels WHERE COALESCE(error,'')='' AND labels_json!='{}'").fetchall()
+    counters = {key: Counter() for key in (
+        "category","journey_stage","friction_theme","brand_context",
+        "first_hand","relevance","repeat_evidence","planned_reactive_or_avoided")}
+    quote_valid = quote_total = 0
+    for row in ai_rows:
+        try:
+            labels = json.loads(row["labels_json"])
+        except (TypeError, json.JSONDecodeError):
+            continue
+        for key,counter in counters.items():
+            value = str(labels.get(key,"unknown") or "unknown").strip()
+            counter[value if value else "unknown"] += 1
+        if "evidence_quote_valid" in labels:
+            quote_total += 1
+            quote_valid += bool(labels["evidence_quote_valid"])
+    audit_path = EXPORT_DIR / "source_url_audit.json"
+    audit = json.loads(audit_path.read_text(encoding="utf-8")) if audit_path.exists() else {}
+    payload = {
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "corpus": {"records": total, "by_source": sources},
+        "ai_pilot": {
+            "successfully_labelled": len(ai_rows),
+            "prompt_version": "uc-discovery-v2",
+            "counts": {key: dict(value.most_common()) for key,value in counters.items()},
+            "exact_quote_checks": {"checked": quote_total, "valid": quote_valid},
+        },
+        "source_url_audit": {
+            "sampled_records": audit.get("sampled_records",0),
+            "counts": audit.get("counts",{}),
+            "by_source": audit.get("by_source",{}),
+        },
+        "limitations": [
+            "Public reviews and forum posts are self-selected and are not representative of all customers.",
+            "Public complaints and praise do not establish whether a customer booked again within 90 days.",
+            "AI labels are exploratory until checked against an independently human-labelled holdout set.",
+            "URL reachability does not prove authorship or continued visibility of source content.",
+            "Counts describe collected public records, not unique Urban Company customers or bookings.",
+        ],
+    }
+    EXPORT_DIR.mkdir(parents=True,exist_ok=True)
+    path=EXPORT_DIR / "public_insights.json"
+    path.write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding="utf-8")
+    conn.close()
+    print({"path":str(path),"corpus_records":total,"ai_labelled":len(ai_rows),
+           "raw_text_or_usernames_published":False})
+
+
+
 if __name__ == "__main__":
     app()
