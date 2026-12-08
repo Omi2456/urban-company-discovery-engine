@@ -237,6 +237,15 @@ def export_public():
         if "evidence_quote_valid" in labels:
             quote_total += 1
             quote_valid += bool(labels["evidence_quote_valid"])
+    human_rows = conn.execute("SELECT labels_json FROM human_labels").fetchall()
+    human_by_split = {}
+    for human_row in human_rows:
+        try:
+            split_name = json.loads(human_row["labels_json"]).get("__split","unspecified")
+        except (TypeError,json.JSONDecodeError):
+            split_name = "unspecified"
+        human_by_split[split_name] = human_by_split.get(split_name,0) + 1
+    holdout_evaluation = evaluate(split="holdout")
     audit_path = EXPORT_DIR / "source_url_audit.json"
     audit = json.loads(audit_path.read_text(encoding="utf-8")) if audit_path.exists() else {}
     payload = {
@@ -250,6 +259,7 @@ def export_public():
             "counts": {key: dict(value.most_common()) for key,value in counters.items()},
             "exact_quote_checks": {"checked": quote_total, "valid": quote_valid},
         },
+        "human_annotation": {"labelled_records": len(human_rows), "by_split": human_by_split, "holdout_evaluation": holdout_evaluation},
         "source_url_audit": {
             "sampled_records": audit.get("sampled_records",0),
             "counts": audit.get("counts",{}),
