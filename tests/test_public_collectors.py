@@ -57,31 +57,35 @@ def test_apple_retries_alternate_feed_spelling_when_first_page_empty():
     assert len(session.calls) == 2
 
 
-def test_reddit_rss_extracts_public_post_without_author():
-    xml = """<?xml version="1.0"?>
-    <feed xmlns="http://www.w3.org/2005/Atom">
-      <entry>
-        <id>t3_abc123</id>
-        <title>Urban Company AC service</title>
-        <content type="html">Technician arrived &amp;lt;b&amp;gt;late&amp;lt;/b&amp;gt;</content>
-        <link href="https://www.reddit.com/r/mumbai/comments/abc123/example/"/>
-        <updated>2026-12-01T10:00:00+00:00</updated>
-      </entry>
-    </feed>"""
-    session = FakeSession([FakeResponse(text=xml)])
-    rows = collect_reddit("mumbai", '"Urban Company"', session=session, pause_seconds=0)
+def test_reddit_oauth_extracts_public_post_without_author():
+    payload = {"data": {"children": [{
+        "data": {
+            "id": "abc123",
+            "title": "Urban Company AC service",
+            "selftext": "Technician arrived late",
+            "permalink": "/r/mumbai/comments/abc123/example/",
+            "created_utc": 1796120000,
+            "score": 12,
+            "num_comments": 4,
+        }
+    }]}}
+    session = FakeSession([FakeResponse(payload=payload)])
+    rows = collect_reddit("mumbai", '"Urban Company"', session=session,
+                          access_token="test-token", pause_seconds=0)
     assert len(rows) == 1
     assert rows[0]["source"] == "reddit"
     assert rows[0]["source_type"] == "post"
     assert "author" not in rows[0]
-    assert "Technician arrived" in rows[0]["text"]
+    assert rows[0]["metadata"]["collection_method"] == "reddit_oauth_data_api"
+    assert rows[0]["source_url"].endswith("/abc123/example/")
 
 
-def test_reddit_stops_when_public_rss_is_rate_limited():
-    session = FakeSession([FakeResponse(status_code=429, headers={"Retry-After": "60"})])
+def test_reddit_requires_approved_oauth_credentials():
+    session = FakeSession([])
     try:
-        collect_reddit("mumbai", '"Urban Company"', session=session, pause_seconds=0)
+        collect_reddit("mumbai", '"Urban Company"', session=session,
+                       client_id="", client_secret="", refresh_token="")
     except RuntimeError as exc:
-        assert "stopped respectfully" in str(exc)
+        assert "already-approved Reddit Data API app" in str(exc)
     else:
-        raise AssertionError("Expected Reddit rate-limit to stop collection")
+        raise AssertionError("Expected missing Reddit OAuth credentials to stop collection")
