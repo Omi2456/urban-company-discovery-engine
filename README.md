@@ -85,6 +85,15 @@ The candidate file is source-balanced and split into development and holdout row
 
 `public_dashboard.py` reads only the aggregate file `public_data/public_insights.json`; it does not read the SQLite research database, show raw review text, or call an LLM on page load. Deploy this file as the Streamlit app entry point after the first aggregate snapshot has been published. Do **not** deploy `app.py` publicly: it is a local research browser that displays source text.
 
+## Deploy the public dashboard
+
+Deploy the repository through Streamlit Community Cloud using:
+- Repository: `Omi2456/urban-company-discovery-engine`
+- Branch: `main`
+- Main file path: `public_dashboard.py`
+
+No API secret is required for this dashboard; it reads the aggregate snapshot in `public_data/public_insights.json`. **Do not deploy `app.py` publicly** because it is a local research browser and can display raw evidence.
+
 ## Security controls\n\nSee [`docs/SECURITY_CONTROLS.md`](docs/SECURITY_CONTROLS.md) for API-key handling, Reddit access restrictions, privacy boundaries, quota protection and evidence safeguards.\n\n## Responsible collection and interpretation
 
 - Only use publicly accessible sources and permitted endpoints/libraries.
