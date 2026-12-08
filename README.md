@@ -42,7 +42,7 @@ Play Store count is a per-language maximum, not a guarantee. Pagination may end 
 
 ### GitHub Actions collection
 
-Open **Actions → Collect public evidence → Run workflow**. The workflow collects English and Hindi Play Store reviews and uploads a short-lived private artifact. AI analysis is optional. To enable it, add repository secret `GROQ_API_KEY` and repository variable `GROQ_MODEL` (use a model currently enabled in your Groq account), then select `run_ai=true`. Never place the key in source code, commit history, or chat. The workflow artifact is private to repository collaborators and expires after seven days.
+Open **Actions → Collect public evidence → Run workflow**. The workflow collects English and Hindi Play Store reviews, attempts the public Apple RSS feed and public Reddit search, audits a deterministic sample of source URLs, builds a 40-row human-annotation candidate file, and uploads the private raw-data artifact. When `GROQ_API_KEY` is configured, it runs a small 50-record AI pilot. Never place the key in source code, commit history, or chat. The private research artifact expires after seven days. The workflow also publishes only aggregate counts to `public_data/public_insights.json` for the read-only dashboard; it does not publish raw review text, usernames, or evidence IDs.
 
 ## AI configuration
 
@@ -55,13 +55,27 @@ AI_MODEL=your_enabled_groq_model
 
 The model is a labelling assistant, not ground truth. Preserve unknown/not-stated values. Do not infer 90-day repeat behaviour from a review. Exact quotes must be substrings of source text. Record prompt/model version and report errors and per-field evaluation.
 
-## Evaluation protocol
+## Golden set and evaluation protocol
+
+After a collection run, the workflow creates `exports/golden_set_candidates.csv` in the private artifact. The same sample can be reproduced locally with:
+
+```bash
+python -m uc_discovery.cli sample-golden --count 40 --seed 20261208
+```
+
+The candidate file is source-balanced and split into development and holdout rows. It is a convenience sample, not a statistically representative sample. Follow `docs/GOLDEN_SET_PROTOCOL.md`; annotate independently without seeing AI predictions and freeze holdout labels before evaluation.
+
+
 
 - Build a human-labelled sample before looking at model predictions (target at least 20 records; 30 is preferable if time permits).
 - Keep a separate blind holdout; never tune prompts on it.
 - Report sample size and per-field agreement/precision/recall/F1 where meaningful.
 - Include disagreements, rejected AI labels, quote failures and examples of uncertainty.
 - Do not call an AI-generated label "human validated". A second model is not an independent human annotator.
+
+## Read-only public dashboard
+
+`public_dashboard.py` reads only the aggregate file `public_data/public_insights.json`; it does not read the SQLite research database, show raw review text, or call an LLM on page load. Deploy this file as the Streamlit app entry point after the first aggregate snapshot has been published. Do **not** deploy `app.py` publicly: it is a local research browser that displays source text.
 
 ## Responsible collection and interpretation
 
