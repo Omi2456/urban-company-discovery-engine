@@ -45,7 +45,7 @@ jobs:
           if [ -z "$AI_API_KEY" ]; then
             echo "GROQ_API_KEY is not configured; preserving raw evidence and skipping AI analysis."
           else
-            python -m uc_discovery.cli analyse --limit 3000
+            python -m uc_discovery.cli analyse --limit 50
           fi
       - name: Export and upload private research artifact
         run: python -m uc_discovery.cli export
