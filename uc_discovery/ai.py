@@ -269,8 +269,10 @@ def analyse_pending(limit: int = 50, pause_seconds: float = 2.1, retry_failed: b
     )}
 
     screened_count = candidate_count = done = failed = quote_invalid = schema_invalid = 0
+    records_attempted = 0
     rate_limited = False
     for row in rows:
+        records_attempted += 1
         screen_labels = None
         if not row["screen_json"] or row["screen_json"] == "{}" or row["screen_error"]:
             try:
