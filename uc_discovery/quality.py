@@ -9,7 +9,7 @@ from .db import connect
 
 ALLOWED_HOSTS = {
     "google_play": {"play.google.com"},
-    "apple_app_store": {"apps.apple.com"},
+    "apple_app_store": {"apps.apple.com", "itunes.apple.com"},
     "reddit": {"www.reddit.com", "reddit.com"},
 }
 
