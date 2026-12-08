@@ -6,6 +6,10 @@ An evidence-first discovery pipeline for public conversations about Urban Compan
 
 This repository contains collection and analysis code. **No real corpus volume, AI accuracy, customer insight, or user research result is claimed until a collection/evaluation run has completed.** Synthetic examples are not evidence.
 
+## Method and evaluator traceability
+
+See [`docs/ENGINE_METHOD.md`](docs/ENGINE_METHOD.md) for a question-by-question mapping from the project brief to engine fields, unit of analysis, pipeline, quality gates and limitations. The AI schema uses a versioned prompt (`uc-discovery-v4`) and deterministic validation; results remain exploratory until independently human-validated.
+
 ## Architecture
 
 1. Collect public Google Play reviews with continuation-token pagination; optionally collect public Reddit search results and Apple's public review RSS feed.
