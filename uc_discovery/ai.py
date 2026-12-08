@@ -189,6 +189,7 @@ def analyse_pending(limit: int = 50, pause_seconds: float = 2.1) -> dict:
         try:
             labels = classify(row["text"])
             labels, invalid_fields = validate_labels(labels, row["text"])
+            labels["schema_issues"] = invalid_fields
             if "evidence_quote" in invalid_fields:
                 quote_invalid += 1
             if invalid_fields:
