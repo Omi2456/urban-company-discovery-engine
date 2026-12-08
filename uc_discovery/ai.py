@@ -328,10 +328,10 @@ def analyse_pending(limit: int = 50, pause_seconds: float = 2.1, retry_failed: b
         time.sleep(max(0, pause_seconds))
     conn.close()
     return {
-        "selected": len(rows), "attempted": screened_count + candidate_count,
+        "selected": len(rows), "attempted": records_attempted,
         "screened": screened_count, "candidates": candidate_count,
         "analysed": done, "failed": failed,
-        "not_attempted_after_rate_limit": max(0, len(rows) - screened_count - candidate_count),
+        "not_attempted_after_rate_limit": max(0, len(rows) - records_attempted),
         "rate_limited": rate_limited,
         "invalid_or_missing_quotes": quote_invalid,
         "records_with_schema_issues": schema_invalid,
