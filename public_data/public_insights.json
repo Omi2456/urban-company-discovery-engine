@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T12:32:20.033078+00:00",
+  "generated_at": "2026-12-08T12:34:16.190734+00:00",
   "corpus": {
     "records": 7250,
     "by_source": {
@@ -40,9 +40,15 @@
     "screening": {
       "successfully_screened": 0,
       "candidate_records": 0,
-      "failed": 0,
+      "failed": 1,
       "prompt_version": "uc-screen-v1",
-      "by_source_language": {}
+      "by_source_language": {
+        "apple_app_store|unknown": {
+          "screened": 0,
+          "candidates": 0,
+          "failed": 1
+        }
+      }
     },
     "successfully_labelled": 0,
     "labelled_by_source_language": {},
