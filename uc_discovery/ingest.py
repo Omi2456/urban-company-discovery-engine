@@ -32,5 +32,14 @@ def ingest_records(records: list[dict], db_path=None) -> dict:
     return {"attempted":len(records),"inserted":inserted,"duplicates":duplicates,"excluded":excluded}
 
 def import_csv(path: Path, db_path=None):
+    records = []
     with path.open(encoding="utf-8-sig", newline="") as f:
-        return ingest_records(list(csv.DictReader(f)), db_path)
+        for row in csv.DictReader(f):
+            metadata_raw = row.pop("metadata_json", "")
+            if metadata_raw:
+                try:
+                    row["metadata"] = json.loads(metadata_raw)
+                except json.JSONDecodeError:
+                    row["metadata"] = {"metadata_parse_error": True}
+            records.append(row)
+    return ingest_records(records, db_path)
