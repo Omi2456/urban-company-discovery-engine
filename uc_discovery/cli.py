@@ -216,7 +216,8 @@ def export_public():
         "SELECT labels_json FROM ai_labels WHERE COALESCE(error,'')='' AND labels_json!='{}'").fetchall()
     counters = {key: Counter() for key in (
         "category","journey_stage","friction_theme","brand_context",
-        "first_hand","relevance","repeat_evidence","planned_reactive_or_avoided")}
+        "first_hand","relevance","repeat_evidence","planned_reactive_or_avoided",
+        "recommendation_source","household_context","acquisition_channel")}
     quote_valid = quote_total = 0
     for row in ai_rows:
         try:
