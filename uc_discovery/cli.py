@@ -7,6 +7,7 @@ from .ingest import import_csv, ingest_records
 from .config import DB_PATH, EXPORT_DIR
 from .evaluation import evaluate
 from .ai import analyse_pending
+from .quality import audit_source_urls
 from .collectors.playstore import collect as collect_playstore
 from .collectors.apple import collect as collect_apple
 from .collectors.reddit import collect as collect_reddit
@@ -70,6 +71,11 @@ def collect_reddit_cmd(
     rows = collect_reddit(subreddit, query, count)
     print(ingest_records(rows))
     print(f"Fetched {len(rows)} public posts from r/{subreddit}; Reddit may restrict unauthenticated access.")
+
+
+@app.command()
+def audit_urls(sample_per_source: int = typer.Option(10, min=1, max=100)):
+    print(json.dumps(audit_source_urls(sample_per_source), indent=2))
 
 
 @app.command()
