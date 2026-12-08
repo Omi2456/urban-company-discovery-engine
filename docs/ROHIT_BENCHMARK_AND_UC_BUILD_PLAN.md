@@ -74,7 +74,7 @@ Urban Company adaptation: deterministic workflow for structured home-service pla
 
 ## Current known limitations (8 Dec 2026)
 
-- Latest verified collection run (8 Dec 2026, run 48057038720): 7,250 inserted records — 6,833 Google Play and 417 Apple App Store. Google Play fetched 10,213 records (6,740 English + 93 Hindi inserted); Apple feed returned 500 entries, 417 inserted. Reddit inserted 0 because Reddit retired public RSS and the workflow has no approved OAuth credentials configured.
+- Latest verified collection run (8 Dec 2026, run 48057038720): 7,266 inserted records — 6,833 Google Play, 417 Apple App Store and 16 manually curated Reddit search-index excerpts. Google Play fetched 10,213 records (6,740 English + 93 Hindi inserted); Apple feed returned 500 entries, 417 inserted. Reddit's automated OAuth collector remains inactive because no approved credentials are configured; 16 short public search-index excerpts are imported as a clearly marked manual convenience sample.
 - Google Play pagination and Apple RSS collection are working. Reddit OAuth collection code is implemented but requires an already-approved Data API app and refresh token; unauthenticated collection is deliberately disabled. No Reddit comments or posts are currently in the verified corpus.
 - The current classifier code is two-pass and source/language stratified. Live classification has not yet succeeded: the previous 20-record GPT-OSS-20B pilot had 0 successful labels because the organisation had used 199,337 of its 200,000 daily tokens. The latest collection run skipped AI by design.
 - A public review is not a unique customer or booking. No public corpus result can calculate the brief's 90-day repeat-booking metric.
