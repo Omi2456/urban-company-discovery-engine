@@ -16,7 +16,7 @@ See [`docs/ENGINE_METHOD.md`](docs/ENGINE_METHOD.md) for a question-by-question 
 
 ## Architecture
 
-1. Collect public Google Play reviews with continuation-token pagination, Apple's public customer-review RSS feed, and Reddit public posts through an already-approved OAuth Data API app.
+1. Collect public Google Play reviews with continuation-token pagination, Apple's public customer-review RSS feed, and Reddit evidence through an already-approved OAuth Data API app when available. A small, source-linked manual Reddit search-index excerpt seed is also imported; it contains short excerpts, not full posts.
 2. Normalise and deduplicate records while preserving source URL, date, rating, language and source metadata. Do not retain reviewer usernames.
 3. Run relevance and journey analysis with a configurable OpenAI-compatible model (Groq supported).
 4. Validate exact evidence quotes and compare predictions against a human-labelled golden set and blind holdout.
