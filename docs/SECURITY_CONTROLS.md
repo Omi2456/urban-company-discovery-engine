@@ -8,7 +8,7 @@
 - Reviewer usernames and profile data are not retained.
 - The public repository and public dashboard must not contain the SQLite research database, full raw review corpus, source URLs, usernames or direct source identifiers.
 - A 40-row, best-effort PII-redacted annotation sample may be uploaded as a short-lived GitHub Actions artifact. It contains pseudonymous IDs, no source URLs or author metadata, and redacts common email, phone, URL and long numeric identifiers. This is a small research sample, not a guarantee of perfect anonymisation.
-- Only aggregate-only public_insights.json is published to the dashboard. The dashboard reads this file and does not query the database or call an LLM on page load.
+- Only aggregate-only public_insights.json is read by the dashboard. A separate ai_label_cache.json stores hashed evidence IDs and structured AI labels only, with no text or URLs, so labels can persist across fresh runner sessions. The dashboard does not read this cache or call an LLM on page load.
 - app.py is a local research browser and must not be deployed publicly.
 
 ## API-key handling and quota protection
