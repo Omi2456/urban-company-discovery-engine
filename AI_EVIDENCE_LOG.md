@@ -5,8 +5,8 @@
 
 ## 1. Corpus provenance
 
-Latest completed collection workflow: [GitHub Actions run 48057038720](https://github.com/Omi2456/urban-company-discovery-engine/actions/runs/48057038720)  
-Commit: `a694c99915f4a6d15e9652418edb88eaa71e779a`  
+Latest completed collection workflow: [GitHub Actions run 48058365834](https://github.com/Omi2456/urban-company-discovery-engine/actions/runs/48058365834)  
+Commit: `5c7069fcd26d4db788fed67fd160ccacc53f4e07`  
 Collection timestamp: 8 December 2026, approximately 12:12 UTC.
 
 | Source | Raw records fetched/attempted | Inserted after deduplication | Excluded | Publication date range | Languages |
@@ -43,7 +43,7 @@ The prior unauthenticated Reddit RSS collector returned HTTP 404. Reddit discont
 
 ### Live AI results
 
-- Latest collection run: AI was deliberately skipped to avoid consuming the exhausted quota.
+- Latest collection run 48058365834: AI was deliberately skipped to avoid consuming the exhausted quota. The public aggregate snapshot now reports the two-pass prompt versions but zero screening or detailed labels.
 - Earlier 20-record pilot: 0 successful labels; 20 failures due to Groq HTTP 429 token-per-day limit.
 - At the time of that pilot, GPT-OSS-20B daily token limit was 200,000 and reported usage was 199,337.
 - Successful first-pass screening: 0
