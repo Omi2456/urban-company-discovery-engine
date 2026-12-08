@@ -19,7 +19,7 @@ def test_url_audit_distinguishes_403_from_broken_url(tmp_path, monkeypatch):
     conn.close()
     monkeypatch.setattr(quality,"connect",lambda: real_connect(db_path))
     monkeypatch.setattr(quality.requests,"get",lambda *args,**kwargs:
-        SimpleNamespace(status_code=403,url="https://www.reddit.com/r/example/comments/abc/"))
+        SimpleNamespace(status_code=403,url="https://www.reddit.com/r/example/comments/abc/",close=lambda:None))
     result = quality.audit_source_urls(sample_per_source=10)
     assert result["counts"]["access_restricted"] == 1
     assert result["counts"].get("unreachable",0) == 0
