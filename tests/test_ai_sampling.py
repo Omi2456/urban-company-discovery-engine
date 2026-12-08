@@ -38,6 +38,12 @@ def test_ai_pilot_round_robins_across_source_language_strata(tmp_path, monkeypat
             "acquisition_channel": "unknown", "repeat_evidence": "none",
             "evidence_quote": text, "confidence": "medium", "uncertainty_note": "",
         }
+    def fake_screen(text):
+        return {"relevance": "relevant", "first_hand": "yes",
+                "brand_context": "urban_company", "candidate": True,
+                "reason": "Direct first-hand service experience"}
+
+    monkeypatch.setattr(ai, "screen", fake_screen)
     monkeypatch.setattr(ai, "classify", fake_classify)
 
     result = ai.analyse_pending(limit=4, pause_seconds=0)
