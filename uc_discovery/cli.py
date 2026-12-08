@@ -8,7 +8,7 @@ from .db import connect
 from .ingest import import_csv, ingest_records
 from .config import DB_PATH, EXPORT_DIR
 from .evaluation import evaluate
-from .ai import analyse_pending, PROMPT_VERSION
+from .ai import analyse_pending, PROMPT_VERSION, SCREEN_PROMPT_VERSION
 from .quality import audit_source_urls
 
 app = typer.Typer(no_args_is_help=True, help="Urban Company evidence-first discovery pipeline")
@@ -219,6 +219,21 @@ def export_public():
         """SELECT a.labels_json,e.source,e.language FROM ai_labels a
            JOIN evidence e ON e.id=a.evidence_id
            WHERE COALESCE(a.error,'')='' AND a.labels_json!='{}'""").fetchall()
+    screen_rows = conn.execute("SELECT labels_json,error FROM screening_labels").fetchall()
+    screened_success = 0
+    screened_candidates = 0
+    screened_failed = 0
+    for screen_row in screen_rows:
+        if screen_row["error"]:
+            screened_failed += 1
+            continue
+        try:
+            screen_labels = json.loads(screen_row["labels_json"] or "{}")
+        except (TypeError, json.JSONDecodeError):
+            screen_labels = {}
+        if screen_labels:
+            screened_success += 1
+            screened_candidates += bool(screen_labels.get("candidate"))
     ai_by_stratum = {}
     schema_issue_records = 0
     counters = {key: Counter() for key in (
@@ -255,6 +270,12 @@ def export_public():
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "corpus": {"records": total, "by_source": sources, "source_coverage": coverage},
         "ai_pilot": {
+            "screening": {
+                "successfully_screened": screened_success,
+                "candidate_records": screened_candidates,
+                "failed": screened_failed,
+                "prompt_version": SCREEN_PROMPT_VERSION,
+            },
             "successfully_labelled": len(ai_rows),
             "labelled_by_source_language": ai_by_stratum,
             "records_with_schema_issues": schema_issue_records,
