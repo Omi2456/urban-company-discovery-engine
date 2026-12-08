@@ -8,7 +8,7 @@ from .db import connect
 from .ingest import import_csv, ingest_records
 from .config import DB_PATH, EXPORT_DIR
 from .evaluation import evaluate
-from .ai import analyse_pending
+from .ai import analyse_pending, PROMPT_VERSION
 from .quality import audit_source_urls
 
 app = typer.Typer(no_args_is_help=True, help="Urban Company evidence-first discovery pipeline")
@@ -194,7 +194,7 @@ def export_public():
         "corpus": {"records": total, "by_source": sources},
         "ai_pilot": {
             "successfully_labelled": len(ai_rows),
-            "prompt_version": "uc-discovery-v2",
+            "prompt_version": PROMPT_VERSION,
             "counts": {key: dict(value.most_common()) for key,value in counters.items()},
             "exact_quote_checks": {"checked": quote_total, "valid": quote_valid},
         },
