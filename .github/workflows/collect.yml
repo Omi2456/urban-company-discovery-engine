@@ -73,12 +73,19 @@ jobs:
         run: python -m uc_discovery.cli sample-golden --count 40 --seed 20261208
       - name: Export aggregate-only public dashboard data
         run: python -m uc_discovery.cli export-public
-      - name: Export and upload private research artifact
-        run: python -m uc_discovery.cli export
-      - uses: actions/upload-artifact@v4
-        with:
-          name: uc-discovery-export
-          path: |
-            exports/
-            data/uc_discovery.db
-          retention-days: 7
+      - name: Publish aggregate-only dashboard snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p public_data
+          CONTENT="$(base64 -w 0 exports/public_insights.json)"
+          SHA="$(gh api "repos/$GITHUB_REPOSITORY/contents/public_data/public_insights.json" --jq .sha 2>/dev/null || true)"
+          if [ -n "$SHA" ]; then
+            gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/public_data/public_insights.json" \
+              -f message="Publish aggregate public evidence snapshot" \
+              -f content="$CONTENT" -f sha="$SHA"
+          else
+            gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/public_data/public_insights.json" \
+              -f message="Publish aggregate public evidence snapshot" \
+              -f content="$CONTENT"
+          fi
