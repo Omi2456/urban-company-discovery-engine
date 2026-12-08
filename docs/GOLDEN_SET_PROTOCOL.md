@@ -35,3 +35,15 @@ The command writes `exports/golden_set_candidates.csv`. It balances candidates a
 - Do not infer city, household composition, income, customer tenure, or acquisition channel unless explicitly stated.
 - A reachable URL validates a link check, not authorship, uniqueness, or continued visibility of the underlying content.
 - Do not publish full raw review text or personal identifiers. The public evidence log should contain aggregate counts, limited paraphrased examples, and source links where appropriate.
+
+
+## Import and evaluate annotations
+
+After annotating the CSV offline, keep the original candidate file private. Import the completed labels into the same local database used for the collection:
+
+```bash
+python -m uc_discovery.cli import-human-labels exports/golden_set_candidates.csv
+python -m uc_discovery.cli evaluate
+```
+
+The import stores human labels separately from AI labels. Do not add model predictions to the human-label columns. For the final report, evaluate the frozen holdout split separately; do not use development rows as the headline score. If the current CLI report combines all matched rows, filter the exported annotation file by `split=holdout` and use a separate holdout-only database or evaluation script for the final diagnostic.
