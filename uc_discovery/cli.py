@@ -142,7 +142,7 @@ def analyse(
     limit: int = typer.Option(50, min=1, max=3000),
     retry_failed: bool = typer.Option(False, help="Explicitly retry failed records after checking provider quota."),
 ):
-    print(analyse_pending(limit, pause_seconds=5.0, retry_failed=retry_failed))
+    print(analyse_pending(limit, pause_seconds=8.0, retry_failed=retry_failed))
 
 
 
