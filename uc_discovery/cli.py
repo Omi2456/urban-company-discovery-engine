@@ -213,7 +213,11 @@ def export_public():
                          "first_published":dates["first_published"],"last_published":dates["last_published"],
                          "records_with_rating":dates["rated"],"source_types":source_types,"languages":languages})
     ai_rows = conn.execute(
-        "SELECT labels_json FROM ai_labels WHERE COALESCE(error,'')='' AND labels_json!='{}'").fetchall()
+        """SELECT a.labels_json,e.source,e.language FROM ai_labels a
+           JOIN evidence e ON e.id=a.evidence_id
+           WHERE COALESCE(a.error,'')='' AND a.labels_json!='{}'""").fetchall()
+    ai_by_stratum = {}
+    schema_issue_records = 0
     counters = {key: Counter() for key in (
         "category","journey_stage","friction_theme","brand_context",
         "first_hand","relevance","repeat_evidence","planned_reactive_or_avoided",
@@ -222,6 +226,9 @@ def export_public():
     for row in ai_rows:
         try:
             labels = json.loads(row["labels_json"])
+            stratum = str(row["source"]) + "|" + str(row["language"] or "unknown")
+            ai_by_stratum[stratum] = ai_by_stratum.get(stratum,0) + 1
+            schema_issue_records += bool(labels.get("schema_issues"))
         except (TypeError, json.JSONDecodeError):
             continue
         for key,counter in counters.items():
@@ -237,6 +244,8 @@ def export_public():
         "corpus": {"records": total, "by_source": sources, "source_coverage": coverage},
         "ai_pilot": {
             "successfully_labelled": len(ai_rows),
+            "labelled_by_source_language": ai_by_stratum,
+            "records_with_schema_issues": schema_issue_records,
             "prompt_version": PROMPT_VERSION,
             "counts": {key: dict(value.most_common()) for key,value in counters.items()},
             "exact_quote_checks": {"checked": quote_total, "valid": quote_valid},
