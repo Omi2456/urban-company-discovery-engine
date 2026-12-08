@@ -50,7 +50,7 @@ Play Store count is a per-language maximum, not a guarantee. Pagination may end 
 
 ### GitHub Actions collection
 
-Open **Actions → Collect public evidence → Run workflow**. The workflow targets up to 10,000 English and 10,000 Hindi Play Store reviews (actual pagination yield may be lower), collects from the public Apple RSS feed and uses Reddit OAuth only when approved credentials are configured, audits a deterministic sample of source URLs, and creates a 40-row human-annotation candidate file on the runner. Raw review text and the research database are never uploaded as public workflow artifacts or committed to this public repository. The AI pilot is opt-in (`run_ai=true`) and limited to 10 records per manual run; the default collection run does not consume LLM quota. Never place API keys or OAuth credentials in source code, commit history, logs, or chat. Reddit secrets, if you already have approved access, are `REDDIT_CLIENT_ID`, `REDDIT_CLIENT_SECRET`, and `REDDIT_REFRESH_TOKEN` in GitHub Actions secrets. The workflow publishes only aggregate counts to `public_data/public_insights.json` for the read-only dashboard; it does not publish raw review text, usernames, or evidence IDs.
+Open **Actions → Collect public evidence → Run workflow**. The workflow targets up to 10,000 English and 10,000 Hindi Play Store reviews (actual pagination yield may be lower), collects from the public Apple RSS feed and uses Reddit OAuth only when approved credentials are configured, audits a deterministic sample of source URLs, and creates a 40-row human-annotation candidate file on the runner. The full raw corpus and research database are never uploaded or committed. The workflow exposes only a short-lived 40-row annotation sample with pseudonymous IDs, no source URLs or author names, and best-effort PII redaction; aggregate-only dashboard data is committed. The AI pilot is opt-in (`run_ai=true`) and limited to 10 records per manual run; the default collection run does not consume LLM quota. Never place API keys or OAuth credentials in source code, commit history, logs, or chat. Reddit secrets, if you already have approved access, are `REDDIT_CLIENT_ID`, `REDDIT_CLIENT_SECRET`, and `REDDIT_REFRESH_TOKEN` in GitHub Actions secrets. The workflow publishes only aggregate counts to `public_data/public_insights.json` for the read-only dashboard; it does not publish raw review text, usernames, or evidence IDs.
 
 ## AI configuration
 
@@ -71,7 +71,7 @@ After a collection run, the workflow creates `exports/golden_set_candidates.csv`
 python -m uc_discovery.cli sample-golden --count 40 --seed 20261208
 ```
 
-The candidate file is source-balanced and split into development and holdout rows. The workflow does not publish this raw-text annotation file because the repository is public. It is a convenience sample, not a statistically representative sample. Follow `docs/GOLDEN_SET_PROTOCOL.md`; annotate independently without seeing AI predictions and freeze holdout labels before evaluation.
+The candidate file is source-balanced and split into development and holdout rows. The workflow uploads a short-lived PII-redacted annotation sample artifact only; the full database and raw corpus remain ephemeral and unpublished. It is a convenience sample, not a statistically representative sample. Follow `docs/GOLDEN_SET_PROTOCOL.md`; annotate independently without seeing AI predictions and freeze holdout labels before evaluation.
 
 
 
