@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T12:20:26.751951+00:00",
+  "generated_at": "2026-12-08T12:23:08.567675+00:00",
   "corpus": {
     "records": 7250,
     "by_source": {
@@ -38,31 +38,55 @@
   },
   "ai_pilot": {
     "screening": {
-      "successfully_screened": 0,
-      "candidate_records": 0,
+      "successfully_screened": 10,
+      "candidate_records": 1,
       "failed": 0,
       "prompt_version": "uc-screen-v1"
     },
-    "successfully_labelled": 0,
-    "labelled_by_source_language": {},
+    "successfully_labelled": 1,
+    "labelled_by_source_language": {
+      "google_play|en": 1
+    },
     "records_with_schema_issues": 0,
     "prompt_version": "uc-discovery-v5-two-pass",
     "counts": {
-      "category": {},
-      "journey_stage": {},
-      "friction_theme": {},
-      "brand_context": {},
-      "first_hand": {},
-      "relevance": {},
-      "repeat_evidence": {},
-      "planned_reactive_or_avoided": {},
-      "recommendation_source": {},
-      "household_context": {},
-      "acquisition_channel": {}
+      "category": {
+        "unknown": 1
+      },
+      "journey_stage": {
+        "provider_comparison": 1
+      },
+      "friction_theme": {
+        "price_transparency": 1
+      },
+      "brand_context": {
+        "unclear": 1
+      },
+      "first_hand": {
+        "unclear": 1
+      },
+      "relevance": {
+        "relevant": 1
+      },
+      "repeat_evidence": {
+        "none": 1
+      },
+      "planned_reactive_or_avoided": {
+        "unknown": 1
+      },
+      "recommendation_source": {
+        "unknown": 1
+      },
+      "household_context": {
+        "unknown": 1
+      },
+      "acquisition_channel": {
+        "unknown": 1
+      }
     },
     "exact_quote_checks": {
-      "checked": 0,
-      "valid": 0
+      "checked": 1,
+      "valid": 1
     }
   },
   "human_annotation": {
