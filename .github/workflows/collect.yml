@@ -70,19 +70,6 @@ jobs:
         run: python -m uc_discovery.cli sample-golden --count 40 --seed 20261208
       - name: Export aggregate-only public dashboard data
         run: python -m uc_discovery.cli export-public
-      - name: Publish aggregate snapshot (no raw text or identifiers)
-        run: |
-          mkdir -p public_data
-          cp exports/public_insights.json public_data/public_insights.json
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public_data/public_insights.json
-          if git diff --cached --quiet; then
-            echo "No aggregate snapshot changes to publish."
-          else
-            git commit -m "Publish aggregate public evidence snapshot"
-            git push
-          fi
       - name: Export and upload private research artifact
         run: python -m uc_discovery.cli export
       - uses: actions/upload-artifact@v4
