@@ -154,7 +154,8 @@ def import_human_labels(path: Path):
                 continue
             labels = {key:(row.get(key) or "").strip() for key in label_fields}
             labels = {key:value for key,value in labels.items() if value}
-            if not labels:
+            labels["__split"] = (row.get("split") or "unspecified").strip()
+            if not any(key != "__split" for key in labels):
                 skipped += 1
                 continue
             add_human_label(evidence_id, annotator, labels, (row.get("notes") or "").strip())
@@ -164,8 +165,8 @@ def import_human_labels(path: Path):
 
 
 @app.command("evaluate")
-def evaluate_cmd():
-    print(json.dumps(evaluate(), indent=2))
+def evaluate_cmd(split: str = typer.Option(None, help="Optional split filter: development or holdout")):
+    print(json.dumps(evaluate(split=split), indent=2))
 
 
 @app.command()
