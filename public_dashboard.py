@@ -38,6 +38,13 @@ human = data.get("human_annotation", {})
 audit = data.get("source_url_audit", {})
 
 @st.cache_data(show_spinner=False)
+def get_groq_key():
+    try:
+        return st.secrets.get("GROQ_API_KEY", os.getenv("GROQ_API_KEY", ""))
+    except Exception:
+        return os.getenv("GROQ_API_KEY", "")
+
+
 def load_evidence(path_string):
     path = Path(path_string)
     if not path.exists():
@@ -179,10 +186,7 @@ with tabs[3]:
                     labels = row.get("labels",{}) if isinstance(row.get("labels",{}),dict) else {}
                     evidence.append({"id":str(row.get("record_id","")),"source":str(row.get("source","")),"date":str(row.get("published_at","")),"excerpt":str(row.get("excerpt","")),"labels":{k:labels.get(k) for k in safe_fields if labels.get(k) not in (None,"","unknown")}})
                 context = json.dumps(evidence,ensure_ascii=False)
-                try:
-                    api_key = st.secrets.get("GROQ_API_KEY", os.getenv("GROQ_API_KEY",""))
-                except Exception:
-                    api_key = os.getenv("GROQ_API_KEY","")
+                api_key = get_groq_key()
                 answer = ""
                 if api_key:
                     try:
@@ -210,7 +214,7 @@ with tabs[3]:
                         st.write(item["excerpt"])
                 st.markdown("**Retrieved source records**")
                 st.dataframe(ranked[[x for x in ["record_id","source","published_at","excerpt","source_url"] if x in ranked.columns]],use_container_width=True,hide_index=True,column_config={"source_url":st.column_config.LinkColumn("Source",display_text="Open")})
-        if not (hasattr(st,"secrets") and st.secrets.get("GROQ_API_KEY","")) and not os.getenv("GROQ_API_KEY"):
+        if not get_groq_key():
             st.caption("To enable model-generated answers, add GROQ_API_KEY in the app's Streamlit secrets. Without it, grounded retrieval remains available.")
 
 with tabs[4]:
