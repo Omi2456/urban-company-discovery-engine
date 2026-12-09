@@ -166,7 +166,29 @@ with tabs[0]:
     holdout = human.get("holdout_evaluation", {})
     st.write(f"Blind holdout records matched: **{holdout.get('matched_items',0)}**")
     if holdout.get("matched_items"):
-        st.dataframe(pd.DataFrame([{"Field":k,"n":v.get("n",0),"Agreement":v.get("agreement"),"Macro F1":v.get("macro_f1")} for k,v in holdout.get("fields",{}).items()]), use_container_width=True, hide_index=True)
+        st.dataframe(pd.DataFrame([{"Field":k,"n":v.get("n",0),"Agreement":v.get("agreement"),"Macro precision":v.get("macro_precision"),"Macro recall":v.get("macro_recall"),"Macro F1":v.get("macro_f1"),"Human unknown excluded":v.get("human_unknown_excluded",0)} for k,v in holdout.get("fields",{}).items()]), use_container_width=True, hide_index=True)
+        per_label_rows = []
+        for field, metrics in holdout.get("fields", {}).items():
+            for label, score in metrics.get("per_label", {}).items():
+                per_label_rows.append({"Field":field,"Label":label,"Support":score.get("support",0),"Precision":score.get("precision"),"Recall":score.get("recall"),"F1":score.get("f1")})
+        if per_label_rows:
+            with st.expander("Per-label performance and class-level errors"):
+                st.dataframe(pd.DataFrame(per_label_rows),use_container_width=True,hide_index=True)
+        disagreements = holdout.get("disagreements", [])
+        if disagreements:
+            with st.expander(f"Human–AI disagreements ({len(disagreements)} shown)"):
+                st.caption("Pseudonymous annotation IDs only; inspect the original source before deciding whether a prompt or taxonomy change is justified.")
+                st.dataframe(pd.DataFrame(disagreements),use_container_width=True,hide_index=True)
+        by_source = holdout.get("by_source", {})
+        if by_source:
+            with st.expander("Holdout performance by source"):
+                rows = []
+                for source, result in by_source.items():
+                    for field, metrics in result.get("fields", {}).items():
+                        rows.append({"Source":source,"Field":field,"n":metrics.get("n",0),"Agreement":metrics.get("agreement"),"Macro F1":metrics.get("macro_f1")})
+                st.dataframe(pd.DataFrame(rows),use_container_width=True,hide_index=True)
+        quote_checks = holdout.get("human_quote_checks", {})
+        st.caption(f"Human-annotated exact quotes: {quote_checks.get('valid',0)}/{quote_checks.get('checked',0)} valid; {quote_checks.get('invalid',0)} invalid.")
         qualitative = holdout.get("qualitative_fields", {})
         if qualitative:
             st.caption("Free-text and multi-label annotations are counted but not scored with exact-match F1.")
