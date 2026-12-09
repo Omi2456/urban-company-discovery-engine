@@ -10,6 +10,7 @@ def collect(
     lang: str = "en",
     page_size: int = 200,
     pause_seconds: float = 0.35,
+    sort: str = "newest",
 ) -> list[dict]:
     """Paginate public Play Store reviews using continuation tokens.
 
@@ -17,6 +18,10 @@ def collect(
     Usernames are deliberately not retained.
     """
     target = max(1, min(int(count), 20000))
+    sort_options = {"newest": Sort.NEWEST, "relevant": Sort.MOST_RELEVANT}
+    if sort not in sort_options:
+        raise ValueError(f"Unsupported Play Store sort '{sort}'. Use newest or relevant.")
+    selected_sort = sort_options[sort]
     page_size = max(1, min(int(page_size), 200))
     token = None
     seen = set()
@@ -26,7 +31,7 @@ def collect(
             app_id,
             lang=lang,
             country=country,
-            sort=Sort.NEWEST,
+            sort=selected_sort,
             count=min(page_size, target - len(out)),
             continuation_token=token,
         )
@@ -56,7 +61,7 @@ def collect(
                     "app_id": app_id,
                     "thumbs_up": item.get("thumbsUpCount"),
                     "app_version": item.get("reviewCreatedVersion"),
-                    "sort": "newest",
+                    "sort": sort,
                 },
             })
         if not next_token or next_token == token or len(batch) < 1:
