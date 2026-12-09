@@ -10,6 +10,10 @@ This repository contains a running bounded collection and analysis pipeline. The
 
 See [`AI_EVIDENCE_LOG.md`](AI_EVIDENCE_LOG.md) for collection provenance, AI pilot diagnostics, human golden-set results, holdout evaluation and documented failure examples. It intentionally marks unverified fields as pending rather than inventing numbers.
 
+## Dataset adequacy
+
+See [docs/DATASET_ADEQUACY.md](docs/DATASET_ADEQUACY.md) for the evidence-based assessment of source mix, AI coverage, missingness, public-feedback bias and whether the current corpus can support the 90-day repeat-booking question. See [docs/PROJECT_TRACKER.md](docs/PROJECT_TRACKER.md) for execution status; pending work is deliberately kept out of the AI Evidence Log.
+
 ## Method and evaluator traceability
 
 See [`docs/ENGINE_METHOD.md`](docs/ENGINE_METHOD.md) for a question-by-question mapping from the project brief to engine fields, unit of analysis, pipeline, quality gates and limitations. The AI pipeline uses a first-pass relevance screen (`uc-screen-v1`) followed by a detailed extractor (`uc-discovery-v6-token-capped`) for candidate records. Deterministic validation checks controlled labels and exact evidence quotes; results remain exploratory until independently human-validated.
