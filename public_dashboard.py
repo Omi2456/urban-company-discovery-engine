@@ -100,6 +100,14 @@ with tabs[0]:
     st.caption(f"Prompt versions: {screen.get('prompt_version','unknown')} / {pilot.get('prompt_version','unknown')}. A valid exact evidence quote is required; AI outputs remain exploratory until blind human holdout evaluation.")
     if screen.get("by_source_language"):
         st.dataframe(pd.DataFrame([{"Source / language":k,**v} for k,v in screen["by_source_language"].items()]), use_container_width=True, hide_index=True)
+    attempts = data.get("ai_attempt_history", {})
+    if attempts:
+        st.subheader("AI attempt audit trail")
+        ax, ay = st.columns(2)
+        ax.metric("Total model attempts", f"{attempts.get('total_attempts',0):,}")
+        ay.metric("Failed attempts preserved", f"{attempts.get('failed_attempts',0):,}")
+        if attempts.get("by_pass"):
+            st.dataframe(pd.DataFrame([{"Pass":k,"Attempts":v.get("attempts",0),"Failures":v.get("failures",0)} for k,v in attempts["by_pass"].items()]),use_container_width=True,hide_index=True)
     st.subheader("Human evaluation")
     holdout = human.get("holdout_evaluation", {})
     st.write(f"Blind holdout records matched: **{holdout.get('matched_items',0)}**")
