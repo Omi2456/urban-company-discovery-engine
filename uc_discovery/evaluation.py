@@ -2,9 +2,11 @@ import json
 from collections import Counter
 from .db import connect
 
-FIELDS = ["relevance", "first_hand", "brand_context", "category", "journey_stage",
+FIELDS = ["relevance", "first_hand", "brand_context", "category", "city", "journey_stage",
           "friction_theme", "repeat_evidence", "planned_reactive_or_avoided",
           "recommendation_source", "household_context", "acquisition_channel"]
+QUALITATIVE_FIELDS = ["decision_factors", "need_or_trigger", "expectation", "outcome",
+                      "alternative_or_workaround"]
 UNKNOWN = {"", "unknown", "unclear", "not_stated", "none", "null"}
 
 
@@ -69,8 +71,21 @@ def evaluate(db_path=None, split: str | None = None) -> dict:
             **_field_metrics(pairs),
             "human_unknown_excluded": excluded_unknown,
         }
+    report["qualitative_fields"] = {}
+    for field in QUALITATIVE_FIELDS:
+        annotated_n = 0
+        for row in rows:
+            human = json.loads(row["human"])
+            value = human.get(field)
+            if value not in (None, "", "unknown", "not_stated", "none", [], {}):
+                annotated_n += 1
+        report["qualitative_fields"][field] = {
+            "human_annotated_n": annotated_n,
+            "scoring": "Qualitative review only; excluded from exact-match macro F1 because values are free-text or multi-label.",
+        }
     report["interpretation"] = (
-        "Agreement is measured only on human-labelled, non-unknown values. "
+        "Agreement is measured only on human-labelled, non-unknown categorical values. "
+        "Free-text and multi-label fields are counted for qualitative review, not exact-match scoring. "
         "This is a small-sample diagnostic, not a population accuracy estimate."
     )
     conn.close()
