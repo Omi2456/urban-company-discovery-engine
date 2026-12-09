@@ -29,3 +29,17 @@ def test_redact_pii_masks_names_in_common_contexts():
     assert "Rashid Mulani" not in redacted
     assert "Urban Company" in redacted
     assert redacted.count("[PERSON]") == 2
+
+
+def test_recursive_public_redaction_drops_raw_model_payloads():
+    from uc_discovery.privacy import redact_nested_pii
+
+    safe = redact_nested_pii({
+        "category": "cleaning",
+        "evidence_quote": "Call me at 9876543210",
+        "__raw_model_output": '{"private": "do not publish"}',
+        "screening": {"reason": "Email me at person@example.com"},
+    })
+    assert "__raw_model_output" not in safe
+    assert "9876543210" not in safe["evidence_quote"]
+    assert "person@example.com" not in safe["screening"]["reason"]
