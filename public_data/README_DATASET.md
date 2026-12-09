@@ -5,7 +5,8 @@ This folder contains the inspectable, source-linked evidence snapshot used by th
 ## Files
 - `review_evidence.csv`: one row per collected public evidence item. The repository version contains a maximum 25-word excerpt, a source URL, publication date, rating where available, language, and pseudonymous record ID. It does not contain author handles or the full raw review text.
 - `public_insights.json`: aggregate-only source coverage, label counts, validation diagnostics and URL-audit summary.
-- `ai_label_cache.json`: pseudonymous AI label cache. This is not a human-labelled ground truth dataset.
+- `ai_label_cache.json`: pseudonymous structured AI label cache and attempt/failure metadata. Raw model payloads and full source text are not published here.
+- `dataset_manifest.json`: actual CSV row count, per-source counts, AI status counts, exact-quote validation counts and SHA-256 checksum. The dashboard verifies the CSV against this manifest.
 
 ## How to read the CSV
 - `record_id` is a one-way hash-derived identifier; it is not a customer identifier.
@@ -16,7 +17,7 @@ This folder contains the inspectable, source-linked evidence snapshot used by th
 - Missing category, city, household context, acquisition channel or repeat behaviour means the source did not establish it. Do not infer these attributes.
 
 ## Provenance and limitations
-The primary automated source is public Google Play app reviews for Urban Company (India, package `com.urbanclap.urbanclap`). The collector uses the public review feed through `google-play-scraper`. Apple App Store RSS and Reddit OAuth collectors are implemented, but availability depends on source pagination/access and configured credentials. Curated Reddit search excerpts are separately identified as manual public-search excerpts; they are not full posts and are not a representative sample.
+The primary automated source is public Google Play app reviews for Urban Company (India, package `com.urbanclap.urbanclap`). The bounded collection target is 500 newest English reviews, 300 relevant English reviews and 200 newest Hindi reviews; duplicates across sort orders are removed during ingestion. Actual rows may be lower and are recorded in the manifest. The collector uses the public review feed through `google-play-scraper`. Apple App Store RSS and Reddit OAuth collectors are implemented, but availability depends on source pagination/access and configured credentials. Curated Reddit search excerpts are separately identified as manual public-search excerpts; they are not full posts and are not a representative sample.
 
 The collection is an observational public-discussion corpus, not a customer panel, booking dataset or measure of Urban Company's 90-day repeat-booking rate. Reviews over-represent people motivated to post. App-store review text cannot establish the reviewer's household, city, booking history, whether they rebooked within 90 days, or whether a service was completed unless the author explicitly says so.
 
