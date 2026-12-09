@@ -99,14 +99,14 @@ def sample_golden(
     for source in sources:
         if ai_labelled_total:
             pools[source] = conn.execute(
-                """SELECT e.id,e.source,e.source_type,e.published_at,e.rating,e.title,e.text
+                """SELECT e.id,e.source,e.source_type,e.source_url,e.published_at,e.rating,e.title,e.text
                    FROM evidence e JOIN ai_labels a ON a.evidence_id=e.id
                    WHERE e.source=? AND COALESCE(a.error,'')='' AND a.labels_json!='{}'""",
                 (source,),
             ).fetchall()
         else:
             pools[source] = conn.execute(
-                "SELECT id,source,source_type,published_at,rating,title,text FROM evidence WHERE source=?",
+                "SELECT id,source,source_type,source_url,published_at,rating,title,text FROM evidence WHERE source=?",
                 (source,),
             ).fetchall()
         pools[source] = sorted(
