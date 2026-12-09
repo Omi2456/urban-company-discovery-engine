@@ -1,37 +1,37 @@
 {
-  "generated_at": "2026-12-09T08:32:40.197874+00:00",
+  "generated_at": "2026-12-09T09:36:16.278904+00:00",
   "corpus": {
-    "records": 870,
+    "records": 952,
     "by_source": {
-      "apple_app_store": 43,
-      "google_play": 811,
+      "apple_app_store": 124,
+      "google_play": 812,
       "reddit": 16
     },
     "source_coverage": [
       {
         "source": "apple_app_store",
-        "records": 43,
-        "first_published": "2026-11-19T23:19:40-07:00",
-        "last_published": "2026-11-25T19:48:24-07:00",
-        "records_with_rating": 43,
+        "records": 124,
+        "first_published": "2026-10-23T05:30:00-07:00",
+        "last_published": "2026-11-19T22:45:02-07:00",
+        "records_with_rating": 124,
         "source_types": {
-          "app_review": 43
+          "app_review": 124
         },
         "languages": {
-          "unknown": 43
+          "unknown": 124
         }
       },
       {
         "source": "google_play",
-        "records": 811,
+        "records": 812,
         "first_published": "2017-08-26T10:01:12",
-        "last_published": "2026-12-08T08:21:49",
-        "records_with_rating": 811,
+        "last_published": "2026-12-08T09:20:35",
+        "records_with_rating": 812,
         "source_types": {
-          "app_review": 811
+          "app_review": 812
         },
         "languages": {
-          "en": 725,
+          "en": 726,
           "hi": 86
         }
       },
@@ -121,134 +121,150 @@
         "checked": 32,
         "valid": 32
       }
+    },
+    {
+      "run_id": "48270619773",
+      "generated_at": "2026-12-09T09:36:16.278666+00:00",
+      "model": "",
+      "screened": 84,
+      "candidates": 46,
+      "screening_failures": 0,
+      "detailed_labels": 46,
+      "schema_issue_records": 1,
+      "exact_quote_checks": {
+        "checked": 46,
+        "valid": 45
+      }
     }
   ],
   "ai_attempt_history": {
-    "total_attempts": 86,
+    "total_attempts": 130,
     "failed_attempts": 0,
     "by_pass": {
       "detailed": {
-        "attempts": 32,
+        "attempts": 46,
         "failures": 0
       },
       "screen": {
-        "attempts": 54,
+        "attempts": 84,
         "failures": 0
       }
     }
   },
   "ai_pilot": {
     "screening": {
-      "successfully_screened": 54,
-      "candidate_records": 32,
+      "successfully_screened": 84,
+      "candidate_records": 46,
       "failed": 0,
       "prompt_version": "uc-screen-v1",
       "by_source_language": {
         "google_play|en": {
-          "screened": 16,
-          "candidates": 8,
+          "screened": 29,
+          "candidates": 15,
           "failed": 0
         },
         "google_play|hi": {
-          "screened": 14,
-          "candidates": 5,
+          "screened": 26,
+          "candidates": 8,
           "failed": 0
         },
         "reddit|en": {
-          "screened": 14,
-          "candidates": 13,
+          "screened": 16,
+          "candidates": 15,
           "failed": 0
         },
         "apple_app_store|unknown": {
-          "screened": 10,
-          "candidates": 6,
+          "screened": 13,
+          "candidates": 8,
           "failed": 0
         }
       }
     },
-    "successfully_labelled": 32,
+    "successfully_labelled": 46,
     "labelled_by_source_language": {
-      "google_play|en": 8,
-      "google_play|hi": 5,
-      "reddit|en": 13,
-      "apple_app_store|unknown": 6
+      "google_play|en": 15,
+      "google_play|hi": 8,
+      "reddit|en": 15,
+      "apple_app_store|unknown": 8
     },
-    "records_with_schema_issues": 0,
+    "records_with_schema_issues": 1,
     "prompt_version": "uc-discovery-v6-token-capped",
     "counts": {
       "category": {
+        "unknown": 11,
         "cleaning": 10,
-        "unknown": 6,
-        "other": 5,
-        "AC repair and servicing": 4,
+        "other": 9,
+        "AC repair and servicing": 5,
+        "appliance repair": 3,
+        "plumbing": 2,
         "painting": 2,
-        "appliance repair": 2,
         "carpentry and handyman": 2,
-        "plumbing": 1
+        "beauty and grooming": 2
       },
       "journey_stage": {
-        "post_service": 7,
-        "service_delivery": 7,
-        "issue_resolution": 5,
+        "post_service": 10,
+        "service_delivery": 10,
+        "issue_resolution": 8,
+        "booking_decision": 4,
         "need_recognition": 4,
-        "booking_decision": 3,
-        "unknown": 2,
-        "information_search": 2,
-        "provider_comparison": 1,
-        "payment": 1
+        "unknown": 4,
+        "information_search": 3,
+        "payment": 2,
+        "provider_comparison": 1
       },
       "friction_theme": {
-        "unknown": 9,
+        "unknown": 11,
+        "reliability_and_punctuality": 7,
+        "customer_support_and_recovery": 6,
         "professional_quality": 5,
-        "customer_support_and_recovery": 4,
-        "reliability_and_punctuality": 4,
-        "price_transparency": 3,
+        "price_transparency": 5,
+        "scope_and_expectation_mismatch": 3,
+        "trust_and_safety": 3,
         "convenience_and_effort": 2,
-        "scope_and_expectation_mismatch": 2,
+        "platform_usability": 2,
         "household_planning": 1,
-        "trust_and_safety": 1,
-        "platform_usability": 1
+        "availability_and_matching": 1
       },
       "brand_context": {
-        "urban_company": 13,
-        "unclear": 12,
-        "general_market": 5,
-        "competitor": 2
+        "urban_company": 19,
+        "unclear": 16,
+        "general_market": 7,
+        "competitor": 4
       },
       "first_hand": {
-        "yes": 26,
-        "unclear": 3,
-        "no": 3
+        "yes": 34,
+        "unclear": 7,
+        "no": 5
       },
       "relevance": {
-        "relevant": 30,
+        "relevant": 44,
         "irrelevant": 2
       },
       "repeat_evidence": {
-        "none": 29,
-        "explicit_repeat": 2,
-        "explicit_non_repeat": 1
+        "none": 42,
+        "explicit_non_repeat": 2,
+        "explicit_repeat": 2
       },
       "planned_reactive_or_avoided": {
-        "unknown": 16,
-        "planned": 11,
-        "reactive": 5
+        "unknown": 21,
+        "planned": 16,
+        "reactive": 9
       },
       "recommendation_source": {
-        "unknown": 32
+        "unknown": 46
       },
       "household_context": {
-        "unknown": 30,
+        "unknown": 44,
         "family_household": 2
       },
       "acquisition_channel": {
-        "unknown": 28,
-        "direct_brand": 4
+        "unknown": 43,
+        "direct_brand": 3
       }
     },
     "exact_quote_checks": {
-      "checked": 32,
-      "valid": 32
+      "checked": 46,
+      "valid": 45
     }
   },
   "human_annotation": {
@@ -256,7 +272,6 @@
     "by_split": {},
     "holdout_evaluation": {
       "matched_items": 0,
-      "split": "holdout",
       "fields": {
         "relevance": {
           "n": 0,
@@ -265,6 +280,7 @@
           "macro_recall": null,
           "macro_f1": null,
           "confusion": {},
+          "per_label": {},
           "human_unknown_excluded": 0
         },
         "first_hand": {
@@ -274,6 +290,7 @@
           "macro_recall": null,
           "macro_f1": null,
           "confusion": {},
+          "per_label": {},
           "human_unknown_excluded": 0
         },
         "brand_context": {
@@ -283,6 +300,7 @@
           "macro_recall": null,
           "macro_f1": null,
           "confusion": {},
+          "per_label": {},
           "human_unknown_excluded": 0
         },
         "category": {
@@ -292,6 +310,7 @@
           "macro_recall": null,
           "macro_f1": null,
           "confusion": {},
+          "per_label": {},
           "human_unknown_excluded": 0
         },
         "city": {
@@ -301,6 +320,7 @@
           "macro_recall": null,
           "macro_f1": null,
           "confusion": {},
+          "per_label": {},
           "human_unknown_excluded": 0
         },
         "journey_stage": {
@@ -310,6 +330,7 @@
           "macro_recall": null,
           "macro_f1": null,
           "confusion": {},
+          "per_label": {},
           "human_unknown_excluded": 0
         },
         "friction_theme": {
@@ -319,6 +340,7 @@
           "macro_recall": null,
           "macro_f1": null,
           "confusion": {},
+          "per_label": {},
           "human_unknown_excluded": 0
         },
         "repeat_evidence": {
@@ -328,6 +350,7 @@
           "macro_recall": null,
           "macro_f1": null,
           "confusion": {},
+          "per_label": {},
           "human_unknown_excluded": 0
         },
         "planned_reactive_or_avoided": {
@@ -337,6 +360,7 @@
           "macro_recall": null,
           "macro_f1": null,
           "confusion": {},
+          "per_label": {},
           "human_unknown_excluded": 0
         },
         "recommendation_source": {
@@ -346,6 +370,7 @@
           "macro_recall": null,
           "macro_f1": null,
           "confusion": {},
+          "per_label": {},
           "human_unknown_excluded": 0
         },
         "household_context": {
@@ -355,6 +380,7 @@
           "macro_recall": null,
           "macro_f1": null,
           "confusion": {},
+          "per_label": {},
           "human_unknown_excluded": 0
         },
         "acquisition_channel": {
@@ -364,6 +390,7 @@
           "macro_recall": null,
           "macro_f1": null,
           "confusion": {},
+          "per_label": {},
           "human_unknown_excluded": 0
         }
       },
@@ -389,7 +416,17 @@
           "scoring": "Qualitative review only; excluded from exact-match macro F1 because values are free-text or multi-label."
         }
       },
-      "interpretation": "Agreement is measured only on human-labelled, non-unknown categorical values. Free-text and multi-label fields are counted for qualitative review, not exact-match scoring. This is a small-sample diagnostic, not a population accuracy estimate."
+      "disagreements": [],
+      "disagreements_truncated": false,
+      "split": "holdout",
+      "by_source": {},
+      "human_quote_checks": {
+        "checked": 0,
+        "valid": 0,
+        "invalid": 0,
+        "validity_rate": null
+      },
+      "interpretation": "Agreement is measured only on human-labelled, non-unknown categorical values. Per-label precision, recall, F1 and confusion matrices are reported for each field. Free-text and multi-label fields are counted for qualitative review, not exact-match F1. Human evidence quotes are checked as exact substrings of the collected source text. This is a small-sample diagnostic, not a population accuracy estimate."
     }
   },
   "source_url_audit": {
