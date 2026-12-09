@@ -205,8 +205,24 @@ with tabs[1]:
         st.info("Research question findings are withheld because the published dataset failed integrity checks.")
     else:
         labelled = df[df["ai_status"].eq("labelled")].copy()
+        labelled["brand_context"] = labelled["labels"].map(lambda x: str(x.get("brand_context", "unclear") or "unclear") if isinstance(x, dict) else "unclear")
+        brand_scope = st.selectbox(
+            "Evidence scope",
+            ["All labelled records", "Urban Company only", "Competitor only", "General market only", "Exclude unclear brand context"],
+            help="Separate Urban Company-specific evidence from competitor and wider home-services discussion."
+        )
+        if brand_scope == "Urban Company only":
+            labelled = labelled[labelled["brand_context"].eq("urban_company")]
+        elif brand_scope == "Competitor only":
+            labelled = labelled[labelled["brand_context"].eq("competitor")]
+        elif brand_scope == "General market only":
+            labelled = labelled[labelled["brand_context"].eq("general_market")]
+        elif brand_scope == "Exclude unclear brand context":
+            labelled = labelled[labelled["brand_context"].isin(["urban_company", "competitor", "general_market"])]
+        st.caption(f"Showing {len(labelled)} detailed-labelled records in this scope. Counts describe records, not customers or bookings.")
         question_specs = [
             ("What needs or triggers bring people into the journey?", "journey_stage", "Need recognition and journey stage"),
+            ("Which records explicitly concern Urban Company, competitors or the wider market?", "brand_context", "Brand context"),
             ("What shapes provider choice?", "recommendation_source", "Recommendation and discovery source"),
             ("What friction appears during the journey?", "friction_theme", "Friction themes"),
             ("Which service categories appear in the evidence?", "category", "Service categories"),
