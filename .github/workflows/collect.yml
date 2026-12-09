@@ -132,18 +132,7 @@ jobs:
       - name: Publish inspectable review dataset to repository
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          CONTENT="$(base64 -w 0 exports/review_evidence.csv)"
-          SHA="$(gh api "repos/$GITHUB_REPOSITORY/contents/public_data/review_evidence.csv" --jq .sha 2>/dev/null || true)"
-          if [ -n "$SHA" ]; then
-            gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/public_data/review_evidence.csv" \
-              -f message="Publish source-linked, excerpt-only review evidence" \
-              -f content="$CONTENT" -f sha="$SHA"
-          else
-            gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/public_data/review_evidence.csv" \
-              -f message="Publish source-linked, excerpt-only review evidence" \
-              -f content="$CONTENT"
-          fi
+        run: python scripts/publish_github_file.py exports/review_evidence.csv --message "Publish source-linked, excerpt-only review evidence"
       - name: Export aggregate-only public dashboard data
         run: |
           python -m uc_discovery.cli stats
@@ -157,16 +146,6 @@ jobs:
         run: |
           cp exports/public_insights.json public_data/public_insights.json
           cp exports/dataset_manifest.json public_data/dataset_manifest.json
-          for FILE in public_insights.json dataset_manifest.json ai_label_cache.json; do
-            CONTENT="$(base64 -w 0 "public_data/$FILE")"
-            SHA="$(gh api "repos/$GITHUB_REPOSITORY/contents/public_data/$FILE" --jq .sha 2>/dev/null || true)"
-            if [ -n "$SHA" ]; then
-              gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/public_data/$FILE" \
-                -f message="Publish aggregate evidence and pseudonymous AI cache" \
-                -f content="$CONTENT" -f sha="$SHA"
-            else
-              gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/public_data/$FILE" \
-                -f message="Publish aggregate evidence and pseudonymous AI cache" \
-                -f content="$CONTENT"
-            fi
-          done
+          python scripts/publish_github_file.py public_data/public_insights.json --message "Publish aggregate evidence snapshot"
+          python scripts/publish_github_file.py public_data/dataset_manifest.json --message "Publish verified dataset manifest"
+          python scripts/publish_github_file.py public_data/ai_label_cache.json --message "Publish pseudonymous AI label cache"
