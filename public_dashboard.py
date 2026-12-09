@@ -79,8 +79,33 @@ def load_evidence(path_string):
     return frame
 
 df = load_evidence(str(CSV_PATH))
+dataset_integrity_ok = False
+integrity_reasons = []
 if df.empty:
-    st.warning("The inspectable evidence CSV has not been published. Overview metrics below are still available; browser and research chat will activate after the CSV is published.")
+    st.warning("The inspectable evidence CSV has not been published. Evidence findings, browser and research chat remain unavailable until a verified snapshot is published.")
+else:
+    actual_counts = {str(k): int(v) for k, v in df["source"].value_counts().to_dict().items()}
+    expected_count = manifest.get("row_count")
+    expected_sha = manifest.get("sha256", "")
+    actual_sha = hashlib.sha256(CSV_PATH.read_bytes()).hexdigest()
+    expected_sources = manifest.get("source_counts", {})
+    duplicate_ids = int(df["record_id"].duplicated().sum()) if "record_id" in df.columns else len(df)
+    overlong_excerpts = int(df["excerpt"].astype(str).map(lambda value: len(value.split()) > 25).sum())
+    if expected_count is None or int(expected_count) != len(df):
+        integrity_reasons.append(f"Manifest row count ({expected_count}) does not match CSV rows ({len(df)}).")
+    if not expected_sha or actual_sha != expected_sha:
+        integrity_reasons.append("CSV SHA-256 is missing or does not match the dataset manifest.")
+    if not expected_sources or {str(k): int(v) for k, v in expected_sources.items()} != actual_counts:
+        integrity_reasons.append("CSV source counts do not match the dataset manifest.")
+    if int(corpus.get("records", -1)) != len(df):
+        integrity_reasons.append("Aggregate corpus count does not match the published CSV.")
+    if {str(k): int(v) for k, v in corpus.get("by_source", {}).items()} != actual_counts:
+        integrity_reasons.append("Aggregate source counts do not match the published CSV.")
+    if duplicate_ids:
+        integrity_reasons.append(f"CSV contains {duplicate_ids} duplicate record IDs.")
+    if overlong_excerpts:
+        integrity_reasons.append(f"CSV contains {overlong_excerpts} excerpts longer than 25 words.")
+    dataset_integrity_ok = not integrity_reasons
 
 a,b,c,d = st.columns(4)
 a.metric("Public records", f"{corpus.get('records',0):,}")
@@ -89,22 +114,15 @@ c.metric("Human-labelled records", f"{human.get('labelled_records',0):,}")
 d.metric("Source URLs checked", f"{audit.get('sampled_records',0):,}")
 st.markdown('<div class="uc-note"><b>Interpretation guardrail:</b> These are public records, not unique customers, households or bookings. Public reviews are self-selected. They cannot establish the brief’s 90-day repeat-booking metric.</div>', unsafe_allow_html=True)
 if not df.empty:
-    actual_counts = df["source"].value_counts().to_dict()
-    expected_count = manifest.get("row_count", corpus.get("records"))
-    row_mismatch = expected_count is not None and int(expected_count) != len(df)
-    actual_sha = hashlib.sha256(CSV_PATH.read_bytes()).hexdigest()
-    expected_sha = manifest.get("sha256", "")
-    hash_mismatch = bool(expected_sha) and actual_sha != expected_sha
-    mismatch = row_mismatch or hash_mismatch
     left, right = st.columns(2)
     left.metric("CSV rows actually loaded", f"{len(df):,}")
-    right.metric("Dataset integrity", "Mismatch" if mismatch else ("Manifest verified" if manifest else "Manifest pending"))
-    if row_mismatch:
-        st.error(f"Row-count check failed: manifest/aggregate says {expected_count:,} rows but the published CSV contains {len(df):,}.")
-    if hash_mismatch:
-        st.error("CSV SHA-256 does not match the published dataset manifest. Treat this dataset snapshot as unreconciled.")
-    if not mismatch and manifest:
+    right.metric("Dataset integrity", "Verified" if dataset_integrity_ok else "Blocked")
+    if dataset_integrity_ok:
         st.caption(f"CSV SHA-256 verified: {actual_sha} · Dataset generated {manifest.get('generated_at', 'unknown')}")
+    else:
+        for reason in integrity_reasons:
+            st.error(reason)
+        st.warning("Evidence findings and chat are disabled until the published CSV, manifest and aggregate snapshot agree.")
     with st.expander("Actual CSV source counts"):
         st.dataframe(pd.DataFrame([{"Source": k, "CSV rows": int(v)} for k, v in actual_counts.items()]), use_container_width=True, hide_index=True)
 
@@ -155,6 +173,8 @@ with tabs[1]:
     st.subheader("What the public evidence can—and cannot—tell us")
     if df.empty:
         st.info("Research question findings will populate when the inspectable CSV is published.")
+    elif not dataset_integrity_ok:
+        st.info("Research question findings are withheld because the published dataset failed integrity checks.")
     else:
         labelled = df[df["ai_status"].eq("labelled")].copy()
         question_specs = [
@@ -254,6 +274,8 @@ with tabs[2]:
     st.subheader("Search the source-linked evidence")
     if df.empty:
         st.info("Evidence browser activates when public_data/review_evidence.csv is published.")
+    elif not dataset_integrity_ok:
+        st.info("Evidence browsing is disabled until the CSV, manifest and aggregate snapshot pass integrity checks.")
     else:
         source_options = ["All"] + sorted(df["source"].dropna().astype(str).unique().tolist())
         selected_source = st.selectbox("Source", source_options)
@@ -280,6 +302,8 @@ with tabs[3]:
     st.caption("Answers are grounded only in the published excerpt dataset. This assistant cannot infer booking history, customer counts or 90-day repeat rates.")
     if df.empty:
         st.info("Research chat will activate when the evidence CSV is published.")
+    elif not dataset_integrity_ok:
+        st.info("Research chat is disabled until the published evidence snapshot passes integrity checks.")
     else:
         question = st.text_area("Research question", placeholder="What are the recurring complaints about service delivery?", height=90, key="research_question")
         if st.button("Ask the evidence", type="primary", disabled=not question.strip()):
@@ -291,7 +315,7 @@ with tabs[3]:
                 st.info("No matching source excerpts were found. Try a category, journey stage or phrase used in the public reviews.")
             else:
                 evidence = []
-                safe_fields = ["relevance","first_hand","brand_context","category","journey_stage","friction_theme","planned_reactive_or_avoided","repeat_evidence","recommendation_source","household_context","acquisition_channel","evidence_quote"]
+                safe_fields = ["relevance","first_hand","brand_context","category","city","journey_stage","need_or_trigger","friction_theme","planned_reactive_or_avoided","decision_factors","expectation","outcome","alternative_or_workaround","repeat_evidence","recommendation_source","household_context","acquisition_channel","evidence_quote"]
                 for _, row in ranked.iterrows():
                     labels = row.get("labels",{}) if isinstance(row.get("labels",{}),dict) else {}
                     evidence.append({"id":str(row.get("record_id","")),"source":str(row.get("source","")),"date":str(row.get("published_at","")),"excerpt":str(row.get("excerpt","")),"labels":{k:labels.get(k) for k in safe_fields if labels.get(k) not in (None,"","unknown")}})
