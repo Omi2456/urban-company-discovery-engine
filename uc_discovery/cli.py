@@ -46,11 +46,12 @@ def collect_playstore_cmd(
     count: int = typer.Option(3000, min=1, max=20000),
     lang: str = "en",
     country: str = "in",
+    sort: str = typer.Option("newest", help="Review order: newest or relevant"),
 ):
     from .collectors.playstore import collect as collect_playstore
-    rows = collect_playstore(app_id, country, count, lang)
+    rows = collect_playstore(app_id, country, count, lang, sort=sort)
     print(ingest_records(rows))
-    print(f"Fetched {len(rows)} reviews for language={lang}. Pagination stops when the source returns no next page.")
+    print(f"Fetched {len(rows)} reviews for language={lang}, sort={sort}. Pagination stops when the source returns no next page.")
 
 
 @app.command("collect-appstore")
