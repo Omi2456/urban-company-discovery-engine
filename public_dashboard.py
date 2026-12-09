@@ -211,7 +211,7 @@ with tabs[3]:
                         cited_ids = set(re.findall(r"\[([a-f0-9]{8,24})\]",answer))
                         answer_lines = [line for line in answer.splitlines() if line.strip()]
                         every_line_cited = bool(answer_lines) and all(
-                            re.search(r"\\[[a-f0-9]{8,24}\\]", line) for line in answer_lines
+                            re.search(r"\[[a-f0-9]{8,24}\]", line) for line in answer_lines
                         )
                         if not cited_ids or not cited_ids.issubset(allowed_ids) or not every_line_cited:
                             answer = ""
