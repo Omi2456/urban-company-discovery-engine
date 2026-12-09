@@ -127,7 +127,7 @@ def sample_golden(
     conn.close()
     EXPORT_DIR.mkdir(parents=True, exist_ok=True)
     path = EXPORT_DIR / "golden_set_candidates.csv"
-    fields = ["split","annotation_id","source","source_type","published_at","rating",
+    fields = ["split","annotation_id","source","source_type","source_url","published_at","rating",
               "title","text","annotator_code","relevance","first_hand","brand_context",
               "category","city","journey_stage","friction_theme","repeat_evidence",
               "planned_reactive_or_avoided","evidence_quote","notes"]
@@ -135,13 +135,13 @@ def sample_golden(
         writer = csv.DictWriter(handle,fieldnames=fields)
         writer.writeheader()
         for index,row in enumerate(selected):
-            record = {key: row[key] for key in ("source","source_type","published_at","rating")}
+            record = {key: row[key] for key in ("source","source_type","source_url","published_at","rating")}
             record["annotation_id"] = hashlib.sha256(row["id"].encode()).hexdigest()[:20]
             record["title"] = redact_pii(row["title"] or "")
             record["text"] = redact_pii(row["text"] or "")
             record["split"] = "development" if index % 2 == 0 else "holdout"
             record.update({key:"" for key in fields if key not in record})
-            record["notes"] = "PII redaction applied; source URL and author identifiers omitted."
+            record["notes"] = "Best-effort PII redaction applied; author identifiers omitted."
             writer.writerow(record)
     print({"candidate_records":len(selected),
            "source_counts":{s:sum(r["source"]==s for r in selected) for s in sources},
