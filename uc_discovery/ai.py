@@ -1,3 +1,4 @@
+import hashlib
 import json
 import time
 from datetime import datetime, timezone
@@ -266,6 +267,14 @@ def analyse_pending(limit: int = 50, pause_seconds: float = 2.1, retry_failed: b
     for candidate in candidates:
         key = (candidate["source"], candidate["language"] or "unknown")
         strata.setdefault(key, []).append(candidate)
+    # Deterministic hash ordering avoids systematically taking the earliest
+    # ingested IDs within each source/language stratum.
+    for key in strata:
+        strata[key].sort(
+            key=lambda row: hashlib.sha256(
+                f"uc-ai-source-balanced-v1:{row['id']}".encode()
+            ).hexdigest()
+        )
     keys = sorted(strata)
     rows = []
     cursor = 0
