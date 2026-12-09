@@ -2,7 +2,7 @@
 
 **Last verified:** 9 December 2026  
 **Scope:** Part A — AI discovery engine and research evidence. The AI MVP is a separate next phase.  
-**Current status:** Published dataset integrity checks pass. The first token-capped AI batch completed successfully. A second bounded batch is running to increase the detailed-label sample. Human annotation has not yet been completed; no model accuracy or human-agreement claim is made.
+**Current status:** Latest bounded publication is 870 records, with 32 detailed AI labels. The earlier 7,266-record historical collection snapshot was superseded when the workflow switched to fresh bounded publication. Human annotation has not yet been completed; no model accuracy or human-agreement claim is made.
 
 This log follows the evidence-led structure of the supplied Rohit reference: every check states what was tested, how it was tested, what happened, and what remains uncertain. It records Urban Company project outputs only; none of Rohit's metrics are transferred to this project.
 
@@ -10,20 +10,20 @@ This log follows the evidence-led structure of the supplied Rohit reference: eve
 
 The engine collects a bounded public evidence corpus, applies two-pass AI screening and extraction, validates structured outputs and exact source quotes, and publishes a privacy-filtered evidence browser and precomputed dashboard snapshot.
 
-The latest verified snapshot contains **1,037 source records**: 811 Google Play, 210 Apple App Store and 16 manually curated Reddit search-index excerpts. The CSV contains 1,037 unique record IDs; the SHA-256, manifest, source counts and aggregate snapshot agree.
+The latest verified snapshot contains **870 source records**: 811 Google Play, 43 Apple App Store and 16 manually curated Reddit search-index excerpts. The CSV contains 870 unique record IDs; the SHA-256, manifest, source counts and aggregate snapshot agree. The previous bounded snapshot had 1,037 rows (811 Google Play, 210 Apple, 16 Reddit); the Apple RSS feed yielded fewer records on the latest collection.
 
-AI batch #48 screened 30 records and produced 22 detailed labels. All 22 passed schema validation and exact-quote checks; no request failed in that run. This establishes that the token-capped pipeline can complete a bounded batch, **not** that the labels are accurate. The AI-labelled sample is still small, and independent human annotations are pending.
+AI batch #49 screened 54 records and produced 32 detailed labels. All 32 passed schema validation and exact-quote checks; no request failed in that run. This establishes that the token-capped pipeline can complete a bounded batch, **not** that the labels are accurate. The AI-labelled sample is still below the 40-record target, and independent human annotations are pending.
 
 ## Checks at a glance
 
 | Check | What it tests | How it is checked | Latest result |
 |---|---|---|---|
-| Corpus integrity | Published rows match the manifest and aggregates | Row count, unique IDs, source counts, SHA-256 and excerpt cap | 1,037 rows; 1,037 unique IDs; all checks pass |
-| Source coverage | Evidence is not silently presented as a single-source corpus | Count rows by source and language | 811 Google Play; 210 Apple; 16 Reddit |
+| Corpus integrity | Published rows match the manifest and aggregates | Row count, unique IDs, source counts, SHA-256 and excerpt cap | 870 rows; 870 unique IDs; all checks pass |
+| Source coverage | Evidence is not silently presented as a single-source corpus | Count rows by source and language | 811 Google Play; 43 Apple; 16 Reddit |
 | URL audit | Sampled source links are reachable from the collection runner | 10 URLs per source | Google Play 10/10 and Apple 10/10 reachable; Reddit 10/10 access-restricted |
-| AI pass 1 | Records can be screened for relevance, first-hand status and brand context | Source/language-balanced bounded batch | 30/30 screened; 22 candidates; 0 failed |
-| AI pass 2 | Candidate records can be converted to structured evidence fields | Versioned prompt, controlled schema and deterministic validation | 22/22 detailed labels; 0 schema-issue records |
-| Exact evidence quotes | AI quote field reproduces source wording | Exact substring check against original collected text | 22/22 valid |
+| AI pass 1 | Records can be screened for relevance, first-hand status and brand context | Source/language-balanced bounded batch | 54/54 screened; 32 candidates; 0 failed |
+| AI pass 2 | Candidate records can be converted to structured evidence fields | Versioned prompt, controlled schema and deterministic validation | 32/32 detailed labels; 0 schema-issue records |
+| Exact evidence quotes | AI quote field reproduces source wording | Exact substring check against original collected text | 32/32 valid |
 | Human answer key | AI fields agree with independently labelled source records | Blind human annotations on development split | Not run yet; 0 human labels |
 | Fair holdout | Prompt changes generalise to records not used for tuning | Freeze prompt, annotate holdout independently, score once | Not run yet; 0 holdout matches |
 | Disagreement review | Errors and ambiguous cases are visible, not hidden | Field-level confusion matrices and pseudonymous disagreement rows | Code implemented; awaits human labels |
@@ -31,16 +31,16 @@ AI batch #48 screened 30 records and produced 22 detailed labels. All 22 passed 
 
 ## 1. Sources, corpus and collection window
 
-Latest published snapshot: [manifest](public_data/dataset_manifest.json), [inspectable evidence CSV](public_data/review_evidence.csv), [aggregate snapshot](public_data/public_insights.json).
+Latest published snapshot: [manifest](public_data/dataset_manifest.json), [inspectable evidence CSV](public_data/review_evidence.csv), [aggregate snapshot](public_data/public_insights.json). The historical 7,266-record collection snapshot (6,833 Google Play, 417 Apple App Store, 16 Reddit) was an earlier collection state; it was not preserved as the current public row-level export.
 
 | Source | Published records | Date coverage in snapshot | Notes |
 |---|---:|---|---|
 | Google Play India | 811 | 26 Aug 2017 – 8 Dec 2026 | 725 English; 86 Hindi |
-| Apple App Store India | 210 | 29 Oct 2026 – 7 Dec 2026 | Public RSS feed; all 210 language values are currently unknown |
+| Apple App Store India | 43 | 19 Nov 2026 – 25 Nov 2026 | Public RSS feed; all 43 language values are currently unknown |
 | Reddit | 16 | 2 Apr 2024 – 8 Dec 2026 | Manually curated public search-index excerpts; not a full automated corpus |
-| **Total** | **1,037** | — | Bounded evidence snapshot |
+| **Total** | **870** | — | Latest bounded evidence snapshot |
 
-The dataset has 1,037 unique record IDs. Each published excerpt is capped at 25 words. The public CSV contains source URLs and excerpts, not usernames or the private full-text research database.
+The dataset has 870 unique record IDs. Each published excerpt is capped at 25 words. The public CSV contains source URLs and excerpts, not usernames or the private full-text research database.
 
 The previous 7,266 figure belonged to a historical aggregate-only snapshot and is not the current inspectable row-level dataset. It must not be quoted as the current corpus size.
 
@@ -90,46 +90,46 @@ The Reddit HTTP 403 responses indicate access restriction from the GitHub runner
 
 The model extracts and classifies language. Deterministic code owns counts, integrity checks, controlled-value validation and exact-quote verification.
 
-## 4. AI batch #48 — first successful token-capped run
+## 4. AI batch #49 — latest successful token-capped run
 
-Run: [GitHub Actions #48](https://github.com/Omi2456/urban-company-discovery-engine/actions/runs/48258055697)  
+Run: [GitHub Actions #49](https://github.com/Omi2456/urban-company-discovery-engine/actions/runs/48260544039)  
 Prompt: `uc-discovery-v6-token-capped`
 
 | Measure | Result |
 |---|---:|
-| Records selected | 30 |
-| Pass 1 successfully screened | 30 |
-| Pass 1 candidates | 22 |
-| Detailed labels produced | 22 |
+| Records selected | 54 |
+| Pass 1 successfully screened | 54 |
+| Pass 1 candidates | 32 |
+| Detailed labels produced | 32 |
 | Failed requests in this run | 0 |
 | Records with schema issues | 0 |
-| Exact evidence quotes checked | 22 |
-| Exact evidence quotes valid | 22 |
+| Exact evidence quotes checked | 32 |
+| Exact evidence quotes valid | 32 |
 
 Detailed labels by source/language:
 
 | Source / language | Detailed labels |
 |---|---:|
-| Apple App Store / language unknown | 7 |
-| Google Play / English | 4 |
+| Apple App Store / language unknown | 6 |
+| Google Play / English | 8 |
 | Google Play / Hindi | 5 |
-| Reddit / English | 6 |
-| **Total** | **22** |
+| Reddit / English | 13 |
+| **Total** | **32** |
 
 ### Descriptive output counts (pilot only)
 
-These are counts among the 22 AI-labelled records, not customer prevalence estimates or validated research findings.
+These are counts among the 32 AI-labelled records, not customer prevalence estimates or validated research findings.
 
 | Field | Pilot distribution |
 |---|---|
-| Relevance | 20 relevant; 2 irrelevant |
-| First-hand status | 16 yes; 4 unclear; 2 no |
-| Brand context | 5 Urban Company; 3 competitor; 3 general market; 11 unclear |
-| Journey stage | 4 post-service; 4 issue resolution; 4 service delivery; 3 booking decision; 2 payment; 2 need recognition; 1 provider comparison; 2 unknown |
-| Friction | 4 reliability/punctuality; 3 price transparency; 3 customer support/recovery; 2 convenience/effort; 2 professional quality; remaining labels are sparse or unknown |
-| Explicit repeat evidence | 1 explicit non-repeat; 21 with no explicit repeat statement |
+| Relevance | 30 relevant; 2 irrelevant |
+| First-hand status | 26 yes; 3 unclear; 3 no |
+| Brand context | 13 Urban Company; 2 competitor; 5 general market; 12 unclear |
+| Journey stage | 7 post-service; 7 service delivery; 5 issue resolution; 4 need recognition; 3 booking decision; 2 information search; 1 provider comparison; 1 payment; 2 unknown |
+| Friction | 5 professional quality; 4 customer support/recovery; 4 reliability/punctuality; 3 price transparency; 2 convenience/effort; 2 scope/expectation mismatch; remaining labels are sparse or unknown |
+| Explicit repeat evidence | 2 explicit repeat; 1 explicit non-repeat; 29 with no explicit repeat statement |
 
-The small sample and 11 unclear brand-context labels mean these distributions should not be promoted as Urban Company customer insights. A record tagged `none` for repeat evidence means the source did not explicitly state a later booking outcome; it does not mean the person did not return.
+The small sample and 12 unclear brand-context labels mean these distributions should not be promoted as Urban Company customer insights. A record tagged `none` for repeat evidence means the source did not explicitly state a later booking outcome; it does not mean the person did not return.
 
 ## 5. Token-limit failure and correction
 
@@ -137,13 +137,13 @@ An earlier run (#47) attempted detailed extraction with an output budget that ex
 
 The code was changed to cap screening at 250 output tokens and detailed extraction at 900, shorten free-text instructions, preserve the failed attempt in the run audit, and stop retrying a request after a 429 response. The next run (#48) completed 22 detailed extractions with zero failed requests. The token-cap regression test also passes in CI.
 
-A second bounded run is being used to expand the AI-labelled pool toward 40 records. Its result will be added only after the workflow completes and the published artifacts are re-checked.
+The latest bounded run increased the detailed AI-labelled pool to 32, still below the 40-record target. A further batch may be considered only if the provider quota allows and the next collection run does not materially change the evidence composition.
 
 ## 6. Human answer key, development split and fair holdout
 
 The annotation workflow is implemented and the latest artifact is generated from AI-labelled records only. AI predictions are deliberately omitted from the annotator's CSV so the human labels can be independent.
 
-The current first successful batch supports at most 22 matched candidate rows, not 40. The annotation sample is split deterministically into development and holdout records. If the next AI batch produces enough additional detailed labels, the sample will be regenerated to target 40 total rows (approximately 20 development and 20 holdout).
+The current AI-labelled pool contains 32 records, below the 40-record target. The annotation sample is split deterministically into development and holdout records. If enough additional detailed labels become available, regenerate the sample to target 40 total rows (approximately 20 development and 20 holdout).
 
 **Current status:** 0 independent human labels; 0 holdout matches; no agreement, precision, recall or F1 results yet. Human annotation is not automated and must be completed by the project owner.
 
