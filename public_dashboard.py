@@ -147,6 +147,11 @@ with tabs[0]:
     y.metric("Pass 1 candidates", f"{screen.get('candidate_records',0):,}")
     z.metric("Pass 2 labelled", f"{pilot.get('successfully_labelled',0):,}")
     st.caption(f"Prompt versions: {screen.get('prompt_version','unknown')} / {pilot.get('prompt_version','unknown')}. A valid exact evidence quote is required; AI outputs remain exploratory until blind human holdout evaluation.")
+    attempts = data.get("ai_attempt_history", {})
+    if attempts.get("failed_attempts", 0) and not pilot.get("successfully_labelled", 0):
+        st.warning("No detailed AI labels are currently published. The latest provider request was rate-limited; no AI-derived research findings should be treated as validated.")
+    elif attempts.get("failed_attempts", 0):
+        st.caption(f"{attempts.get('failed_attempts', 0)} failed AI attempts are preserved in the audit trail and are excluded from successful label counts.")
     if screen.get("by_source_language"):
         st.dataframe(pd.DataFrame([{"Source / language":k,**v} for k,v in screen["by_source_language"].items()]), use_container_width=True, hide_index=True)
     attempts = data.get("ai_attempt_history", {})
