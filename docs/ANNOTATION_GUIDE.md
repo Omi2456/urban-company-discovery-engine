@@ -38,13 +38,13 @@ Fill `annotator_code` and the following label fields. Do not view or infer the A
 | `evidence_quote` | Exact contiguous source quote, maximum 25 words; leave blank if none is safe/supportable |
 | `notes` | Optional reason for uncertainty or a disagreement |
 
-Use `unknown`, `unclear`, `none`, or blank as appropriate. Do not infer referral source, acquisition channel, household context, city, customer tenure or repeat behaviour from the source platform, subreddit, language, name, rating or service category. A complaint does not prove churn; a positive review does not prove repeat booking.
+Use `unknown`, `unclear`, `none`, or blank as appropriate. Do not infer referral source, acquisition channel, household context, city, customer tenure or repeat behaviour from platform metadata, language, reviewer name, rating or service category. A complaint does not prove churn; a positive review does not prove repeat booking.
 
 ## Preserve the evaluation split
 
 - `development` rows may be used to discuss taxonomy or prompt improvements.
 - `holdout` rows must remain blind until the prompt and rules are frozen. Do not tune the model using holdout labels.
-- The sample is a deterministic, source-balanced convenience sample, not a statistically representative sample.
+- The sample is a deterministic Google Play convenience sample, spread across available language/rating strata; it is not statistically representative.
 - If only one person annotates, report single-annotator labels. Do not claim inter-annotator agreement.
 
 ## Submit completed labels

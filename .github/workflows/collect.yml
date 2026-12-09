@@ -1,5 +1,5 @@
-name: Collect public evidence # reproducible multi-source pipeline v6.0
-# AI classification is deliberately opt-in; a commit message containing [run-ai] enables one bounded source-balanced batch.
+name: Collect Google Play reviews # reproducible Play-only pipeline v7.0
+# AI classification is deliberately opt-in; a commit message containing [run-ai] enables one bounded language-balanced Play batch.
 # Detailed extraction uses a 900-token output cap to fit the configured Groq on-demand limit.
 on:
   workflow_dispatch:
@@ -7,24 +7,24 @@ on:
       playstore_count:
         description: "Maximum newest English Play Store reviews"
         required: true
-        default: "500"
+        default: "1000"
       playstore_relevant_count:
         description: "Maximum relevant/helpful English Play Store reviews"
         required: true
-        default: "300"
+        default: "1000"
       playstore_hindi_count:
         description: "Maximum newest Hindi Play Store reviews"
         required: true
-        default: "200"
+        default: "500"
       run_ai:
         description: "Run AI classification after collection"
         required: true
         type: boolean
         default: false
       ai_limit:
-        description: "Maximum source-balanced records to classify (pass 1 + pass 2)"
+        description: "Maximum Google Play records to classify (pass 1 + pass 2)"
         required: true
-        default: "40"
+        default: "100"
   push:
     branches: [main]
     paths:
@@ -48,50 +48,24 @@ jobs:
       - run: pip install -e ".[collectors,ai]"
       - name: Initialise evidence database
         run: python -m uc_discovery.cli init
-      - name: Collect a bounded, intentionally mixed Google Play sample
+      - name: Collect a bounded, language- and time-diverse Google Play sample
         run: |
-          RECENT_EN="${{ inputs.playstore_count || '500' }}"
-          RELEVANT_EN="${{ inputs.playstore_relevant_count || '300' }}"
-          RECENT_HI="${{ inputs.playstore_hindi_count || '200' }}"
+          RECENT_EN="${{ inputs.playstore_count || '1000' }}"
+          RELEVANT_EN="${{ inputs.playstore_relevant_count || '1000' }}"
+          RECENT_HI="${{ inputs.playstore_hindi_count || '500' }}"
           python -m uc_discovery.cli collect-playstore --app-id com.urbanclap.urbanclap --count "$RECENT_EN" --lang en --country in --sort newest
           python -m uc_discovery.cli collect-playstore --app-id com.urbanclap.urbanclap --count "$RELEVANT_EN" --lang en --country in --sort relevant
           python -m uc_discovery.cli collect-playstore --app-id com.urbanclap.urbanclap --count "$RECENT_HI" --lang hi --country in --sort newest
-      - name: Collect public Apple App Store reviews
-        continue-on-error: true
-        run: |
-          for PAGE in 1 2 3 4 5 6 7 8 9 10; do
-            python -m uc_discovery.cli collect-appstore --app-id 1032480595 --country in --page "$PAGE" || echo "Apple page $PAGE unavailable; continuing to later pages."
-            sleep 1
-          done
-      - name: Collect public Reddit discussions through approved OAuth API
-        continue-on-error: true
-        env:
-          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
-          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
-          REDDIT_REFRESH_TOKEN: ${{ secrets.REDDIT_REFRESH_TOKEN }}
-          REDDIT_USER_AGENT: UCDiscoveryEngine/1.0 (public product research)
-        run: |
-          if [ -z "$REDDIT_CLIENT_ID" ] || [ -z "$REDDIT_CLIENT_SECRET" ] || [ -z "$REDDIT_REFRESH_TOKEN" ]; then
-            echo "Reddit skipped: an already-approved Reddit Data API app is required. Unauthenticated JSON/RSS collection is not attempted."
-          else
-            set -e
-            python -m uc_discovery.cli collect-reddit --subreddit mumbai --query '"Urban Company"' --count 100
-            python -m uc_discovery.cli collect-reddit --subreddit india --query '"Urban Company"' --count 100
-            python -m uc_discovery.cli collect-reddit --subreddit pune --query '"Urban Company"' --count 100
-            python -m uc_discovery.cli collect-reddit --subreddit bangalore --query '"Urban Company"' --count 100
-          fi
-      - name: Import curated public Reddit search-index excerpts
-        run: python -m uc_discovery.cli import-csv data/reddit_manual_seed.csv
       - name: Restore pseudonymous AI labels from previous runs
         run: |
           if [ -f public_data/ai_label_cache.json ]; then
             python -m uc_discovery.cli import-ai-cache --path public_data/ai_label_cache.json
           else
-            echo "No prior AI cache; this run starts with unlabelled evidence."
+            echo "No prior AI cache; this run starts with unlabelled Google Play evidence."
           fi
-      - name: Audit a sample of original source URLs
-        run: python -m uc_discovery.cli audit-urls --sample-per-source 10
-      - name: Run source-balanced AI classification only when explicitly requested
+      - name: Audit a sample of original Google Play URLs
+        run: python -m uc_discovery.cli audit-urls --sample-per-source 30
+      - name: Run Google Play AI classification only when explicitly requested
         if: ${{ inputs.run_ai == true || (github.event_name == 'push' && contains(github.event.head_commit.message, '[run-ai]')) }}
         env:
           AI_PROVIDER: groq
@@ -102,7 +76,7 @@ jobs:
           if [ -z "$AI_API_KEY" ]; then
             echo "GROQ_API_KEY is not configured; skipping AI analysis."
           else
-            LIMIT="${{ inputs.ai_limit || '40' }}"
+            LIMIT="${{ inputs.ai_limit || '100' }}"
             python -m uc_discovery.cli analyse --limit "$LIMIT" --retry-failed
           fi
       - name: Export pseudonymous AI label cache
@@ -139,6 +113,7 @@ jobs:
         run: |
           python -m uc_discovery.cli stats
           python -m uc_discovery.cli export-public
+          python scripts/sync_public_insights_with_csv.py exports/review_evidence.csv exports/public_insights.json
       - name: Validate published CSV against aggregate counts
         run: |
           python scripts/validate_public_dataset.py exports/review_evidence.csv exports/public_insights.json exports/dataset_manifest.json

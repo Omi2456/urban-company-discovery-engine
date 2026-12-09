@@ -5,7 +5,7 @@ from uc_discovery import cli
 from uc_discovery.db import connect as real_connect
 
 
-def test_golden_sample_is_source_balanced_and_reproducible(tmp_path, monkeypatch):
+def test_golden_sample_is_google_play_only_and_reproducible(tmp_path, monkeypatch):
     db_path = tmp_path / "test.db"
     conn = real_connect(db_path)
     for index in range(12):
@@ -30,9 +30,8 @@ def test_golden_sample_is_source_balanced_and_reproducible(tmp_path, monkeypatch
 
     assert first == second
     rows = list(csv.DictReader(first.splitlines()))
-    assert len(rows) == 8
-    assert sum(row["source"] == "google_play" for row in rows) == 4
-    assert sum(row["source"] == "reddit" for row in rows) == 4
+    assert len(rows) == 6
+    assert {row["source"] for row in rows} == {"google_play"}
     assert {row["split"] for row in rows} == {"development", "holdout"}
     assert all(row["annotator_code"] == "" for row in rows)
     assert all(len(row["annotation_id"]) == 20 for row in rows)
@@ -49,7 +48,8 @@ def test_golden_sample_prefers_ai_labelled_rows_without_exposing_predictions(tmp
 
     db_path = tmp_path / "ai-golden.db"
     conn = real_connect(db_path)
-    for evidence_id, source in (("g1", "google_play"), ("a1", "apple_app_store"), ("r1", "reddit")):
+    for evidence_id, source in (("g1", "google_play"), ("g2", "google_play"),
+                                ("a1", "apple_app_store"), ("r1", "reddit")):
         conn.execute(
             """INSERT INTO evidence
             (id,source,source_type,source_url,collected_at,text,content_hash)
@@ -57,7 +57,7 @@ def test_golden_sample_prefers_ai_labelled_rows_without_exposing_predictions(tmp
             (evidence_id, source, "review", f"https://example.com/{evidence_id}",
              "2026-12-08T00:00:00Z", f"Public evidence text for {evidence_id}", f"hash-{evidence_id}"),
         )
-    for evidence_id in ("g1", "r1"):
+    for evidence_id in ("g1", "g2", "r1"):
         conn.execute(
             "INSERT INTO ai_labels VALUES (?,?,?,?,?,?,?)",
             (evidence_id, "groq", "test-model", "prompt-v1",
@@ -73,7 +73,7 @@ def test_golden_sample_prefers_ai_labelled_rows_without_exposing_predictions(tmp
         rows = list(csv.DictReader(handle))
 
     assert {row["annotation_id"] for row in rows} == {
-        hashlib.sha256(value.encode()).hexdigest()[:20] for value in ("g1", "r1")
+        hashlib.sha256(value.encode()).hexdigest()[:20] for value in ("g1", "g2")
     }
     assert all(not row["relevance"] and not row["category"] for row in rows)
     assert {row["split"] for row in rows} == {"development", "holdout"}

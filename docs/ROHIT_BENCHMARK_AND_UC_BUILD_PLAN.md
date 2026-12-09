@@ -1,94 +1,37 @@
-# Benchmark review: Rohit's SIP Discovery Engine and MVP
+# Direct benchmark: Rohit's SIP Discovery Engine
 
-Reviewed on 8 December 2026 from the public repositories:
-- https://github.com/Rohit9252/sip-discovery-engine
-- https://github.com/Rohit9252/sip-ai-mvp
+**Reference reviewed:** [Rohit9252/sip-discovery-engine](https://github.com/Rohit9252/sip-discovery-engine), its README and architecture notes, plus the [live reference app](https://sip-discovery-engine-nine.vercel.app/).
+**Urban Company scope:** Google Play reviews only, per the project owner's direction.
+**Assessment:** The Urban Company engine follows the reference's evidence-first pipeline pattern and is deployable as a bounded research dashboard. It does not match the reference's evidence scale or evaluation maturity.
 
-This is a design benchmark, not a claim that the Urban Company project has the same data, findings, or validation.
+## Feature-by-feature comparison
 
-## What is worth adapting
+| Standard | Rohit's reference | Urban Company engine | Assessment |
+|---|---|---|---|
+| Collection and data scope | 312,157 collected SIP-related posts across app stores, Reddit, YouTube and TradingQ&A; 3,003 detailed labels | 812 Urban Company India Google Play reviews; 22 usable detailed labels in the current snapshot | Same concept of public evidence, much smaller volume and one platform. Reviews concern app users and are not verified home-service bookings. |
+| Staged classification | Keyword filter, AI relevance/first-time pass, detailed extraction pass and code rules | Two-pass relevance and detailed extraction, followed by quote/schema checks and aggregate export | Pattern matched. The Urban Company field taxonomy is distinct and its AI labels remain exploratory. |
+| Counted research findings | Nine brief questions with explicit bases, numerators and denominators; journey and opportunity views | Research-question, journey/friction and evidence views use precomputed counts, known denominators, unknowns and excerpts | Core reporting pattern matched; small AI-labelled n limits conclusions. |
+| Quote and unsupported-claim controls | Exact quotes checked; chat checks quotes and n-of-N claims, strips vague unsupported claims, and refuses investment advice before an AI call | Exact evidence quotes and schema are gated; the optional research chat retrieves published evidence and falls back to keyword retrieval without a key | Partial match. No completed benchmark-equivalent adversarial chat test suite or documented refusal score yet. |
+| Human evaluation | 30-item reviewed golden set, 20-post blind holdout, field scores and recall/chat checks published. The reference reports below-bar results honestly: three of four key holdout fields are under 80%. | Evaluation and annotation workflows exist; current independent labels = 0 and holdout scores = 0 | Main parity gap. Do not claim the classifier is accurate or validated. |
+| Deployment architecture | Local collection/analysis; Vercel reads precomputed JSON; only optional chat calls AI | Local/GitHub Actions collection; Streamlit reads checked, precomputed public files; optional chat calls AI | Same separation. Streamlit deployment needs the updated branch on GitHub; no key is needed for the evidence browser. |
+| User testing and product validation | Reference documents tests and reported user/evaluation work for its own SIP MVP | This repo is the discovery engine; target-user interviews, MVP tests and a final product deck are not completed by the engine | These are separate project deliverables and require real participants/owner evidence. |
 
-### 1. A staged, resumable discovery pipeline
-Rohit's engine separates collection, cheap filtering, first-pass relevance/ownership classification, deeper extraction, deterministic rules, aggregation, and static export. This is stronger than sending every raw post directly to one large prompt.
+The reference's counts and scores describe its SIP project and are not acceptance thresholds or claims for Urban Company. Its own holdout table is a useful standard for honest reporting: results below the bar remain visible rather than being presented as validation.
 
-**Urban Company adaptation**
-1. Collect public evidence from app stores and public discussions.
-2. Normalise and deduplicate while retaining a source URL and collection metadata.
-3. Use deterministic keyword/metadata filters to reduce irrelevant records.
-4. AI pass 1: determine relevance, first-hand status, brand context and whether it describes an actual service journey.
-5. AI pass 2: extract need trigger, category, city (only if explicit), journey stage, expectation, outcome, friction, alternative/workaround, and explicit repeat evidence.
-6. Apply deterministic evidence and date rules.
-7. Aggregate counts with denominators and source breakdowns.
-8. Export precomputed JSON for a fast public research site.
+## Data sufficiency for this project
 
-### 2. Evidence-backed fields, not sentiment-only tags
-Rohit's pass 2 requires source text to support extracted fields and checks exact quotes. We should apply the same principle: every important extracted fact should have an evidence span that is an exact substring of the source. Unsupported fields become unknown.
+The current 812-review sample is sufficient to deploy the review browser and prepare **app-related** interview hypotheses. Its 22 detailed labels (2.7% coverage) are insufficient for robust theme ranking or model-quality claims. The labels are split across 14 English and 8 Hindi reviews; no independent human labels or blind holdout scores exist.
 
-Urban Company-specific fields should distinguish:
-- app/booking experience from actual service delivery;
-- first-hand experience from questions, advice and second-hand stories;
-- explicit repeat / explicit non-repeat / no repeat evidence;
-- platform booking from direct/off-platform professional contact;
-- planned, reactive, recurring and avoided needs;
-- customer expectation from observed outcome.
+If AI-assisted app-theme ranking is needed before MVP selection, collect more Google Play reviews only: target 2,000–3,000 unique records if permitted pagination returns them, ensure coverage across rating/date and English/Hindi, then label at least 100 reviews that pass all gates and independently annotate a frozen sample of about 40. Those are practical targets, not statistical guarantees. The current engine does not need more sources to be deployable.
 
-### 3. Code rules around model output
-Use deterministic rules for URL validation, quote matching, date parsing, category mapping, deduplication, and denominator calculations. Never let an LLM invent a 90-day repeat outcome from a star rating or complaint.
+Even a much larger Google Play set cannot establish home-service satisfaction or 90-day repeat booking. For those claims, the missing evidence is actual customer interviews and authorized booking-cohort data, not a higher Play Store row count.
 
-### 4. Evaluation before shipping
-Rohit's public evidence log reports a 30-item reviewed golden set, a 20-item holdout, field-level scores, quote checks, recall checks, and known misses. His report also honestly shows several holdout fields below the stated 80% bar. We should emulate the transparency, not copy his scores or imply that our own model meets the same bar.
+## Release gates
 
-For Urban Company:
-- create a stratified human-labelled set across sources, languages, ratings and journey stages;
-- keep a holdout untouched by prompt/rule changes;
-- report field-level agreement, macro precision/recall/F1 where applicable, confusion matrices and exact-quote validity;
-- publish disagreements, failed examples and limits.
-
-### 5. Static evidence site, live AI only where useful
-Rohit's site reads precomputed JSON rather than collecting or classifying on page load. This keeps the reviewer experience fast and avoids spending API tokens on page visits.
-
-Urban Company adaptation: static dashboard for findings, journey map, source coverage, evidence browser and evaluation results. Optional question-answering should retrieve from the checked evidence and aggregate fact sheet, with citation/quote checks. It must not imply a booking integration.
-
-### 6. MVP quality and user testing
-The SIP MVP uses code for calculations and fixed templates for high-stakes explanations; AI is limited to bounded follow-up questions and guarded. It documents architecture, decisions, hand checks, test cases, eval gates and user testing.
-
-Urban Company adaptation: deterministic workflow for structured home-service planning and safety/guardrails; AI can clarify user-entered context and explain options, but should not invent urgency, diagnose hazards, recommend unnecessary services, book, or contact professionals. Test the prototype on real tasks with target users and log failures/iterations.
-
-## What not to copy blindly
-
-- SIP-specific multi-stage rules, labels, metrics and fund-advice guardrails do not transfer to home services.
-- The 312,157 count and Rohit's reported evaluation scores are not benchmarks we can claim to match.
-- His Reddit, YouTube and TradingQ&A source mix may not be accessible or compliant for our project; every source must be checked independently.
-- His MVP's 525 unit tests, 16 end-to-end tests and user-testing outcomes are his reported project results, not ours.
-- A large dataset does not prove representativeness. Public complaints overrepresent dissatisfied users and reveal little about silent non-returners.
-
-## Urban Company build order
-
-1. Collect Google Play, Apple public RSS and Reddit only through an already-approved OAuth Data API app; preserve source URL, publication date, language and source type. Reddit's public RSS was discontinued in November 2026 and new public API access requests closed on October 31, 2026.
-2. Audit a deterministic URL sample and report reachability separately from authorship/content validity.
-3. Run a bounded, source-language-stratified two-pass AI pilot. The implementation now has a separate first-pass screening table and a second-pass detailed extractor, with deterministic enum and exact-quote validation. The two-pass code is implemented and unit-tested; live AI results are still pending because the previous Groq pilot hit the daily token quota.
-4. Create a source-balanced human annotation candidate set with development and holdout splits. Freeze holdout labels before prompt changes and report per-field metrics.
-5. Publish aggregate-only JSON and a fast read-only dashboard. Keep raw source text and the research database private.
-6. Use primary interviews to test the candidate mechanisms and discover what public posts cannot reveal, especially silent satisfied customers and actual 90-day return behaviour.
-7. Only after a problem is supported by triangulated evidence, build the AI-native MVP and run target-user task tests.
-
-## Current verified status (9 December 2026)
-
-The earlier 7,266-record snapshot described below has been superseded. The latest published inspectable dataset is 870 rows: 811 Google Play, 43 Apple App Store and 16 manually curated Reddit search-index excerpts. The historical 7,266-row snapshot (6,833 Google Play, 417 Apple App Store and 16 Reddit) was superseded by fresh bounded publication; the intervening 1,037-row snapshot had 210 Apple reviews. The CSV, manifest and aggregate snapshot agree; all 1,037 record IDs are unique and excerpts are capped at 25 words.
-
-AI batch #49 completed successfully after a Groq output-token-budget fix:
-- 54 records screened; 32 candidates received detailed labels.
-- 32/32 detailed outputs passed schema validation.
-- 32/32 evidence quotes passed exact-substring checks.
-- 0 failed requests in that batch.
-- The model is Groq `qwen/qwen3.8-27b`, with a 250-token screening cap and 900-token detailed extraction cap.
-- A second bounded batch is being run to increase the labelled sample toward 40.
-
-Human annotation remains the principal open validation gate. The latest successful run has 32 detailed labels, still below the 40-record target. Regenerate the source-balanced development/holdout artifact from this pool; a further batch is optional if quota permits. No agreement, precision, recall or F1 score is claimed before independent human annotations are imported.
-
-The published URL audit sampled 30 links: Google Play 10/10 and Apple App Store 10/10 reachable; Reddit 10/10 access-restricted from the runner. Reddit remains a 16-record manually curated public search-index sample because OAuth collection requires approved Data API credentials.
-
-The Streamlit dashboard code is present, includes integrity gates, evidence browsing, grounded retrieval and an AI evidence-log link. Deployment to Streamlit Community Cloud and a live evaluator smoke test are not yet verified.
-
-The survey responses and five interview summaries mentioned by the project owner have not yet been added to the repository. They must be inspected and triangulated before finalising the problem definition or selecting the MVP opportunity.
-
+- [x] Google Play-only publication enforced by export, snapshot reconciliation and dataset validation.
+- [x] Read-only dashboard uses a CSV checksum, row count, source-count and aggregate-integrity gates.
+- [x] Exact quote/schema failures are excluded from research counts.
+- [x] Deployment instructions identify the app entry point, branch, dependencies and optional secret.
+- [ ] Re-run collection on GitHub Actions after pushing/merging this branch; inspect actual yield and run URL checks.
+- [ ] Complete human annotation and frozen holdout evaluation before making AI accuracy claims.
+- [ ] Conduct customer research and use authorized cohort data before selecting a retention root cause.

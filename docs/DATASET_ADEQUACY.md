@@ -1,79 +1,47 @@
-# Dataset adequacy assessment
+# Google Play dataset adequacy
 
-**Snapshot assessed:** 9 December 2026  
-**Current published corpus:** 870 public-source records  
-**Decision:** suitable for exploratory discovery and interview-question generation; not sufficient for a defensible final root-cause selection or any estimate of 90-day repeat booking.
+**Snapshot assessed:** 9 December 2026
+**Published corpus:** 812 Google Play India reviews
+**Decision:** enough to deploy the evidence browser and generate app-friction hypotheses; not enough to validate the full Urban Company service journey or make a retention claim.
 
-## 1. What is actually in the published CSV?
+## What is in this snapshot
 
-| Source | Records | Share |
-|---|---:|---:|
-| Google Play India | 811 | 93.2% |
-| Apple App Store India | 43 | 4.9% |
-| Reddit | 16 | 1.8% |
-| **Total** | **870** | **100%** |
+| Measure | Current value |
+|---|---:|
+| Google Play reviews | 812 |
+| Date span | 26 Aug 2017–8 Dec 2026 |
+| English / Hindi | 726 / 86 |
+| 1 / 2 / 3 / 4 / 5 star | 471 / 42 / 51 / 39 / 209 |
+| Detailed AI outputs returned | 23 |
+| Quote- and schema-usable AI labels | 22 (2.7% of reviews) |
+| Independent human labels / holdout scores | 0 / 0 |
 
-The 854 app-store records represent 98.2% of the corpus. Reddit's 16 records are manually curated public search-index excerpts, not a complete automated discussion corpus. The published source-type breakdown is 854 app reviews and 16 manual Reddit excerpts.
+The collection is a convenience sample built from newest and relevant English reviews and newest Hindi reviews. Pagination, ranking and language coverage affect what is returned. The star ratings are the distribution among people who chose to review the app, not customer satisfaction prevalence. A source URL is a traceability aid and does not prove continued visibility of the individual review.
 
-Date coverage is uneven: Google Play spans 26 Aug 2017–8 Dec 2026; Apple records span 19–25 Nov 2026; Reddit excerpts span 2 Apr 2024–8 Dec 2026. The published language counts are 741 English, 86 Hindi and 43 unknown (all Apple rows currently have unknown language). Among the 854 rated app reviews, 487 are 1-star, 43 are 2-star, 54 are 3-star, 41 are 4-star and 229 are 5-star; the 16 Reddit excerpts have no rating. This is a strongly self-selected, polarized review sample—not a satisfaction distribution for all customers.
+## Is this enough?
 
-The URL audit checked 30 links: 10/10 Google Play and 10/10 Apple links were reachable from the runner; 10/10 Reddit links were access-restricted (HTTP 403). A URL audit is not a content-validity or representativeness check.
+**For an exploratory app-friction engine: yes, with caveats.** The 812 records provide a useful searchable corpus and enough material to identify candidate themes around the app, booking flow, support and stated service incidents. The dashboard is deployable with this snapshot, and its aggregate counts are tied to the published CSV and checksum.
 
-## 2. How much of the corpus has detailed AI analysis?
+**For a strong discovery conclusion or AI quality claim: not yet.** Only 22 records currently have detailed AI labels that pass quote and schema checks. That is too small to rank opportunities confidently or establish field-level model reliability. Labels have not been checked by an independent human, and there is no frozen holdout score.
 
-- Detailed AI labels: 32/870 (3.7%).
-- Schema issue records: 0/32.
-- Exact source quote checks: 32/32 valid.
-- Independent human labels: 0.
-- Blind holdout matches: 0; no human agreement, precision, recall or F1 can yet be reported.
+**For Urban Company service quality or 90-day repeat booking: no.** Google Play reviews can describe app problems or a single service experience. They do not prove a completed booking, identify unique customers, reveal silent non-returners, or link a later booking to an earlier one. More Google Play reviews cannot supply those missing facts.
 
-Within the 32-record AI pilot, brand context was labelled Urban Company for 13 records, unclear for 12, general market for 5 and competitor for 2. Explicit repeat evidence appeared in only 3 records: 2 explicit repeat and 1 explicit non-repeat. The remaining 29 records do not state a later booking outcome. The value none means no explicit repeat statement; it does not mean non-return.
+## What more data would help
 
-These labels are pilot diagnostics, not prevalence estimates. They must not be promoted as validated findings.
+Keep the collection Google Play-only as requested. For a more stable app-friction read, expand to roughly **2,000–3,000 unique reviews** if permitted pagination yields that volume, with coverage across recent and older dates, star ratings, and English/Hindi. This is a practical research target, not a statistical guarantee; collection must record actual yield and avoid describing ranking-based reviews as representative.
 
-## 3. What the corpus can support
+More raw reviews alone are not enough. Before using AI theme counts to choose an MVP problem, aim for at least **100 quote- and schema-valid detailed labels** and independently annotate a frozen sample of about **40** (development plus holdout). Report per-field scores and disagreements. If the provider quota or available labels prevent that, publish the smaller numbers and do not claim model accuracy.
 
-**Reasonably useful now**
-- Finding candidate app/service journey friction to investigate.
-- Discovering customer language and generating interview probes.
-- Seeing whether a theme appears in more than one public-source type, with strong caveats.
-- Identifying what the public evidence does not tell us (e.g., household context, discovery channel, explicit repeat behaviour).
+The central business question still needs evidence outside public reviews: qualifying customer interviews with returners and non-returners, plus authorized internal booking-cohort data to measure a 90-day repeat outcome. Those inputs cannot be generated from public app reviews.
 
-**Not supported now**
-- Estimating the 90-day repeat-booking rate or the share of non-returners.
-- Explaining why silent customers did not return.
-- Treating app-store reviewers as verified completed-service customers.
-- Comparing city, household or acquisition cohorts with confidence.
-- Claiming a root cause, causal effect or opportunity prevalence.
-- Selecting a final product opportunity without primary research.
+## Interpretation rules
 
-## 4. Why more rows alone will not solve this
+- The counted unit is a public review record, not a person, household, booking, or customer.
+- A complaint does not establish churn; praise does not establish retention.
+- Unknown or unstated fields stay unknown; do not infer city, household, referral or repeat behavior from language or rating.
+- AI labels remain exploratory until independent human annotation and a blind holdout evaluation are complete.
+- Use the dataset to prepare interview probes and test app-related hypotheses, not to claim population prevalence or select a final root cause.
 
-Public feedback is self-selected. People who post are not a random sample of completed-booking customers; strong negative experiences can be overrepresented, while satisfied silent users and people who simply never book again are invisible. App-store reviews may concern app reliability, payment or customer support without describing a completed home service.
+## Scope change from the earlier mixed-source snapshot
 
-The current corpus is also highly concentrated in app-store reviews. Adding thousands more Play Store reviews would increase the volume of app feedback but would not automatically add evidence about household need triggers, off-platform alternatives, service planning, repeat decisions or silent non-returners.
-
-The engine must keep the following units separate:
-1. **Public source record** — what the current CSV counts.
-2. **Person/customer** — not identifiable or deduplicated across sources.
-3. **Completed booking** — not verified by a public app review.
-4. **90-day repeat outcome** — requires linked booking-cohort data unavailable in public sources.
-
-## 5. Historical 7,266 snapshot investigation
-
-The earlier historical aggregate was reported as 6,833 Google Play + 417 Apple App Store + 16 Reddit = 7,266. An inspected retained Actions artifact contains 6,833 row-level Google Play records, but no Apple or Reddit rows. In that artifact, all 6,833 rows had category, city, first-hand status and relevance unreviewed/unknown, and no successful AI labels. It does not recover the full 7,266 multi-source snapshot.
-
-The historical Play-only artifact may be useful as a collection backup or for a separate exploratory archive after privacy filtering and deduplication. It should not be merged blindly into the current public corpus or represented as validated evidence. Its rating mix was also polarised: 3,288 one-star and 2,537 five-star reviews (85.2% combined), with 6,740 English and 93 Hindi records. This reinforces that the historical volume is not a balanced sample of all customers.
-
-## 6. What would improve decision quality
-
-1. Broaden source diversity using only permitted public sources: public complaint/review forums, relevant public city/household discussions, YouTube comments where access is permitted, public social conversations, and public shareholder/earnings materials. Record sources that are unavailable rather than silently implying coverage.
-2. Prioritise actual home-service journey descriptions over generic app feedback. Keep app/booking friction separate from service-delivery and post-service evidence.
-3. Expand the detailed AI sample to at least 40 records, balanced across source and language strata where available. Keep schema and exact-quote checks.
-4. Independently label the candidate set, preserve development/holdout IDs, and report field-level agreement, per-label metrics, confusion and disagreement examples. A small golden set is a diagnostic, not population accuracy.
-5. Triangulate with 5–6 qualifying Urban Company customers, including returners and non-returners across multiple service categories. Record total bookings, without collecting private booking documents.
-6. Treat the silent non-returner population as unobserved in public data. Only internal cohort/booking data could quantify the business metric and its denominator.
-
-## Product-manager conclusion
-
-The 870-row corpus is enough to start a discovery conversation, not enough to end one. The strongest next move is not an indiscriminate scrape for a bigger count. It is to diversify evidence, complete a human-checked golden set, and use primary research to test mechanisms that public reviews cannot reveal. The final opportunity must be supported by converging evidence and documented counterexamples—not by the largest complaint cluster.
+The prior 959-row publication included 812 Google Play, 124 Apple App Store, 18 Reddit and 5 Trustpilot records. This project now publishes Google Play only, per the project owner's direction. The prior mixed-source AI pilot had 44 usable labels; after applying the single-source scope, the current Play-only dataset has 22 usable labels. The old figures are historical and are not used in current findings.

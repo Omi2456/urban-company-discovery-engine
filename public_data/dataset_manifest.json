@@ -1,29 +1,29 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T09:36:16.402250+00:00",
+  "generated_at": "2026-12-09T10:36:13.408962+00:00",
   "csv_file": "review_evidence.csv",
-  "row_count": 952,
-  "unique_record_ids": 952,
+  "row_count": 812,
+  "unique_record_ids": 812,
   "source_counts": {
-    "apple_app_store": 124,
-    "google_play": 812,
-    "reddit": 16
+    "google_play": 812
   },
   "ai_status_counts": {
-    "labelled": 46,
-    "not_labelled": 906
+    "failed": 1,
+    "labelled": 22,
+    "not_labelled": 789
   },
   "exact_quote_checks": {
-    "checked": 46,
-    "valid": 44,
-    "invalid": 2
+    "checked": 23,
+    "valid": 22,
+    "invalid": 1
   },
   "excerpt_word_limit": 25,
-  "sha256": "bfeec80f3ef23f6ea9b0f6101d3c1ec778854c7ea46a784fa2c25f56551c3149",
+  "sha256": "1f4d9f537d9bb1c8e16c8219ba349de1befaa3e4da5bacb27bcf09eb5bbcb035",
   "aggregate_snapshot_matches_csv": true,
   "limitations": [
-    "Rows are public-source records, not unique customers or bookings.",
+    "Rows are public Google Play app reviews, not unique customers or verified bookings.",
     "AI labels are not human-validated unless a separate holdout evaluation says so.",
+    "This single-platform, self-selected sample does not represent all Urban Company customers.",
     "A source URL does not prove continued visibility of the individual item."
   ]
 }

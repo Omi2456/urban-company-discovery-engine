@@ -2,7 +2,7 @@
 
 **Last verified:** 9 December 2026  
 **Scope:** Part A — AI discovery engine and research evidence. The AI MVP is a separate next phase.  
-**Current status:** Latest bounded publication is 870 records, with 32 detailed AI labels. The earlier 7,266-record historical collection snapshot was superseded when the workflow switched to fresh bounded publication. Human annotation has not yet been completed; no model accuracy or human-agreement claim is made.
+**Current status:** The current Google Play-only publication is 812 reviews. Of 23 detailed model outputs on Google Play, 22 pass exact-quote and schema gates; 1 is excluded. Independent human annotation and holdout evaluation have not been completed; no model accuracy or human-agreement claim is made.
 
 This log follows the evidence-led structure of the supplied Rohit reference: every check states what was tested, how it was tested, what happened, and what remains uncertain. It records Urban Company project outputs only; none of Rohit's metrics are transferred to this project.
 
@@ -10,20 +10,20 @@ This log follows the evidence-led structure of the supplied Rohit reference: eve
 
 The engine collects a bounded public evidence corpus, applies two-pass AI screening and extraction, validates structured outputs and exact source quotes, and publishes a privacy-filtered evidence browser and precomputed dashboard snapshot.
 
-The latest verified snapshot contains **870 source records**: 811 Google Play, 43 Apple App Store and 16 manually curated Reddit search-index excerpts. The CSV contains 870 unique record IDs; the SHA-256, manifest, source counts and aggregate snapshot agree. The previous bounded snapshot had 1,037 rows (811 Google Play, 210 Apple, 16 Reddit); the Apple RSS feed yielded fewer records on the latest collection.
+The current published snapshot contains **812 Google Play India reviews**: 726 English and 86 Hindi. All records have unique pseudonymous IDs and excerpts capped at 25 words. The validator enforces the single-source scope and checks the CSV against the manifest and reconciled aggregate snapshot.
 
-AI batch #49 screened 54 records and produced 32 detailed labels. All 32 passed schema validation and exact-quote checks; no request failed in that run. This establishes that the token-capped pipeline can complete a bounded batch, **not** that the labels are accurate. The AI-labelled sample is still below the 40-record target, and independent human annotations are pending.
+The current Play-only AI pool contains 22 usable detailed labels out of 23 returned outputs (2.7% of the corpus). The labels are exploratory and the source sample is self-selected. This establishes bounded pipeline operation, **not** label accuracy. The sample has no independent human annotations or holdout scores.
 
 ## Checks at a glance
 
 | Check | What it tests | How it is checked | Latest result |
 |---|---|---|---|
-| Corpus integrity | Published rows match the manifest and aggregates | Row count, unique IDs, source counts, SHA-256 and excerpt cap | 870 rows; 870 unique IDs; all checks pass |
-| Source coverage | Evidence is not silently presented as a single-source corpus | Count rows by source and language | 811 Google Play; 43 Apple; 16 Reddit |
-| URL audit | Sampled source links are reachable from the collection runner | 10 URLs per source | Google Play 10/10 and Apple 10/10 reachable; Reddit 10/10 access-restricted |
-| AI pass 1 | Records can be screened for relevance, first-hand status and brand context | Source/language-balanced bounded batch | 54/54 screened; 32 candidates; 0 failed |
-| AI pass 2 | Candidate records can be converted to structured evidence fields | Versioned prompt, controlled schema and deterministic validation | 32/32 detailed labels; 0 schema-issue records |
-| Exact evidence quotes | AI quote field reproduces source wording | Exact substring check against original collected text | 32/32 valid |
+| Corpus integrity | Published rows match the manifest and aggregates | Play-only source check, row count, unique IDs, SHA-256 and excerpt cap | 812 Google Play reviews; aggregate snapshot matches |
+| Source coverage | Platform and language scope are explicit | Count rows by source and language | Google Play only; 726 English and 86 Hindi |
+| URL audit | Sampled Play links are reachable from the collection runner | Deterministic sample in the current audit | 10/10 Play links reachable in the prior sample; re-audit after the next run |
+| AI pass 1 | Records can be screened for relevance, first-hand status and brand context | Language-balanced bounded batch | Current snapshot retains 55 screened; 23 candidates |
+| AI pass 2 | Candidate records can be converted to structured evidence fields | Versioned prompt, controlled schema and deterministic validation | 23 Google Play outputs; 22 pass quote/schema gates; 1 excluded |
+| Exact evidence quotes | AI quote field reproduces source wording | Exact substring check, then recheck after PII filtering | 22/23 valid in current published CSV |
 | Human answer key | AI fields agree with independently labelled source records | Blind human annotations on development split | Not run yet; 0 human labels |
 | Fair holdout | Prompt changes generalise to records not used for tuning | Freeze prompt, annotate holdout independently, score once | Not run yet; 0 holdout matches |
 | Disagreement review | Errors and ambiguous cases are visible, not hidden | Field-level confusion matrices and pseudonymous disagreement rows | Code implemented; awaits human labels |
@@ -31,39 +31,37 @@ AI batch #49 screened 54 records and produced 32 detailed labels. All 32 passed 
 
 ## 1. Sources, corpus and collection window
 
-Latest published snapshot: [manifest](public_data/dataset_manifest.json), [inspectable evidence CSV](public_data/review_evidence.csv), [aggregate snapshot](public_data/public_insights.json). The historical 7,266-record collection snapshot (6,833 Google Play, 417 Apple App Store, 16 Reddit) was an earlier collection state; it was not preserved as the current public row-level export.
+Latest published snapshot: [manifest](public_data/dataset_manifest.json), [inspectable evidence CSV](public_data/review_evidence.csv), [aggregate snapshot](public_data/public_insights.json). The published scope is Google Play only.
 
 | Source | Published records | Date coverage in snapshot | Notes |
 |---|---:|---|---|
-| Google Play India | 811 | 26 Aug 2017 – 8 Dec 2026 | 725 English; 86 Hindi |
-| Apple App Store India | 43 | 19 Nov 2026 – 25 Nov 2026 | Public RSS feed; all 43 language values are currently unknown |
-| Reddit | 16 | 2 Apr 2024 – 8 Dec 2026 | Manually curated public search-index excerpts; not a full automated corpus |
-| **Total** | **870** | — | Latest bounded evidence snapshot |
+| Google Play India | 812 | 26 Aug 2017 – 8 Dec 2026 | 726 English; 86 Hindi |
+| **Total** | **812** | — | Current Google Play-only evidence snapshot |
 
-The dataset has 870 unique record IDs. Each published excerpt is capped at 25 words. The public CSV contains source URLs and excerpts, not usernames or the private full-text research database.
+The dataset has 812 unique record IDs. Each published excerpt is capped at 25 words. The public CSV contains source URLs and excerpts, not usernames or the private full-text research database.
 
-The previous 7,266 figure belonged to a historical aggregate-only snapshot and is not the current inspectable row-level dataset. It must not be quoted as the current corpus size.
+The previous 959-row mixed-source snapshot and earlier 7,266/6,833 Play-only counts are historical and are not the current inspectable dataset. Do not quote them as current counts.
 
-A later inspection of retained GitHub Actions artifacts recovered one historical row-level export containing 6,833 Google Play records. That artifact is Play-only: all 6,833 rows had category, city, first-hand status and relevance unreviewed/unknown, and none had successful AI labels in that artifact. It does not recover the complete 7,266 multi-source snapshot (the 417 Apple and 16 Reddit rows were not present in the inspected artifact). The historical artifact is therefore a recoverable collection backup, not a validated research dataset or a replacement for the current 870-row multi-source publication.
+The repository also retains historical Actions artifacts with a 6,833-row Google Play export. Those rows were not merged: they are a separate historical collection, have no successful AI labels in that artifact, and would need privacy, deduplication and provenance review before reuse.
 
-**Unit of analysis:** one public source record. It is not a unique customer, household, booking, completed service or repeat-booking event. App-store reviews may describe the app rather than an actual home-service visit.
+**Unit of analysis:** one public Google Play review. It is not a unique customer, household, booking, completed service or repeat-booking event. Reviews may describe the app rather than an actual home-service visit.
 
 ## 2. Collection and source quality
 
-The pipeline collects bounded Google Play India reviews, Apple App Store public RSS reviews and a small curated Reddit seed. The Reddit OAuth collector is implemented but only runs when approved Reddit Data API credentials are configured in GitHub Secrets. The current 16 Reddit rows are explicitly marked manual search-index excerpts.
+The current workflow collects bounded Google Play India reviews only. Publication filters, snapshot reconciliation and validation reject records from other sources.
 
 ### URL audit
 
-A deterministic sample of 30 URLs was checked: 10 per source.
+A historical deterministic audit checked 10 links per source before the project moved to a Google Play-only scope.
 
-| Source | Reachable | Access-restricted |
+| Historical source | Reachable | Access-restricted |
 |---|---:|---:|
 | Google Play | 10 | 0 |
 | Apple App Store | 10 | 0 |
 | Reddit | 0 | 10 |
 | **Total** | **20** | **10** |
 
-The Reddit HTTP 403 responses indicate access restriction from the GitHub runner; they are not automatically classified as broken URLs. URL reachability does not prove that an individual post remains visible, that an author is genuine, or that the text is representative.
+The Reddit HTTP 403 responses indicate access restriction from the GitHub runner; they are not automatically classified as broken URLs. These are historical results only. URL reachability does not prove that an individual review remains visible, that an author is genuine, or that the text is representative. Re-run the Play-only URL audit after the next collection.
 
 ## 3. How the AI discovery pipeline works
 
@@ -92,7 +90,7 @@ The Reddit HTTP 403 responses indicate access restriction from the GitHub runner
 
 The model extracts and classifies language. Deterministic code owns counts, integrity checks, controlled-value validation and exact-quote verification.
 
-## 4. AI batch #49 — latest successful token-capped run
+## 4. Historical AI batch #49
 
 Run: [GitHub Actions #49](https://github.com/Omi2456/urban-company-discovery-engine/actions/runs/48260544039)  
 Prompt: `uc-discovery-v6-token-capped`
@@ -139,13 +137,13 @@ An earlier run (#47) attempted detailed extraction with an output budget that ex
 
 The code was changed to cap screening at 250 output tokens and detailed extraction at 900, shorten free-text instructions, preserve the failed attempt in the run audit, and stop retrying a request after a 429 response. The next run (#48) completed 22 detailed extractions with zero failed requests. The token-cap regression test also passes in CI.
 
-The latest bounded run increased the detailed AI-labelled pool to 32, still below the 40-record target. A further batch may be considered only if the provider quota allows and the next collection run does not materially change the evidence composition.
+The later recorded run increased the output pool to 46; 44 records pass the public quote and schema gates. This remains a small convenience sample and must not be treated as representative.
 
 ## 6. Human answer key, development split and fair holdout
 
 The annotation workflow is implemented and the latest artifact is generated from AI-labelled records only. AI predictions are deliberately omitted from the annotator's CSV so the human labels can be independent.
 
-The current AI-labelled pool contains 32 records, below the 40-record target. The annotation sample is split deterministically into development and holdout records. If enough additional detailed labels become available, regenerate the sample to target 40 total rows (approximately 20 development and 20 holdout).
+The current published pool contains 22 usable detailed labels. The annotation sample is split deterministically into development and holdout records. Generate a sample of up to 40 usable records, then have the project owner annotate it without viewing AI predictions. With 22 labels, the actual candidate set is smaller than 40.
 
 **Current status:** 0 independent human labels; 0 holdout matches; no agreement, precision, recall or F1 results yet. Human annotation is not automated and must be completed by the project owner.
 
@@ -187,19 +185,18 @@ The Streamlit dashboard is precomputed and read-only by default. It includes:
 
 The dashboard checks the published CSV against the manifest and aggregate snapshot before enabling evidence browsing or research chat. It verifies row count, SHA-256, source counts, unique IDs and excerpt length. If integrity checks fail, evidence features are withheld.
 
-**Deployment status:** code and requirements are present; Streamlit Community Cloud deployment and live evaluator smoke test are not yet verified. The app should remain useful without a Groq key; the key only enables model-generated research-chat wording over retrieved evidence.
+**Deployment status:** the app entry point and slim requirements are present. Run the Google Play-only browser smoke test, then deploy from the updated default branch. The app remains useful without a Groq key; the key only enables model-generated research-chat wording over retrieved evidence.
 
 ## 9. Known limitations and unresolved risks
 
-- Public reviews and forum posts are self-selected and are not representative of all customers.
-- App-store reviews are not verified service transactions; they may describe app experience only.
-- Reddit is a small manual search-index excerpt sample, not a complete or automated discussion corpus.
-- Apple language metadata is currently unknown in the published snapshot.
+- Google Play reviews are self-selected and are not representative of all customers.
+- App reviews are not verified service transactions; they may describe app experience only.
+- The single-platform scope does not cover iOS users or conversations outside Google Play.
 - The URL audit establishes reachability only, not source authenticity or continued visibility.
 - AI labels have not yet been checked against independent human labels.
 - City, household, recommendation and acquisition fields are sparse unless explicitly stated.
 - Public text cannot establish unique customers, completed bookings, churn, causal drivers or 90-day repeat behaviour.
-- The 32-record AI-labelled pilot is too small to support population-level claims.
+- The 22-record usable AI-labelled sample is too small and unvalidated for population-level claims.
 
 ## Evidence integrity rule
 

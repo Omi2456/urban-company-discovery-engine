@@ -1,26 +1,11 @@
 {
-  "generated_at": "2026-12-09T09:36:16.278904+00:00",
+  "generated_at": "2026-12-09T10:21:56.320145+00:00",
   "corpus": {
-    "records": 952,
+    "records": 812,
     "by_source": {
-      "apple_app_store": 124,
-      "google_play": 812,
-      "reddit": 16
+      "google_play": 812
     },
     "source_coverage": [
-      {
-        "source": "apple_app_store",
-        "records": 124,
-        "first_published": "2026-10-23T05:30:00-07:00",
-        "last_published": "2026-11-19T22:45:02-07:00",
-        "records_with_rating": 124,
-        "source_types": {
-          "app_review": 124
-        },
-        "languages": {
-          "unknown": 124
-        }
-      },
       {
         "source": "google_play",
         "records": 812,
@@ -31,21 +16,8 @@
           "app_review": 812
         },
         "languages": {
-          "en": 726,
-          "hi": 86
-        }
-      },
-      {
-        "source": "reddit",
-        "records": 16,
-        "first_published": "2024-04-02",
-        "last_published": "2026-12-08",
-        "records_with_rating": 16,
-        "source_types": {
-          "manual_public_search_excerpt": 16
-        },
-        "languages": {
-          "en": 16
+          "hi": 86,
+          "en": 726
         }
       }
     ]
@@ -153,8 +125,8 @@
   },
   "ai_pilot": {
     "screening": {
-      "successfully_screened": 84,
-      "candidate_records": 46,
+      "successfully_screened": 55,
+      "candidate_records": 23,
       "failed": 0,
       "prompt_version": "uc-screen-v1",
       "by_source_language": {
@@ -167,105 +139,86 @@
           "screened": 26,
           "candidates": 8,
           "failed": 0
-        },
-        "reddit|en": {
-          "screened": 16,
-          "candidates": 15,
-          "failed": 0
-        },
-        "apple_app_store|unknown": {
-          "screened": 13,
-          "candidates": 8,
-          "failed": 0
         }
       }
     },
-    "successfully_labelled": 46,
+    "successfully_labelled": 22,
     "labelled_by_source_language": {
-      "google_play|en": 15,
-      "google_play|hi": 8,
-      "reddit|en": 15,
-      "apple_app_store|unknown": 8
+      "google_play|en": 14,
+      "google_play|hi": 8
     },
-    "records_with_schema_issues": 1,
+    "records_with_schema_issues": 0,
     "prompt_version": "uc-discovery-v6-token-capped",
     "counts": {
       "category": {
-        "unknown": 11,
-        "cleaning": 10,
-        "other": 9,
-        "AC repair and servicing": 5,
-        "appliance repair": 3,
+        "other": 6,
+        "unknown": 4,
+        "cleaning": 4,
         "plumbing": 2,
-        "painting": 2,
-        "carpentry and handyman": 2,
-        "beauty and grooming": 2
+        "appliance repair": 2,
+        "beauty and grooming": 1,
+        "AC repair and servicing": 1,
+        "painting": 1,
+        "carpentry and handyman": 1
       },
       "journey_stage": {
-        "post_service": 10,
-        "service_delivery": 10,
-        "issue_resolution": 8,
-        "booking_decision": 4,
-        "need_recognition": 4,
-        "unknown": 4,
-        "information_search": 3,
-        "payment": 2,
-        "provider_comparison": 1
+        "issue_resolution": 6,
+        "service_delivery": 6,
+        "post_service": 5,
+        "unknown": 3,
+        "payment": 1,
+        "booking_decision": 1
       },
       "friction_theme": {
-        "unknown": 11,
-        "reliability_and_punctuality": 7,
-        "customer_support_and_recovery": 6,
-        "professional_quality": 5,
-        "price_transparency": 5,
-        "scope_and_expectation_mismatch": 3,
-        "trust_and_safety": 3,
-        "convenience_and_effort": 2,
-        "platform_usability": 2,
-        "household_planning": 1,
-        "availability_and_matching": 1
+        "customer_support_and_recovery": 5,
+        "reliability_and_punctuality": 5,
+        "unknown": 4,
+        "price_transparency": 3,
+        "professional_quality": 2,
+        "trust_and_safety": 1,
+        "convenience_and_effort": 1,
+        "scope_and_expectation_mismatch": 1
       },
       "brand_context": {
-        "urban_company": 19,
-        "unclear": 16,
-        "general_market": 7,
-        "competitor": 4
+        "unclear": 10,
+        "urban_company": 9,
+        "competitor": 3
       },
       "first_hand": {
-        "yes": 34,
-        "unclear": 7,
-        "no": 5
+        "yes": 17,
+        "unclear": 3,
+        "no": 2
       },
       "relevance": {
-        "relevant": 44,
+        "relevant": 20,
         "irrelevant": 2
       },
       "repeat_evidence": {
-        "none": 42,
-        "explicit_non_repeat": 2,
-        "explicit_repeat": 2
+        "none": 21,
+        "explicit_non_repeat": 1
       },
       "planned_reactive_or_avoided": {
-        "unknown": 21,
-        "planned": 16,
-        "reactive": 9
+        "unknown": 11,
+        "planned": 6,
+        "reactive": 5
       },
       "recommendation_source": {
-        "unknown": 46
+        "unknown": 22
       },
       "household_context": {
-        "unknown": 44,
-        "family_household": 2
+        "unknown": 22
       },
       "acquisition_channel": {
-        "unknown": 43,
-        "direct_brand": 3
+        "unknown": 22
       }
     },
     "exact_quote_checks": {
-      "checked": 46,
-      "valid": 45
-    }
+      "checked": 23,
+      "valid": 22
+    },
+    "analysis_usable_records": 22,
+    "detailed_outputs_returned": 23,
+    "excluded_from_analysis": 1
   },
   "human_annotation": {
     "labelled_records": 0,
@@ -430,29 +383,22 @@
     }
   },
   "source_url_audit": {
-    "sampled_records": 30,
+    "sampled_records": 10,
     "counts": {
-      "reachable": 20,
-      "access_restricted": 10
+      "reachable": 10
     },
     "by_source": {
-      "apple_app_store": {
-        "reachable": 10
-      },
       "google_play": {
         "reachable": 10
-      },
-      "reddit": {
-        "access_restricted": 10
       }
     }
   },
   "limitations": [
-    "Public reviews and forum posts are self-selected and are not representative of all customers.",
-    "Public complaints and praise do not establish whether a customer booked again within 90 days.",
-    "AI labels are exploratory until checked against an independently human-labelled holdout set.",
-    "URL reachability does not prove authorship or continued visibility of source content.",
-    "Counts describe collected public records, not unique Urban Company customers or bookings.",
-    "Reddit includes a small manually curated public search-index excerpt sample, not a full automated post/comment corpus."
+    "The dataset contains public Google Play app reviews only; it does not cover iOS users or conversations outside the app store.",
+    "A Google Play review is not a verified completed home-service booking or a unique customer.",
+    "Public reviews are self-selected and overrepresent people motivated to leave feedback.",
+    "Review text cannot establish whether a customer booked again within 90 days; that requires linked booking-cohort data.",
+    "AI labels are exploratory until independently checked against a human-labelled holdout set.",
+    "URL reachability does not prove authorship or continued visibility of an individual review."
   ]
 }

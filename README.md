@@ -1,6 +1,6 @@
 # Urban Company Discovery Engine
 
-An evidence-first discovery pipeline for public conversations about Urban Company and the wider Indian home-services market.
+An evidence-first discovery engine for Urban Company Google Play reviews. It surfaces app-friction hypotheses with source-linked evidence and makes data limitations visible.
 
 ## Honest project status
 
@@ -24,7 +24,7 @@ See [`docs/ENGINE_METHOD.md`](docs/ENGINE_METHOD.md) for a question-by-question 
 
 ## Architecture
 
-1. Collect public Google Play reviews with continuation-token pagination, Apple's public customer-review RSS feed, and Reddit evidence through an already-approved OAuth Data API app when available. A small, source-linked manual Reddit search-index excerpt seed is also imported; it contains short excerpts, not full posts.
+1. Collect public Google Play reviews for the Urban Company India app with continuation-token pagination. The published engine is intentionally Google Play-only.
 2. Normalise and deduplicate records while preserving source URL, date, rating, language and source metadata. Do not retain reviewer usernames.
 3. Run relevance and journey analysis with a configurable OpenAI-compatible model (Groq supported).
 4. Validate exact evidence quotes and compare predictions against a human-labelled golden set and blind holdout.
@@ -36,30 +36,30 @@ Python 3.11+:
 
 ```bash
 python -m venv .venv
-# Windows: .venv\\Scripts\\activate
+# Windows PowerShell: .\\.venv\\Scripts\\Activate.ps1
 # macOS/Linux: source .venv/bin/activate
 pip install -e ".[collectors,ai,dev]"
 cp .env.example .env
 python -m uc_discovery.cli init
+python -m pytest -q
 ```
 
 ## Collection
 
-Urban Company India Play Store package used by the workflow: `com.urbanclap.urbanclap`.
+Urban Company India Google Play package used by the workflow: `com.urbanclap.urbanclap`.
 
 ```bash
 python -m uc_discovery.cli collect-playstore --app-id com.urbanclap.urbanclap --count 500 --lang en --country in --sort newest
 python -m uc_discovery.cli collect-playstore --app-id com.urbanclap.urbanclap --count 300 --lang en --country in --sort relevant
 python -m uc_discovery.cli collect-playstore --app-id com.urbanclap.urbanclap --count 200 --lang hi --country in --sort newest
-python -m uc_discovery.cli collect-reddit --subreddit india --query "Urban Company" --count 100
 python -m uc_discovery.cli stats
 ```
 
-Play Store count is a per-language maximum, not a guarantee. Pagination may end early. Reddit discontinued public RSS in November 2026 and unauthenticated JSON access is restricted. The collector therefore requires an already-approved OAuth Data API app; it skips Reddit rather than attempting unauthenticated access. New Data API access requests closed on October 31, 2026, so this may not be obtainable for a new project. Apple's public RSS feed is limited to a small recent-review window and can return empty cached pages; the collector tries alternate feed representations and records actual yield.
+The requested count is a per-language maximum, not a guarantee; pagination may end early. The publication and dashboard enforce Google Play-only records, even if other-source collectors remain available in the research CLI.
 
 ### GitHub Actions collection
 
-Open **Actions → Collect public evidence → Run workflow**. The workflow targets up to 500 newest English, 300 relevant English and 200 newest Hindi Play Store reviews (actual pagination yield may be lower; duplicate reviews across sort orders are deduplicated), collects from the public Apple RSS feed and uses Reddit OAuth only when approved credentials are configured, audits a deterministic sample of source URLs, and creates up to 40 human-annotation candidate rows from the successfully AI-labelled pool on the runner. The current workflow does not upload the raw corpus or research database. A repository audit found legacy `uc-discovery-export` Actions artifacts from earlier workflow versions that contain full raw review text and expire on 15 December 2026; do not share those artifacts. See `docs/SECURITY_CONTROLS.md` for the cleanup decision. The workflow publishes `public_data/review_evidence.csv` to the repository: one source-linked row per collected item, with a best-effort PII-filtered excerpt capped at 25 words, rating/date/language metadata and a pseudonymous record ID. Full raw review text and the SQLite research database remain only on the ephemeral GitHub Actions runner and are not uploaded as artifacts or committed. Dataset field definitions, provenance and limitations are documented in `public_data/README_DATASET.md`. The workflow also creates an annotation candidate artifact of up to 40 successfully AI-labelled records for independent human labelling; the actual row count depends on how many detailed labels exist, and the candidates are not ground truth. The AI pilot is opt-in (`run_ai=true`) and source-balanced across available source/language strata; the default collection run does not consume LLM quota. The current workflow default is up to 40 candidate records, adjustable through `ai_limit`; the number of detailed labels may be lower after pass-1 screening and provider limits. Each successful detailed label retains the raw model JSON, validated labels and exact quote check; an append-only attempt log preserves model failures and retries by pseudonymous evidence ID. Never place API keys or OAuth credentials in source code, commit history, logs, or chat. Reddit secrets, if you already have approved access, are `REDDIT_CLIENT_ID`, `REDDIT_CLIENT_SECRET`, and `REDDIT_REFRESH_TOKEN` in GitHub Actions secrets. The workflow publishes aggregate dashboard data plus a separate pseudonymous AI-label cache (`public_data/ai_label_cache.json`) containing hashed IDs and labels only—no review text, source URLs or usernames. This allows later collection runs to restore prior labels and continue incrementally.
+Open **Actions → Collect Google Play reviews → Run workflow**. The workflow targets up to 1,000 newest English, 1,000 relevant English and 500 newest Hindi reviews; actual pagination yield may be lower and duplicates are removed. It audits Google Play source links and creates up to 40 PII-redacted human-annotation candidates. AI analysis is opt-in (`run_ai=true`), defaults to a bounded 100-record batch, and requires `GROQ_API_KEY` in GitHub Actions secrets. The workflow never uploads the raw corpus or research database. It publishes a privacy-filtered excerpt of up to 25 words, source URL, rating/date/language and pseudonymous ID. See `docs/SECURITY_CONTROLS.md` for the privacy boundaries and legacy artifact note. Annotation candidates are a convenience sample, not ground truth. The pseudonymous AI cache contains labels and hashes only so runs can resume without republishing raw text. Never put API keys in source code, commit history, logs or chat.
 
 
 ## Public dashboard deployment
@@ -87,7 +87,7 @@ After a collection run, the workflow creates `exports/golden_set_candidates.csv`
 python -m uc_discovery.cli sample-golden --count 40 --seed 20261208
 ```
 
-The candidate file is source-balanced and split into development and holdout rows. The workflow uploads a short-lived PII-redacted annotation sample artifact only; the full database and raw corpus remain ephemeral and unpublished. It is a convenience sample, not a statistically representative sample. Follow `docs/GOLDEN_SET_PROTOCOL.md`; annotate independently without seeing AI predictions and freeze holdout labels before evaluation.
+The candidate file is sampled from Google Play labels and split into development and holdout rows. The workflow uploads a short-lived PII-redacted annotation sample artifact only; the full database and raw corpus remain ephemeral and unpublished. It is a convenience sample, not a statistically representative sample. Follow `docs/GOLDEN_SET_PROTOCOL.md`; annotate independently without seeing AI predictions and freeze holdout labels before evaluation.
 
 
 
@@ -117,7 +117,11 @@ Add `GROQ_API_KEY` under Streamlit secrets only if model-generated research-chat
 
 Before sharing the deployed URL, confirm that the CSV, aggregate JSON and manifest exist on the default branch, that the integrity check passes, and that source links open. Streamlit Community Cloud may sleep an inactive app; open it shortly before evaluator testing.
 
-## Security controls\n\nSee [`docs/SECURITY_CONTROLS.md`](docs/SECURITY_CONTROLS.md) for API-key handling, Reddit access restrictions, privacy boundaries, quota protection and evidence safeguards.\n\n## Responsible collection and interpretation
+## Security controls
+
+See [`docs/SECURITY_CONTROLS.md`](docs/SECURITY_CONTROLS.md) for API-key handling, privacy boundaries, quota protection and evidence safeguards.
+
+## Responsible collection and interpretation
 
 - Only use publicly accessible sources and permitted endpoints/libraries.
 - Respect source terms, rate limits, quotas and robots rules. No login, paywall or CAPTCHA bypass; no logged-in UC account/app scraping.

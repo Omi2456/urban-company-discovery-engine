@@ -15,12 +15,12 @@
 
 | Test | Action | Expected result |
 |---|---|---|
-| Source coverage | Open Overview and Coverage & bias | Counts, dates, language, source types, AI coverage and URL-audit limitations are visible |
+| Source coverage | Open Overview and Coverage & bias | Google Play-only count, dates, language/rating mix, AI coverage and URL-audit limitations are visible |
 | Research questions | Inspect friction, journey, triggers, categories, workarounds and explicit repeat evidence | Each result shows numerator, known denominator, all-labelled denominator and unknown count |
 | Brand separation | Switch between Urban Company, competitor, general market and unclear scope | Records are separated; unclear records are not silently treated as Urban Company |
-| Opportunity comparison | Compare friction themes by record count and source diversity | Table is clearly marked as exploratory and unvalidated; it does not claim population prevalence or rank a final opportunity |
+| Opportunity comparison | Compare friction themes by record count and rating/language where available | View is clearly marked as exploratory and unvalidated; it does not claim population prevalence or rank a final opportunity |
 | Evidence traceability | Open a supporting source row | Source URL opens the originating public page; excerpt is short and record ID is pseudonymous |
-| Evidence search | Search a category or phrase and filter by source / AI status | Matching records are shown with source and date; the filtered CSV can be downloaded |
+| Evidence search | Search a category or phrase and filter by language, rating or AI status | Matching Google Play records are shown with date; the filtered CSV can be downloaded |
 
 ## 3. AI and evidence integrity
 
@@ -43,8 +43,7 @@
 ## 5. Known evaluation boundaries
 
 - The public corpus counts source records, not unique customers, completed bookings or repeat outcomes.
-- App-store reviews may describe app issues rather than a completed service.
-- Reddit includes a small manually curated public search-index sample; URL access may be restricted from the runner.
+- Google Play reviews may describe app issues rather than a completed service and do not represent iOS users or off-platform conversations.
 - The current AI pilot is small and not independently human-validated until the owner completes the golden set.
 - Public feedback is self-selected and cannot reveal silent non-returners.
 - A successful dashboard test does not substitute for primary user research or MVP user testing.

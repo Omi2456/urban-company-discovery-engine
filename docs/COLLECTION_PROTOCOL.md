@@ -1,21 +1,16 @@
-# Collection protocol and source register
+# Google Play collection protocol
 
-This project intentionally separates the ability to collect from the evidence that has actually been collected. A source is not counted as collected until a collector run has returned records, deduplication has completed and the run is recorded.
+The current published scope is Google Play reviews for the Urban Company India app. Other collectors may remain in the research CLI, but the publication exporter, reconciler and validator reject non-Play evidence. A source is counted only after a run returns records, deduplication completes and the run is recorded.
 
 ## Initial source plan
 
 | Source | Method | Constraints / caveats |
 |---|---|---|
-| Google Play | Bounded public review collector using google-play-scraper | Confirm package ID; source terms and rate limits apply; collector currently requests a bounded newest-review page |
-| Apple App Store | Public customer-review RSS feed | Feed has limited pagination/coverage; app ID must be verified |
-| Reddit | Public, permitted search/API or manually curated public links | No login bypass, scraping private communities or evading rate limits |
-| YouTube | Official YouTube Data API | API key and quota required; only collect public comments returned by the API |
-| Consumer forums | Public pages/endpoints where access is permitted | Review site terms, robots and copyright; avoid bulk copying |
-| Company disclosures | Public annual reports, investor presentations and earnings-call materials | Use for company-level context, not as individual customer evidence |
+| Google Play India | Bounded public review feed via `google-play-scraper` for package `com.urbanclap.urbanclap` | Count is a maximum, not a guaranteed yield; pagination/ranking and language affect coverage; respect source terms and rate limits |
 
 ## Run log requirements
 
-For every source/run, capture: start/end time, query or app ID, date window, attempted/fetched/unique/duplicate/excluded/error counts, pagination/limits, collector version, and reason for any source being skipped.
+For every run, capture: start/end time, package, sort/language/country, date window, attempted/fetched/unique/duplicate/excluded/error counts, pagination/limits and collector version.
 
 ## Inclusion and exclusion
 
