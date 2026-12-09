@@ -1,38 +1,38 @@
 {
-  "generated_at": "2026-12-08T12:42:07.172905+00:00",
+  "generated_at": "2026-12-09T08:02:22.088756+00:00",
   "corpus": {
-    "records": 7266,
+    "records": 914,
     "by_source": {
-      "apple_app_store": 417,
-      "google_play": 6833,
+      "apple_app_store": 86,
+      "google_play": 812,
       "reddit": 16
     },
     "source_coverage": [
       {
         "source": "apple_app_store",
-        "records": 417,
-        "first_published": "2026-10-22T07:21:14-07:00",
-        "last_published": "2026-12-06T22:25:24-07:00",
-        "records_with_rating": 417,
+        "records": 86,
+        "first_published": "2026-10-23T05:30:00-07:00",
+        "last_published": "2026-11-19T22:45:02-07:00",
+        "records_with_rating": 86,
         "source_types": {
-          "app_review": 417
+          "app_review": 86
         },
         "languages": {
-          "unknown": 417
+          "unknown": 86
         }
       },
       {
         "source": "google_play",
-        "records": 6833,
-        "first_published": "2016-02-22T10:39:37",
-        "last_published": "2026-12-07T12:04:44",
-        "records_with_rating": 6833,
+        "records": 812,
+        "first_published": "2017-08-26T10:01:12",
+        "last_published": "2026-12-08T07:58:28",
+        "records_with_rating": 812,
         "source_types": {
-          "app_review": 6833
+          "app_review": 812
         },
         "languages": {
-          "en": 6740,
-          "hi": 93
+          "en": 726,
+          "hi": 86
         }
       },
       {
@@ -49,6 +49,42 @@
         }
       }
     ]
+  },
+  "historical_ai_pilots": [
+    {
+      "run_id": "48058790106",
+      "generated_at": "2026-12-08T12:17:00Z",
+      "model": "qwen/qwen3.8-27b",
+      "screened": 10,
+      "candidates": 1,
+      "screening_failures": 0,
+      "detailed_labels": 1,
+      "schema_issue_records": 0,
+      "exact_quote_checks": {
+        "checked": 1,
+        "valid": 1
+      }
+    },
+    {
+      "run_id": "48060758151",
+      "generated_at": "2026-12-08T12:32:00Z",
+      "model": "qwen/qwen3.8-27b",
+      "screened": 0,
+      "candidates": 0,
+      "screening_failures": 1,
+      "detailed_labels": 0,
+      "schema_issue_records": 0,
+      "exact_quote_checks": {
+        "checked": 0,
+        "valid": 0
+      },
+      "note": "First screening request returned HTTP 429; 39 of 40 selected records were not attempted."
+    }
+  ],
+  "ai_attempt_history": {
+    "total_attempts": 0,
+    "failed_attempts": 0,
+    "by_pass": {}
   },
   "ai_pilot": {
     "screening": {
@@ -123,6 +159,15 @@
           "confusion": {},
           "human_unknown_excluded": 0
         },
+        "city": {
+          "n": 0,
+          "agreement": null,
+          "macro_precision": null,
+          "macro_recall": null,
+          "macro_f1": null,
+          "confusion": {},
+          "human_unknown_excluded": 0
+        },
         "journey_stage": {
           "n": 0,
           "agreement": null,
@@ -187,7 +232,29 @@
           "human_unknown_excluded": 0
         }
       },
-      "interpretation": "Agreement is measured only on human-labelled, non-unknown values. This is a small-sample diagnostic, not a population accuracy estimate."
+      "qualitative_fields": {
+        "decision_factors": {
+          "human_annotated_n": 0,
+          "scoring": "Qualitative review only; excluded from exact-match macro F1 because values are free-text or multi-label."
+        },
+        "need_or_trigger": {
+          "human_annotated_n": 0,
+          "scoring": "Qualitative review only; excluded from exact-match macro F1 because values are free-text or multi-label."
+        },
+        "expectation": {
+          "human_annotated_n": 0,
+          "scoring": "Qualitative review only; excluded from exact-match macro F1 because values are free-text or multi-label."
+        },
+        "outcome": {
+          "human_annotated_n": 0,
+          "scoring": "Qualitative review only; excluded from exact-match macro F1 because values are free-text or multi-label."
+        },
+        "alternative_or_workaround": {
+          "human_annotated_n": 0,
+          "scoring": "Qualitative review only; excluded from exact-match macro F1 because values are free-text or multi-label."
+        }
+      },
+      "interpretation": "Agreement is measured only on human-labelled, non-unknown categorical values. Free-text and multi-label fields are counted for qualitative review, not exact-match scoring. This is a small-sample diagnostic, not a population accuracy estimate."
     }
   },
   "source_url_audit": {
@@ -213,37 +280,7 @@
     "Public complaints and praise do not establish whether a customer booked again within 90 days.",
     "AI labels are exploratory until checked against an independently human-labelled holdout set.",
     "URL reachability does not prove authorship or continued visibility of source content.",
-    "Counts describe collected public records, not unique Urban Company customers or bookings."
-  ],
-  "historical_ai_pilots": [
-    {
-      "run_id": "48058790106",
-      "generated_at": "2026-12-08T12:17:00Z",
-      "model": "qwen/qwen3.8-27b",
-      "screened": 10,
-      "candidates": 1,
-      "screening_failures": 0,
-      "detailed_labels": 1,
-      "schema_issue_records": 0,
-      "exact_quote_checks": {
-        "checked": 1,
-        "valid": 1
-      }
-    },
-    {
-      "run_id": "48060758151",
-      "generated_at": "2026-12-08T12:32:00Z",
-      "model": "qwen/qwen3.8-27b",
-      "screened": 0,
-      "candidates": 0,
-      "screening_failures": 1,
-      "detailed_labels": 0,
-      "schema_issue_records": 0,
-      "exact_quote_checks": {
-        "checked": 0,
-        "valid": 0
-      },
-      "note": "First screening request returned HTTP 429; 39 of 40 selected records were not attempted."
-    }
+    "Counts describe collected public records, not unique Urban Company customers or bookings.",
+    "Reddit includes a small manually curated public search-index excerpt sample, not a full automated post/comment corpus."
   ]
 }
