@@ -3,9 +3,17 @@ on:
   workflow_dispatch:
     inputs:
       playstore_count:
-        description: "Maximum Play Store reviews per language"
+        description: "Maximum newest English Play Store reviews"
         required: true
-        default: "10000"
+        default: "500"
+      playstore_relevant_count:
+        description: "Maximum relevant/helpful English Play Store reviews"
+        required: true
+        default: "300"
+      playstore_hindi_count:
+        description: "Maximum newest Hindi Play Store reviews"
+        required: true
+        default: "200"
       run_ai:
         description: "Run AI classification after collection"
         required: true
@@ -38,11 +46,14 @@ jobs:
       - run: pip install -e ".[collectors,ai]"
       - name: Initialise evidence database
         run: python -m uc_discovery.cli init
-      - name: Collect public Google Play reviews
+      - name: Collect a bounded, intentionally mixed Google Play sample
         run: |
-          COUNT="${{ inputs.playstore_count || '10000' }}"
-          python -m uc_discovery.cli collect-playstore --app-id com.urbanclap.urbanclap --count "$COUNT" --lang en --country in
-          python -m uc_discovery.cli collect-playstore --app-id com.urbanclap.urbanclap --count "$COUNT" --lang hi --country in
+          RECENT_EN="${{ inputs.playstore_count || '500' }}"
+          RELEVANT_EN="${{ inputs.playstore_relevant_count || '300' }}"
+          RECENT_HI="${{ inputs.playstore_hindi_count || '200' }}"
+          python -m uc_discovery.cli collect-playstore --app-id com.urbanclap.urbanclap --count "$RECENT_EN" --lang en --country in --sort newest
+          python -m uc_discovery.cli collect-playstore --app-id com.urbanclap.urbanclap --count "$RELEVANT_EN" --lang en --country in --sort relevant
+          python -m uc_discovery.cli collect-playstore --app-id com.urbanclap.urbanclap --count "$RECENT_HI" --lang hi --country in --sort newest
       - name: Collect public Apple App Store reviews
         continue-on-error: true
         run: |
