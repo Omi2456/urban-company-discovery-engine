@@ -40,3 +40,18 @@ def redact_pii(value: str) -> str:
     for pattern, replacement in _PATTERNS:
         text = pattern.sub(replacement, text)
     return _redact_contextual_names(text)
+
+
+def redact_nested_pii(value):
+    """Recursively remove raw model payloads and best-effort redact public labels."""
+    if isinstance(value, dict):
+        return {
+            str(key): redact_nested_pii(item)
+            for key, item in value.items()
+            if key != "__raw_model_output"
+        }
+    if isinstance(value, list):
+        return [redact_nested_pii(item) for item in value]
+    if isinstance(value, str):
+        return redact_pii(value)
+    return value
