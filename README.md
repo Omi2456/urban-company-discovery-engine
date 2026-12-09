@@ -10,6 +10,10 @@ This repository contains a running bounded collection and analysis pipeline. The
 
 See [`AI_EVIDENCE_LOG.md`](AI_EVIDENCE_LOG.md) for collection provenance, AI pilot diagnostics, human golden-set results, holdout evaluation and documented failure examples. It intentionally marks unverified fields as pending rather than inventing numbers.
 
+## Evaluator walkthrough
+
+Use [docs/EVALUATOR_TEST_PLAN.md](docs/EVALUATOR_TEST_PLAN.md) for a PM/mentor test script covering read-only fallback, integrity, evidence traceability, opportunity comparison, AI guardrails and unsupported retention questions.
+
 ## Dataset adequacy
 
 See [docs/DATASET_ADEQUACY.md](docs/DATASET_ADEQUACY.md) for the evidence-based assessment of source mix, AI coverage, missingness, public-feedback bias and whether the current corpus can support the 90-day repeat-booking question. See [docs/PROJECT_TRACKER.md](docs/PROJECT_TRACKER.md) for execution status; pending work is deliberately kept out of the AI Evidence Log.
