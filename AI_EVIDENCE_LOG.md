@@ -197,17 +197,8 @@ The dashboard checks the published CSV against the manifest and aggregate snapsh
 - AI labels have not yet been checked against independent human labels.
 - City, household, recommendation and acquisition fields are sparse unless explicitly stated.
 - Public text cannot establish unique customers, completed bookings, churn, causal drivers or 90-day repeat behaviour.
-- The 22-record AI pilot is too small to support population-level claims.
+- The 32-record AI-labelled pilot is too small to support population-level claims.
 
-## 10. Next release gates
+## Evidence integrity rule
 
-| Gate | Required evidence | Owner | Status |
-|---|---|---|---|
-| Expand AI sample | At least 40 detailed labels, with schema and exact-quote checks | Engine pipeline | In progress |
-| Human annotation | Independently label the candidate CSV; preserve split and annotation IDs | Project owner | Pending |
-| Holdout evaluation | Per-field/per-label metrics, confusion, disagreements and quote checks | Engine code + project owner | Code ready; labels pending |
-| Primary research triangulation | Incorporate actual survey responses and interview notes; distinguish stated intent from observed behaviour | Project owner + analysis | Source files still needed in repository |
-| Streamlit deployment | Deploy `public_dashboard.py`, test read-only fallback and verify source links | Project owner | Pending |
-| Promote research insight | Triangulate public evidence, human checks and primary research; document counterexamples | Joint analysis | Pending |
-
-**Integrity rule:** Update this log only from completed workflow outputs and genuine human annotations. Preserve low scores, errors, missing sources, counterexamples and limitations. Never copy Rohit's data volumes, findings or evaluation scores into the Urban Company project.
+This log records completed, reproducible evidence checks only. Human validation, deployment, primary-research triangulation and insight promotion are reported only after the underlying work has actually happened. Pending execution work is tracked separately in [`docs/PROJECT_TRACKER.md`](docs/PROJECT_TRACKER.md). Preserve low scores, errors, missing sources, counterexamples and limitations. Never copy Rohit's data volumes, findings or evaluation scores into the Urban Company project.
