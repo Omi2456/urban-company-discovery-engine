@@ -1,3 +1,4 @@
+import hashlib
 import json
 import os
 import re
@@ -90,14 +91,20 @@ st.markdown('<div class="uc-note"><b>Interpretation guardrail:</b> These are pub
 if not df.empty:
     actual_counts = df["source"].value_counts().to_dict()
     expected_count = manifest.get("row_count", corpus.get("records"))
-    mismatch = expected_count is not None and int(expected_count) != len(df)
+    row_mismatch = expected_count is not None and int(expected_count) != len(df)
+    actual_sha = hashlib.sha256(CSV_PATH.read_bytes()).hexdigest()
+    expected_sha = manifest.get("sha256", "")
+    hash_mismatch = bool(expected_sha) and actual_sha != expected_sha
+    mismatch = row_mismatch or hash_mismatch
     left, right = st.columns(2)
     left.metric("CSV rows actually loaded", f"{len(df):,}")
     right.metric("Dataset integrity", "Mismatch" if mismatch else ("Manifest verified" if manifest else "Manifest pending"))
-    if mismatch:
-        st.error(f"Dataset integrity check failed: manifest/aggregate says {expected_count:,} rows but the published CSV contains {len(df):,}. Do not use aggregate counts until reconciled.")
-    elif manifest:
-        st.caption(f"CSV SHA-256: {manifest.get('sha256', 'not recorded')} · Published dataset generated {manifest.get('generated_at', 'unknown')}")
+    if row_mismatch:
+        st.error(f"Row-count check failed: manifest/aggregate says {expected_count:,} rows but the published CSV contains {len(df):,}.")
+    if hash_mismatch:
+        st.error("CSV SHA-256 does not match the published dataset manifest. Treat this dataset snapshot as unreconciled.")
+    if not mismatch and manifest:
+        st.caption(f"CSV SHA-256 verified: {actual_sha} · Dataset generated {manifest.get('generated_at', 'unknown')}")
     with st.expander("Actual CSV source counts"):
         st.dataframe(pd.DataFrame([{"Source": k, "CSV rows": int(v)} for k, v in actual_counts.items()]), use_container_width=True, hide_index=True)
 
