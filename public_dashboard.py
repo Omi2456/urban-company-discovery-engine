@@ -174,10 +174,15 @@ with tabs[3]:
                 st.info("No matching source excerpts were found. Try a category, journey stage or phrase used in the public reviews.")
             else:
                 evidence = []
+                safe_fields = ["relevance","first_hand","brand_context","category","journey_stage","friction_theme","planned_reactive_or_avoided","repeat_evidence","recommendation_source","household_context","acquisition_channel","evidence_quote"]
                 for _, row in ranked.iterrows():
-                    evidence.append({"id":str(row.get("record_id","")),"source":str(row.get("source","")),"date":str(row.get("published_at","")),"excerpt":str(row.get("excerpt","")),"labels":row.get("labels",{})})
+                    labels = row.get("labels",{}) if isinstance(row.get("labels",{}),dict) else {}
+                    evidence.append({"id":str(row.get("record_id","")),"source":str(row.get("source","")),"date":str(row.get("published_at","")),"excerpt":str(row.get("excerpt","")),"labels":{k:labels.get(k) for k in safe_fields if labels.get(k) not in (None,"","unknown")}})
                 context = json.dumps(evidence,ensure_ascii=False)
-                api_key = st.secrets.get("GROQ_API_KEY", os.getenv("GROQ_API_KEY","")) if hasattr(st,"secrets") else os.getenv("GROQ_API_KEY","")
+                try:
+                    api_key = st.secrets.get("GROQ_API_KEY", os.getenv("GROQ_API_KEY",""))
+                except Exception:
+                    api_key = os.getenv("GROQ_API_KEY","")
                 answer = ""
                 if api_key:
                     try:
