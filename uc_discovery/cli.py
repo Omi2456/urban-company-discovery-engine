@@ -294,6 +294,15 @@ def import_ai_cache(path: Path = typer.Option(Path("public_data/ai_label_cache.j
         if not evidence_id:
             skipped += 1
             continue
+        attempt_time = item.get("created_at","")
+        attempt_error = item.get("error","")
+        exists = conn.execute(
+            """SELECT 1 FROM ai_attempts
+               WHERE evidence_id=? AND pass_name=? AND created_at=? AND error=? LIMIT 1""",
+            (evidence_id,item.get("pass_name","unknown"),attempt_time,attempt_error),
+        ).fetchone()
+        if exists:
+            continue
         conn.execute(
             """INSERT INTO ai_attempts
                (evidence_id,pass_name,provider,model,prompt_version,raw_output,normalized_output,error,created_at)
@@ -301,7 +310,7 @@ def import_ai_cache(path: Path = typer.Option(Path("public_data/ai_label_cache.j
             (evidence_id,item.get("pass_name","unknown"),item.get("provider","unknown"),
              item.get("model","unknown"),item.get("prompt_version","unknown"),
              item.get("raw_output",""),item.get("normalized_output",""),
-             item.get("error",""),item.get("created_at","")),
+             attempt_error,attempt_time),
         )
         imported_attempts += 1
     conn.commit()
