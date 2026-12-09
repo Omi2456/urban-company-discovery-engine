@@ -224,6 +224,14 @@ def export_ai_cache(path: Path = typer.Option(Path("public_data/ai_label_cache.j
         for row in rows:
             try:
                 labels = json.loads(row["labels_json"])
+                labels.pop("__raw_model_output", None)
+                screening = labels.get("screening")
+                if isinstance(screening, dict):
+                    screening.pop("__raw_model_output", None)
+                quote = labels.get("evidence_quote")
+                if isinstance(quote, str) and quote and redact_pii(quote) != quote:
+                    labels["evidence_quote"] = ""
+                    labels["evidence_quote_valid"] = False
             except (TypeError,json.JSONDecodeError):
                 continue
             cache[target].append({
@@ -238,10 +246,25 @@ def export_ai_cache(path: Path = typer.Option(Path("public_data/ai_label_cache.j
                   normalized_output,error,created_at
            FROM ai_attempts ORDER BY id"""
     ):
+        normalized_output = row["normalized_output"] or ""
+        try:
+            normalized = json.loads(normalized_output) if normalized_output else {}
+            if isinstance(normalized, dict):
+                normalized.pop("__raw_model_output", None)
+                screening = normalized.get("screening")
+                if isinstance(screening, dict):
+                    screening.pop("__raw_model_output", None)
+                quote = normalized.get("evidence_quote")
+                if isinstance(quote, str) and quote and redact_pii(quote) != quote:
+                    normalized["evidence_quote"] = ""
+                    normalized["evidence_quote_valid"] = False
+                normalized_output = json.dumps(normalized, ensure_ascii=False)
+        except (TypeError, json.JSONDecodeError):
+            normalized_output = ""
         cache["attempts"].append({
             "annotation_id":hashlib.sha256(row["evidence_id"].encode()).hexdigest()[:20],
             "pass_name":row["pass_name"],"provider":row["provider"],"model":row["model"],
-            "prompt_version":row["prompt_version"],"normalized_output":row["normalized_output"],"error":row["error"],
+            "prompt_version":row["prompt_version"],"normalized_output":normalized_output,"error":row["error"],
             "created_at":row["created_at"],
         })
     conn.close()
