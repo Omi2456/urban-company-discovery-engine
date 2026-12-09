@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-09T08:02:22.088756+00:00",
+  "generated_at": "2026-12-09T08:04:11.937121+00:00",
   "corpus": {
-    "records": 914,
+    "records": 1037,
     "by_source": {
-      "apple_app_store": 86,
+      "apple_app_store": 209,
       "google_play": 812,
       "reddit": 16
     },
     "source_coverage": [
       {
         "source": "apple_app_store",
-        "records": 86,
+        "records": 209,
         "first_published": "2026-10-23T05:30:00-07:00",
-        "last_published": "2026-11-19T22:45:02-07:00",
-        "records_with_rating": 86,
+        "last_published": "2026-12-07T05:09:18-07:00",
+        "records_with_rating": 209,
         "source_types": {
-          "app_review": 86
+          "app_review": 209
         },
         "languages": {
-          "unknown": 86
+          "unknown": 209
         }
       },
       {
@@ -79,20 +79,49 @@
         "valid": 0
       },
       "note": "First screening request returned HTTP 429; 39 of 40 selected records were not attempted."
+    },
+    {
+      "run_id": "48257215891",
+      "generated_at": "2026-12-09T08:04:11.937031+00:00",
+      "model": "",
+      "screened": 1,
+      "candidates": 1,
+      "screening_failures": 0,
+      "detailed_labels": 0,
+      "schema_issue_records": 0,
+      "exact_quote_checks": {
+        "checked": 0,
+        "valid": 0
+      }
     }
   ],
   "ai_attempt_history": {
-    "total_attempts": 0,
-    "failed_attempts": 0,
-    "by_pass": {}
+    "total_attempts": 2,
+    "failed_attempts": 1,
+    "by_pass": {
+      "detailed": {
+        "attempts": 1,
+        "failures": 1
+      },
+      "screen": {
+        "attempts": 1,
+        "failures": 0
+      }
+    }
   },
   "ai_pilot": {
     "screening": {
-      "successfully_screened": 0,
-      "candidate_records": 0,
+      "successfully_screened": 1,
+      "candidate_records": 1,
       "failed": 0,
       "prompt_version": "uc-screen-v1",
-      "by_source_language": {}
+      "by_source_language": {
+        "apple_app_store|unknown": {
+          "screened": 1,
+          "candidates": 1,
+          "failed": 0
+        }
+      }
     },
     "successfully_labelled": 0,
     "labelled_by_source_language": {},
