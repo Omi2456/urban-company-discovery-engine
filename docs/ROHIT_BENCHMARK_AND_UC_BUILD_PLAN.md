@@ -74,17 +74,17 @@ Urban Company adaptation: deterministic workflow for structured home-service pla
 
 ## Current verified status (9 December 2026)
 
-The earlier 7,266-record snapshot described below has been superseded. The latest published inspectable dataset is 1,037 rows: 811 Google Play, 210 Apple App Store and 16 manually curated Reddit search-index excerpts. The CSV, manifest and aggregate snapshot agree; all 1,037 record IDs are unique and excerpts are capped at 25 words.
+The earlier 7,266-record snapshot described below has been superseded. The latest published inspectable dataset is 870 rows: 811 Google Play, 43 Apple App Store and 16 manually curated Reddit search-index excerpts. The historical 7,266-row snapshot (6,833 Google Play, 417 Apple App Store and 16 Reddit) was superseded by fresh bounded publication; the intervening 1,037-row snapshot had 210 Apple reviews. The CSV, manifest and aggregate snapshot agree; all 1,037 record IDs are unique and excerpts are capped at 25 words.
 
-AI batch #48 completed successfully after a Groq output-token-budget fix:
-- 30 records screened; 22 candidates received detailed labels.
-- 22/22 detailed outputs passed schema validation.
-- 22/22 evidence quotes passed exact-substring checks.
+AI batch #49 completed successfully after a Groq output-token-budget fix:
+- 54 records screened; 32 candidates received detailed labels.
+- 32/32 detailed outputs passed schema validation.
+- 32/32 evidence quotes passed exact-substring checks.
 - 0 failed requests in that batch.
 - The model is Groq `qwen/qwen3.8-27b`, with a 250-token screening cap and 900-token detailed extraction cap.
 - A second bounded batch is being run to increase the labelled sample toward 40.
 
-Human annotation remains the principal open validation gate. The current first successful batch can support at most 22 AI-vs-human candidate labels; the next run should expand the pool and regenerate the source-balanced development/holdout artifact. No agreement, precision, recall or F1 score is claimed before independent human annotations are imported.
+Human annotation remains the principal open validation gate. The latest successful run has 32 detailed labels, still below the 40-record target. Regenerate the source-balanced development/holdout artifact from this pool; a further batch is optional if quota permits. No agreement, precision, recall or F1 score is claimed before independent human annotations are imported.
 
 The published URL audit sampled 30 links: Google Play 10/10 and Apple App Store 10/10 reachable; Reddit 10/10 access-restricted from the runner. Reddit remains a 16-record manually curated public search-index sample because OAuth collection requires approved Data API credentials.
 
