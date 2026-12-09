@@ -11,6 +11,10 @@ on:
         required: true
         type: boolean
         default: false
+      ai_limit:
+        description: "Maximum source-balanced records to classify (pass 1 + pass 2)"
+        required: true
+        default: "30"
   push:
     branches: [main]
     paths:
@@ -74,7 +78,7 @@ jobs:
           fi
       - name: Audit a sample of original source URLs
         run: python -m uc_discovery.cli audit-urls --sample-per-source 10
-      - name: Run bounded AI pilot only when explicitly requested
+      - name: Run source-balanced AI classification only when explicitly requested
         if: ${{ inputs.run_ai == true || (github.event_name == 'push' && contains(github.event.head_commit.message, '[run-ai]')) }}
         env:
           AI_PROVIDER: groq
@@ -85,7 +89,8 @@ jobs:
           if [ -z "$AI_API_KEY" ]; then
             echo "GROQ_API_KEY is not configured; skipping AI analysis."
           else
-            python -m uc_discovery.cli analyse --limit 10 --retry-failed
+            LIMIT="${{ inputs.ai_limit || '30' }}"
+            python -m uc_discovery.cli analyse --limit "$LIMIT" --retry-failed
           fi
       - name: Export pseudonymous AI label cache
         run: python -m uc_discovery.cli export-ai-cache --path public_data/ai_label_cache.json
