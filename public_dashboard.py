@@ -144,6 +144,10 @@ with tabs[0]:
     st.write(f"Blind holdout records matched: **{holdout.get('matched_items',0)}**")
     if holdout.get("matched_items"):
         st.dataframe(pd.DataFrame([{"Field":k,"n":v.get("n",0),"Agreement":v.get("agreement"),"Macro F1":v.get("macro_f1")} for k,v in holdout.get("fields",{}).items()]), use_container_width=True, hide_index=True)
+        qualitative = holdout.get("qualitative_fields", {})
+        if qualitative:
+            st.caption("Free-text and multi-label annotations are counted but not scored with exact-match F1.")
+            st.dataframe(pd.DataFrame([{"Qualitative field":k,"Human-labelled n":v.get("human_annotated_n",0)} for k,v in qualitative.items()]), use_container_width=True, hide_index=True)
     else:
         st.info("No independent human holdout labels are present. Accuracy is not reported.")
 
