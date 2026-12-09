@@ -126,7 +126,7 @@ jobs:
         with:
           name: uc-golden-annotation-sample
           path: exports/golden_set_candidates.csv
-          retention-days: 1
+          retention-days: 7
       - name: Export inspectable, excerpt-only review dataset
         run: python -m uc_discovery.cli export-review-dataset
       - name: Publish inspectable review dataset to repository
