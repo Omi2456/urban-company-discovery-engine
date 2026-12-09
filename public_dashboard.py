@@ -455,6 +455,15 @@ with tabs[4]:
             for name, count in source_counts.items()
         ])
         st.dataframe(source_table, use_container_width=True, hide_index=True)
+        st.subheader("Rating skew (app reviews only)")
+        rated = df[df["rating"].astype(str).str.fullmatch(r"[1-5]")]
+        if not rated.empty:
+            rating_counts = rated["rating"].astype(str).value_counts().reindex(["1", "2", "3", "4", "5"], fill_value=0)
+            st.dataframe(pd.DataFrame([
+                {"Star rating": f"{stars} star", "Records": int(count), "Share of rated app reviews": f"{int(count)/len(rated):.1%}"}
+                for stars, count in rating_counts.items()
+            ]), use_container_width=True, hide_index=True)
+            st.caption(f"{len(rated):,} app reviews have ratings. The 16 current Reddit excerpts are unstarred. This is the distribution of people who chose to leave an app review—not customer satisfaction prevalence.")
         st.subheader("What the AI-labelled sample actually contains")
         labelled_df = df[df["ai_status"].eq("labelled")].copy()
         if not labelled_df.empty:
