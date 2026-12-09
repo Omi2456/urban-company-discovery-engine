@@ -16,4 +16,4 @@ jobs:
         run: |
           python -m uc_discovery.cli --help
           python -m uc_discovery.cli export-review-dataset --help
-          python -m py_compile public_dashboard.py uc_discovery/cli.py uc_discovery/ai.py
+          python -m py_compile public_dashboard.py uc_discovery/cli.py uc_discovery/ai.py scripts/validate_public_dataset.py
