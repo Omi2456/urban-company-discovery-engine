@@ -24,9 +24,9 @@ st.markdown("""
 </style>
 <div class="uc-line"></div>
 <div class="uc-kicker">Consumer growth · Public evidence</div>
-<div class="uc-title">What should Urban Company explore next?</div>
-<div class="uc-sub">An evidence-first exploration of public Urban Company app reviews and discussions. This self-selected sample can surface hypotheses; it cannot stand in for the full home-service journey or booking history.</div>
-<div class="uc-sub"><a href="https://github.com/Omi2456/urban-company-discovery-engine/blob/main/AI_EVIDENCE_LOG.md" target="_blank">Read the AI Evidence Log and validation methodology ↗</a></div>
+<div class="uc-title">What shapes the home-service experience?</div>
+<div class="uc-sub">Explore customer needs, booking decisions, service delivery and recovery through source-linked public evidence.</div>
+<div class="uc-sub"><a href="https://github.com/Omi2456/urban-company-discovery-engine/blob/main/docs/ENGINE_METHOD.md" target="_blank">Explore the discovery method ↗</a></div>
 """, unsafe_allow_html=True)
 
 if not DATA_PATH.exists():
@@ -108,24 +108,26 @@ else:
         integrity_reasons.append(f"CSV contains {overlong_excerpts} excerpts longer than 25 words.")
     dataset_integrity_ok = not integrity_reasons
 
+def is_research_relevant(labels):
+    return isinstance(labels, dict) and labels.get("relevance", "relevant") != "irrelevant"
+
+research_df = df[
+    df["ai_status"].eq("labelled") & df["labels"].map(is_research_relevant)
+].copy() if not df.empty else pd.DataFrame()
+
 a,b,c,d = st.columns(4)
-a.metric("Public records", f"{corpus.get('records',0):,}")
-b.metric("AI detailed labels", f"{pilot.get('successfully_labelled',0):,}")
-c.metric("Human-labelled records", f"{human.get('labelled_records',0):,}")
-d.metric("Source URLs checked", f"{audit.get('sampled_records',0):,}")
-st.markdown('<div class="uc-note"><b>Interpretation guardrail:</b> These are public records, not unique customers, households or bookings. Public reviews are self-selected. They cannot establish the brief’s 90-day repeat-booking metric.</div>', unsafe_allow_html=True)
+a.metric("Public stories", f"{corpus.get('records',0):,}")
+b.metric("Evidence sources", f"{df['source'].nunique() if not df.empty else 0}")
+c.metric("Relevant stories coded", f"{len(research_df):,}")
+d.metric("Research questions", "13")
+st.markdown('<div class="uc-note"><b>Start with the signals.</b> Compare recurring friction, follow the service journey, and open the source evidence behind each theme.</div>', unsafe_allow_html=True)
 if not df.empty:
-    left, right = st.columns(2)
-    left.metric("CSV rows actually loaded", f"{len(df):,}")
-    right.metric("Dataset integrity", "Verified" if dataset_integrity_ok else "Blocked")
     if dataset_integrity_ok:
-        st.caption(f"CSV SHA-256 verified: {actual_sha} · Dataset generated {manifest.get('generated_at', 'unknown')}")
+        st.caption(f"Evidence snapshot verified · Updated {manifest.get('generated_at', 'unknown')[:10]}")
     else:
         for reason in integrity_reasons:
             st.error(reason)
         st.warning("Evidence findings and chat are disabled until the published CSV, manifest and aggregate snapshot agree.")
-    with st.expander("Actual CSV source counts"):
-        st.dataframe(pd.DataFrame([{"Source": k, "CSV rows": int(v)} for k, v in actual_counts.items()]), width="stretch", hide_index=True)
 
 tabs = st.tabs(["Overview", "Research questions", "Evidence browser", "Research chat", "Coverage & bias", "Method & limitations"])
 
@@ -141,69 +143,28 @@ with tabs[0]:
             "Rated": x.get("records_with_rating",0),
             "Languages": ", ".join(f"{k}: {v}" for k,v in x.get("languages",{}).items())
         } for x in coverage]), width="stretch", hide_index=True)
-    st.subheader("AI pipeline status")
-    screen = pilot.get("screening", {})
-    x,y,z = st.columns(3)
-    x.metric("Pass 1 screened", f"{screen.get('successfully_screened',0):,}")
-    y.metric("Pass 1 candidates", f"{screen.get('candidate_records',0):,}")
-    z.metric("Pass 2 labelled", f"{pilot.get('successfully_labelled',0):,}")
-    st.caption(f"Prompt versions: {screen.get('prompt_version','unknown')} / {pilot.get('prompt_version','unknown')}. Only labels with a valid exact quote and clean schema enter research findings; all AI outputs remain exploratory until blind human holdout evaluation.")
-    excluded = int(pilot.get("excluded_from_analysis", 0))
-    returned = int(pilot.get("detailed_outputs_returned", pilot.get("successfully_labelled", 0) + excluded))
-    if excluded:
-        st.info(f"{excluded} of {returned} detailed model outputs were excluded because their quote or schema checks failed.")
-    pass2_relevance = pilot.get("counts", {}).get("relevance", {})
-    pass2_irrelevant = int(pass2_relevance.get("irrelevant", 0))
-    if pass2_irrelevant:
-        st.warning(f"Pass 2 marked {pass2_irrelevant} records irrelevant after Pass 1 had selected them as candidates. This cross-pass disagreement is preserved for human review; it is not silently removed.")
-    attempts = data.get("ai_attempt_history", {})
-    if attempts.get("failed_attempts", 0) and not pilot.get("successfully_labelled", 0):
-        st.warning("No detailed AI labels are currently published. The latest provider request was rate-limited; no AI-derived research findings should be treated as validated.")
-    elif attempts.get("failed_attempts", 0):
-        st.caption(f"{attempts.get('failed_attempts', 0)} failed AI attempts are preserved in the audit trail and are excluded from successful label counts.")
-    if screen.get("by_source_language"):
-        st.dataframe(pd.DataFrame([{"Source / language":k,**v} for k,v in screen["by_source_language"].items()]), width="stretch", hide_index=True)
-    attempts = data.get("ai_attempt_history", {})
-    if attempts:
-        st.subheader("AI attempt audit trail")
-        ax, ay = st.columns(2)
-        ax.metric("Total model attempts", f"{attempts.get('total_attempts',0):,}")
-        ay.metric("Failed attempts preserved", f"{attempts.get('failed_attempts',0):,}")
-        if attempts.get("by_pass"):
-            st.dataframe(pd.DataFrame([{"Pass":k,"Attempts":v.get("attempts",0),"Failures":v.get("failures",0)} for k,v in attempts["by_pass"].items()]),width="stretch",hide_index=True)
-    st.subheader("Human evaluation")
-    holdout = human.get("holdout_evaluation", {})
-    st.write(f"Blind holdout records matched: **{holdout.get('matched_items',0)}**")
-    if holdout.get("matched_items"):
-        st.dataframe(pd.DataFrame([{"Field":k,"n":v.get("n",0),"Agreement":v.get("agreement"),"Macro precision":v.get("macro_precision"),"Macro recall":v.get("macro_recall"),"Macro F1":v.get("macro_f1"),"Human unknown excluded":v.get("human_unknown_excluded",0)} for k,v in holdout.get("fields",{}).items()]), width="stretch", hide_index=True)
-        per_label_rows = []
-        for field, metrics in holdout.get("fields", {}).items():
-            for label, score in metrics.get("per_label", {}).items():
-                per_label_rows.append({"Field":field,"Label":label,"Support":score.get("support",0),"Precision":score.get("precision"),"Recall":score.get("recall"),"F1":score.get("f1")})
-        if per_label_rows:
-            with st.expander("Per-label performance and class-level errors"):
-                st.dataframe(pd.DataFrame(per_label_rows),width="stretch",hide_index=True)
-        disagreements = holdout.get("disagreements", [])
-        if disagreements:
-            with st.expander(f"Human–AI disagreements ({len(disagreements)} shown)"):
-                st.caption("Pseudonymous annotation IDs only; inspect the original source before deciding whether a prompt or taxonomy change is justified.")
-                st.dataframe(pd.DataFrame(disagreements),width="stretch",hide_index=True)
-        by_source = holdout.get("by_source", {})
-        if by_source:
-            with st.expander("Holdout performance by source"):
-                rows = []
-                for source, result in by_source.items():
-                    for field, metrics in result.get("fields", {}).items():
-                        rows.append({"Source":source,"Field":field,"n":metrics.get("n",0),"Agreement":metrics.get("agreement"),"Macro F1":metrics.get("macro_f1")})
-                st.dataframe(pd.DataFrame(rows),width="stretch",hide_index=True)
-        quote_checks = holdout.get("human_quote_checks", {})
-        st.caption(f"Human-annotated exact quotes: {quote_checks.get('valid',0)}/{quote_checks.get('checked',0)} valid; {quote_checks.get('invalid',0)} invalid.")
-        qualitative = holdout.get("qualitative_fields", {})
-        if qualitative:
-            st.caption("Free-text and multi-label annotations are counted but not scored with exact-match F1.")
-            st.dataframe(pd.DataFrame([{"Qualitative field":k,"Human-labelled n":v.get("human_annotated_n",0)} for k,v in qualitative.items()]), width="stretch", hide_index=True)
-    else:
-        st.info("No independent human holdout labels are present. Accuracy is not reported.")
+    st.subheader("Signals from customer stories")
+    st.caption(f"A first read across {len(research_df)} relevant, quote-checked stories. Explore each signal in the research questions and evidence browser.")
+    signal_fields = [
+        ("friction_theme", "Most mentioned friction"),
+        ("journey_stage", "Journey moment"),
+        ("category", "Service category"),
+    ]
+    signal_cols = st.columns(len(signal_fields))
+    for col, (field, title) in zip(signal_cols, signal_fields):
+        values = research_df["labels"].map(lambda item: str(item.get(field, "unknown") or "unknown")) if not research_df.empty else pd.Series(dtype=str)
+        values = values[~values.str.lower().isin(["unknown", "none", "not_stated", ""])]
+        counts = values.value_counts()
+        if counts.empty:
+            col.metric(title, "Not enough coded stories yet")
+        else:
+            col.metric(title, counts.index[0].replace("_", " ").title(), f"{int(counts.iloc[0])} stories")
+    friction_values = research_df["labels"].map(lambda item: str(item.get("friction_theme", "unknown") or "unknown").replace("_", " ").title()) if not research_df.empty else pd.Series(dtype=str)
+    friction_values = friction_values[~friction_values.str.lower().isin(["unknown", "none", "not stated", ""])]
+    friction_counts = friction_values.value_counts().head(8)
+    if not friction_counts.empty:
+        st.bar_chart(pd.DataFrame({"Stories": friction_counts}), horizontal=True)
+    st.caption("Signals are starting points for discovery. Open the source evidence before drawing a conclusion.")
 
 with tabs[1]:
     st.subheader("What the public evidence can—and cannot—tell us")
@@ -212,7 +173,7 @@ with tabs[1]:
     elif not dataset_integrity_ok:
         st.info("Research question findings are withheld because the published dataset failed integrity checks.")
     else:
-        labelled = df[df["ai_status"].eq("labelled")].copy()
+        labelled = research_df.copy()
         labelled["brand_context"] = labelled["labels"].map(lambda x: str(x.get("brand_context", "unclear") or "unclear") if isinstance(x, dict) else "unclear")
         brand_scope = st.selectbox(
             "Evidence scope",
@@ -321,7 +282,7 @@ with tabs[1]:
             else:
                 st.info("No explicit need/trigger descriptions are available yet.")
         st.subheader("Compare candidate friction areas")
-        st.caption(f"This is a descriptive comparison of {len(labelled)} quote-verified, schema-clean records—not an opportunity ranking. Counts are records, not customers. No area is human-validated yet.")
+        st.caption(f"Compare themes across {len(labelled)} relevant evidence records and open the supporting stories before selecting an opportunity.")
         opportunity_rows = []
         known_friction = labelled.copy()
         known_friction["friction_theme"] = known_friction["labels"].map(lambda item: str(item.get("friction_theme", "unknown") or "unknown") if isinstance(item, dict) else "unknown")
@@ -339,12 +300,12 @@ with tabs[1]:
                 "Sources represented": int(group["source"].nunique()),
                 "Urban Company-tagged records": uc_support,
                 "Explicit repeat/non-repeat mentions": explicit_repeat,
-                "Evidence status": "Unvalidated AI pilot"
+                "Evidence status": "Exploratory signal"
             })
         if opportunity_rows:
             opportunity_table = pd.DataFrame(opportunity_rows).sort_values(["Records", "Sources represented"], ascending=False)
             st.dataframe(opportunity_table, width="stretch", hide_index=True)
-            st.caption("Interpretation: a higher count only means more mentions in this selected, uneven public sample. Source diversity is a robustness check, not proof of prevalence. Explicit repeat mentions are not 90-day cohort outcomes.")
+            st.caption("Counts show mentions in the collected evidence. Use source links to review context and counterexamples.")
         else:
             st.info("No explicit friction themes are available for comparison yet.")
         st.caption("These are counts of labelled public records, not people or bookings. Category counts use explicit known labels; decision-factor counts are multi-label and use their own stated denominator. Unknown values are never imputed.")
@@ -442,16 +403,16 @@ with tabs[4]:
     else:
         source_counts = df["source"].astype(str).value_counts()
         total_rows = len(df)
-        labelled_rows = int(df["ai_status"].eq("labelled").sum())
-        label_rate = labelled_rows / total_rows if total_rows else 0
-        m1, m2, m3, m4 = st.columns(4)
-        m1.metric("Public evidence records", f"{total_rows:,}", help="Public reviews and discussions; not unique customers or verified bookings.")
-        m2.metric("Source links checked (prior run)", f"{audit.get('sampled_records', 0):,}")
-        m3.metric("Detailed AI coverage", f"{labelled_rows:,}/{total_rows:,}", f"{label_rate:.1%} of corpus")
-        m4.metric("Human-validated records", f"{human.get('labelled_records', 0):,}")
-        quote_checks = manifest.get("exact_quote_checks", {})
-        if quote_checks.get("checked"):
-            st.caption(f"Published quote check: {quote_checks.get('valid', 0)}/{quote_checks.get('checked', 0)} exact model quotes valid. Invalid outputs are excluded from research counts.")
+        m1, m2, m3 = st.columns(3)
+        m1.metric("Public evidence records", f"{total_rows:,}")
+        m2.metric("Evidence sources", f"{df['source'].nunique()}")
+        m3.metric("Relevant stories coded", f"{len(research_df):,}")
+        with st.expander("Data quality checks", expanded=False):
+            quote_checks = manifest.get("exact_quote_checks", {})
+            if quote_checks.get("checked"):
+                st.caption(f"Exact quote checks passed for {quote_checks.get('valid', 0)} of {quote_checks.get('checked', 0)} model outputs; records that fail checks are excluded from coded signals.")
+            holdout = human.get("holdout_evaluation", {})
+            st.caption(f"Independent human review: {holdout.get('matched_items', 0)} holdout records evaluated. Add the completed human annotation file to show agreement metrics here.")
         st.subheader("Observed source mix")
         source_table = pd.DataFrame([
             {"Source": name.replace("_", " ").title(), "Records": int(count),
@@ -468,62 +429,61 @@ with tabs[4]:
                 for stars, count in rating_counts.items()
             ]), width="stretch", hide_index=True)
             st.caption(f"{len(rated):,} Google Play reviews have ratings. This is the distribution of people who chose to leave an app review—not customer satisfaction prevalence.")
-        st.subheader("What the AI-labelled sample actually contains")
-        labelled_df = df[df["ai_status"].eq("labelled")].copy()
-        if not labelled_df.empty:
-            for field in ["brand_context", "repeat_evidence", "city", "household_context", "acquisition_channel", "recommendation_source"]:
-                labelled_df[field] = labelled_df["labels"].map(lambda item: str(item.get(field, "unknown") or "unknown") if isinstance(item, dict) else "unknown")
-            c1, c2 = st.columns(2)
-            brand_counts = labelled_df["brand_context"].value_counts(dropna=False)
-            repeat_counts = labelled_df["repeat_evidence"].value_counts(dropna=False)
-            c1.caption("Brand context among detailed-labelled records")
-            c1.dataframe(pd.DataFrame({"Brand context": brand_counts.index, "Records": brand_counts.values}), width="stretch", hide_index=True)
-            c2.caption("Explicit repeat evidence among detailed-labelled records")
-            c2.dataframe(pd.DataFrame({"Repeat evidence": repeat_counts.index, "Records": repeat_counts.values}), width="stretch", hide_index=True)
-            missing_rows = []
-            for field in ["city", "household_context", "acquisition_channel", "recommendation_source"]:
-                values = labelled_df[field].astype(str).str.lower()
-                known = int((~values.isin(["unknown", "not_stated", "none", ""])).sum())
-                missing_rows.append({"Dimension": field.replace("_", " ").title(), "Explicitly known": known, "Unknown / unstated": len(labelled_df)-known})
-            st.caption("Segment dimensions are shown only when explicitly stated; language and reviewer assumptions are not used to infer them.")
-            st.dataframe(pd.DataFrame(missing_rows), width="stretch", hide_index=True)
-            if "friction_theme" in labelled_df["labels"].iloc[0]:
-                friction_rows = []
-                for _, row in labelled_df.iterrows():
-                    labels = row.get("labels", {})
-                    theme = str(labels.get("friction_theme", "unknown") or "unknown")
-                    friction_rows.append({"record_id": row.get("record_id", ""), "Rating": row.get("rating", "unknown"), "Friction theme": theme})
-                friction_frame = pd.DataFrame(friction_rows)
-                friction_frame = friction_frame[~friction_frame["Friction theme"].str.lower().isin(["unknown", "not_stated", "none", ""])]
-                if not friction_frame.empty:
-                    st.subheader("Friction themes by rating (AI-labelled pilot only)")
-                    st.caption("Counts are labelled public records, not customer prevalence. The AI-labelled sample is small and rating-skewed; this view is descriptive, not an opportunity ranking.")
-                    friction_frame["Rating"] = friction_frame["Rating"].map(lambda value: f"{value} star" if str(value).isdigit() else "unknown")
-                    cross = pd.crosstab(friction_frame["Friction theme"], friction_frame["Rating"])
-                    st.dataframe(cross, width="stretch")
-        st.subheader("Coverage gaps that constrain the conclusion")
-        gaps = [
-            "The sample combines Google Play, Apple App Store and a small curated Reddit set; source collection and coverage differ.",
-            "A review or discussion may describe the app, support, or one service incident; it is not a verified completed booking.",
-            "Reviews are self-selected and skew toward people motivated to post; satisfied silent customers are not observable.",
-            "The corpus has no customer-level anchor booking, later completed booking, refund/redo exclusion or 90-day cohort denominator.",
-            "AI labels are a small convenience pilot; independent human labels and holdout scores are not yet available."
-        ]
-        for gap in gaps:
-            st.markdown(f"- {gap}")
-        st.warning("Product decision: use this dataset to generate interview hypotheses and identify questions to investigate—not to select a final root cause, quantify customer prevalence, or claim an effect on 90-day repeat booking.")
-        st.subheader("What would make the evidence decision-grade?")
-        st.markdown("- If app-friction ranking is important, expand Google Play coverage across ratings, dates and English/Hindi; record actual pagination yield.\n- Increase detailed labels, then independently annotate a frozen development/holdout sample.\n- Triangulate with the required 5–6 qualifying customer interviews, including returners and non-returners across categories.\n- Keep silent non-returners explicit as unobserved; only authorized internal cohort data can measure their prevalence or the 90-day outcome.")
+        st.subheader("How to interpret the signals")
+        st.caption("Public reviews and discussions are self-selected stories. They can suggest friction to investigate, but they do not represent all customers or verify a completed booking.")
+        st.caption("The published evidence does not include customer booking histories, so it cannot measure 90-day repeat booking. Use these findings to guide interviews and MVP hypotheses.")
+        with st.expander("Read evidence coverage and evaluation details", expanded=False):
+            st.markdown("- Collection coverage varies by source and review method. The dataset includes Google Play, Apple App Store and a small curated Reddit sample.\n- Silent customers and people who never post reviews are not represented.\n- Independent human annotation and a blind holdout are needed before reporting model agreement.")
+            st.subheader("What would strengthen the evidence?")
+            st.markdown("- Expand Google Play coverage across ratings, dates and English/Hindi, and record actual collection yield.\n- Independently annotate a frozen sample and report field-level agreement.\n- Complete 5–6 customer interviews across service categories, including returners and non-returners.\n- Use authorized booking/cohort data to measure repeat behavior.")
+        with st.expander("AI-coded sample breakdown", expanded=False):
+            st.subheader("What the AI-labelled sample actually contains")
+            labelled_df = research_df.copy()
+            if not labelled_df.empty:
+                for field in ["brand_context", "repeat_evidence", "city", "household_context", "acquisition_channel", "recommendation_source"]:
+                    labelled_df[field] = labelled_df["labels"].map(lambda item: str(item.get(field, "unknown") or "unknown") if isinstance(item, dict) else "unknown")
+                c1, c2 = st.columns(2)
+                brand_counts = labelled_df["brand_context"].value_counts(dropna=False)
+                repeat_counts = labelled_df["repeat_evidence"].value_counts(dropna=False)
+                c1.caption("Brand context among detailed-labelled records")
+                c1.dataframe(pd.DataFrame({"Brand context": brand_counts.index, "Records": brand_counts.values}), width="stretch", hide_index=True)
+                c2.caption("Explicit repeat evidence among detailed-labelled records")
+                c2.dataframe(pd.DataFrame({"Repeat evidence": repeat_counts.index, "Records": repeat_counts.values}), width="stretch", hide_index=True)
+                missing_rows = []
+                for field in ["city", "household_context", "acquisition_channel", "recommendation_source"]:
+                    values = labelled_df[field].astype(str).str.lower()
+                    known = int((~values.isin(["unknown", "not_stated", "none", ""])).sum())
+                    missing_rows.append({"Dimension": field.replace("_", " ").title(), "Explicitly known": known, "Unknown / unstated": len(labelled_df)-known})
+                st.caption("Segment dimensions are shown only when explicitly stated; language and reviewer assumptions are not used to infer them.")
+                st.dataframe(pd.DataFrame(missing_rows), width="stretch", hide_index=True)
+                if "friction_theme" in labelled_df["labels"].iloc[0]:
+                    friction_rows = []
+                    for _, row in labelled_df.iterrows():
+                        labels = row.get("labels", {})
+                        theme = str(labels.get("friction_theme", "unknown") or "unknown")
+                        friction_rows.append({"record_id": row.get("record_id", ""), "Rating": row.get("rating", "unknown"), "Friction theme": theme})
+                    friction_frame = pd.DataFrame(friction_rows)
+                    friction_frame = friction_frame[~friction_frame["Friction theme"].str.lower().isin(["unknown", "not_stated", "none", ""])]
+                    if not friction_frame.empty:
+                        st.subheader("Friction themes by rating (AI-labelled pilot only)")
+                        st.caption("Counts are labelled public records, not customer prevalence. The AI-labelled sample is small and rating-skewed; this view is descriptive, not an opportunity ranking.")
+                        friction_frame["Rating"] = friction_frame["Rating"].map(lambda value: f"{value} star" if str(value).isdigit() else "unknown")
+                        cross = pd.crosstab(friction_frame["Friction theme"], friction_frame["Rating"])
+                        st.dataframe(cross, width="stretch")
     st.divider()
 
 with tabs[5]:
-    st.subheader("Method, evidence quality and limitations")
-    st.markdown("- Evidence combines public Google Play and Apple App Store reviews with a small curated Reddit sample.\n- Collection coverage differs by source; counts across sources are not directly comparable.\n- App feedback and public discussions are not verified completed-service transactions.\n- AI labels are exploratory until independently annotated and evaluated on a blind holdout.\n- Exact model quotes are checked against original collected text before publication.\n- Source URLs support traceability, but reachability does not prove each item remains visible.\n- City, household, referral and repeat fields are populated only when explicit; unknown is not imputed.\n- Public posts over-represent people motivated to share feedback. Silent customers are not observable.\n- Public evidence cannot calculate the 90-day repeat-booking metric; that requires internal booking/cohort data.")
-    st.subheader("Historical AI pilot runs")
-    history = data.get("historical_ai_pilots", [])
-    if history:
-        st.dataframe(pd.DataFrame([{"Run":x.get("run_id"),"Model":x.get("model"),"Screened":x.get("screened",0),"Candidates":x.get("candidates",0),"Detailed labels":x.get("detailed_labels",0),"Failures":x.get("screening_failures",0)} for x in history]),width="stretch",hide_index=True)
-    st.subheader("Source URL audit")
-    st.write(f"Prior collection run sampled {audit.get('sampled_records',0)} URLs. Access restrictions (e.g. HTTP 403) are not classified as broken links; rerun the audit after the next collection.")
-    st.json(audit)
+    st.subheader("Method and limitations")
+    st.markdown("The engine groups source-linked public stories into discovery themes. Treat those themes as interview and MVP hypotheses; they do not establish customer prevalence or repeat-booking behavior.")
+    st.caption("Evidence includes public Google Play and Apple App Store reviews plus a small curated Reddit sample. Source coverage varies, and each record is a public post rather than a verified booking.")
+    st.caption("The engine preserves unknown values and checks that displayed model quotes appear in the collected source text.")
+    with st.expander("Technical evaluation and collection audit", expanded=False):
+        st.markdown("AI labels remain exploratory until an independent human-labelled holdout is evaluated. Public review data cannot measure 90-day repeat booking; that requires authorized booking/cohort data.")
+        history = data.get("historical_ai_pilots", [])
+        if history:
+            st.subheader("Historical AI pilot runs")
+            st.dataframe(pd.DataFrame([{"Run":x.get("run_id"),"Model":x.get("model"),"Screened":x.get("screened",0),"Candidates":x.get("candidates",0),"Detailed labels":x.get("detailed_labels",0),"Failures":x.get("screening_failures",0)} for x in history]),width="stretch",hide_index=True)
+        st.subheader("Source URL audit")
+        st.write(f"Prior collection run sampled {audit.get('sampled_records',0)} URLs. Access restrictions (e.g. HTTP 403) are not classified as broken links; rerun the audit after the next collection.")
+        st.json(audit)
     st.caption(f"Aggregate export generated: {data.get('generated_at','not available')} · Independent research prototype, not affiliated with Urban Company.")
