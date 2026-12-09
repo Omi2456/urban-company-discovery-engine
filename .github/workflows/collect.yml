@@ -24,7 +24,7 @@ on:
       ai_limit:
         description: "Maximum source-balanced records to classify (pass 1 + pass 2)"
         required: true
-        default: "30"
+        default: "40"
   push:
     branches: [main]
     paths:
@@ -102,7 +102,7 @@ jobs:
           if [ -z "$AI_API_KEY" ]; then
             echo "GROQ_API_KEY is not configured; skipping AI analysis."
           else
-            LIMIT="${{ inputs.ai_limit || '30' }}"
+            LIMIT="${{ inputs.ai_limit || '40' }}"
             python -m uc_discovery.cli analyse --limit "$LIMIT" --retry-failed
           fi
       - name: Export pseudonymous AI label cache
