@@ -37,7 +37,7 @@ def test_golden_sample_is_source_balanced_and_reproducible(tmp_path, monkeypatch
     assert all(row["annotator_code"] == "" for row in rows)
     assert all(len(row["annotation_id"]) == 20 for row in rows)
     assert "evidence_id" not in rows[0]
-    assert "source_url" not in rows[0]
+    assert rows[0]["source_url"].startswith("https://example.com/")
 
 
 def test_golden_sample_prefers_ai_labelled_rows_without_exposing_predictions(tmp_path, monkeypatch):
