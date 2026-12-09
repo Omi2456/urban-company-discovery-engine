@@ -316,6 +316,33 @@ with tabs[1]:
                              column_config={"source_url": st.column_config.LinkColumn("Source", display_text="Open source")})
             else:
                 st.info("No explicit need/trigger descriptions are available yet.")
+        st.subheader("Compare candidate friction areas")
+        st.caption("This is a descriptive comparison of the current 32-record AI pilot—not an opportunity ranking. Counts are records, not customers. No area is human-validated yet.")
+        opportunity_rows = []
+        known_friction = labelled.copy()
+        known_friction["friction_theme"] = known_friction["labels"].map(lambda item: str(item.get("friction_theme", "unknown") or "unknown") if isinstance(item, dict) else "unknown")
+        known_friction["brand_context"] = known_friction["labels"].map(lambda item: str(item.get("brand_context", "unclear") or "unclear") if isinstance(item, dict) else "unclear")
+        known_friction["repeat_evidence"] = known_friction["labels"].map(lambda item: str(item.get("repeat_evidence", "none") or "none") if isinstance(item, dict) else "none")
+        known_friction = known_friction[~known_friction["friction_theme"].str.lower().isin(["unknown", "not_stated", "none", ""])]
+        known_friction_denominator = len(known_friction)
+        for theme, group in known_friction.groupby("friction_theme"):
+            uc_support = int(group["brand_context"].eq("urban_company").sum())
+            explicit_repeat = int(group["repeat_evidence"].isin(["explicit_repeat", "explicit_non_repeat"]).sum())
+            opportunity_rows.append({
+                "Candidate friction area": theme,
+                "Records": len(group),
+                "Known-friction denominator": known_friction_denominator,
+                "Sources represented": int(group["source"].nunique()),
+                "Urban Company-tagged records": uc_support,
+                "Explicit repeat/non-repeat mentions": explicit_repeat,
+                "Evidence status": "Unvalidated AI pilot"
+            })
+        if opportunity_rows:
+            opportunity_table = pd.DataFrame(opportunity_rows).sort_values(["Records", "Sources represented"], ascending=False)
+            st.dataframe(opportunity_table, use_container_width=True, hide_index=True)
+            st.caption("Interpretation: a higher count only means more mentions in this selected, uneven public sample. Source diversity is a robustness check, not proof of prevalence. Explicit repeat mentions are not 90-day cohort outcomes.")
+        else:
+            st.info("No explicit friction themes are available for comparison yet.")
         st.caption("These are counts of labelled public records, not people or bookings. Category counts use explicit known labels; decision-factor counts are multi-label and use their own stated denominator. Unknown values are never imputed.")
 
 with tabs[2]:
