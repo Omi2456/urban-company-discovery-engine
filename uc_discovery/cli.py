@@ -417,6 +417,16 @@ def export_public():
                 "schema_issue_records": schema_issue_records,
                 "exact_quote_checks": {"checked": quote_total, "valid": quote_valid},
             })
+    attempt_rows = conn.execute(
+        """SELECT pass_name,COUNT(*) AS attempts,
+                  SUM(CASE WHEN COALESCE(error,'')!='' THEN 1 ELSE 0 END) AS failures
+           FROM ai_attempts GROUP BY pass_name ORDER BY pass_name"""
+    ).fetchall()
+    attempt_history = {
+        "total_attempts": conn.execute("SELECT COUNT(*) FROM ai_attempts").fetchone()[0],
+        "failed_attempts": conn.execute("SELECT COUNT(*) FROM ai_attempts WHERE COALESCE(error,'')!=''").fetchone()[0],
+        "by_pass": {r["pass_name"]:{"attempts":r["attempts"],"failures":r["failures"] or 0} for r in attempt_rows},
+    }
     limitations = [
         "Public reviews and forum posts are self-selected and are not representative of all customers.",
         "Public complaints and praise do not establish whether a customer booked again within 90 days.",
@@ -437,6 +447,7 @@ def export_public():
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "corpus": {"records": total, "by_source": sources, "source_coverage": coverage},
         "historical_ai_pilots": historical_ai_pilots,
+        "ai_attempt_history": attempt_history,
         "ai_pilot": {
             "screening": {
                 "successfully_screened": screened_success,
