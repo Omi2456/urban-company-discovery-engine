@@ -128,7 +128,7 @@ def sample_golden(
     EXPORT_DIR.mkdir(parents=True, exist_ok=True)
     path = EXPORT_DIR / "golden_set_candidates.csv"
     fields = ["split","annotation_id","source","source_type","source_url","published_at","rating",
-              "title","text","annotator_code","relevance","first_hand","brand_context",
+              "title","excerpt","annotator_code","relevance","first_hand","brand_context",
               "category","city","journey_stage","friction_theme","repeat_evidence",
               "planned_reactive_or_avoided","decision_factors","need_or_trigger",
               "expectation","outcome","alternative_or_workaround",
@@ -141,10 +141,11 @@ def sample_golden(
             record = {key: row[key] for key in ("source","source_type","source_url","published_at","rating")}
             record["annotation_id"] = hashlib.sha256(row["id"].encode()).hexdigest()[:20]
             record["title"] = redact_pii(row["title"] or "")
-            record["text"] = redact_pii(row["text"] or "")
+            safe_text = redact_pii(row["text"] or "")
+            record["excerpt"] = " ".join(safe_text.split()[:25])
             record["split"] = "development" if index % 2 == 0 else "holdout"
             record.update({key:"" for key in fields if key not in record})
-            record["notes"] = "Best-effort PII redaction applied; author identifiers omitted."
+            record["notes"] = "25-word excerpt only; open source_url for full context. Best-effort PII redaction applied."
             writer.writerow(record)
     print({"candidate_records":len(selected),
            "source_counts":{s:sum(r["source"]==s for r in selected) for s in sources},
