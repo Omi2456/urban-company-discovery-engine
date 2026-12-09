@@ -14,7 +14,7 @@ The command writes `exports/golden_set_candidates.csv`. When successful AI label
 
 ## Annotation procedure
 1. Hide or ignore any AI outputs while annotating.
-2. Read the full source text and its source URL.
+2. Open the supplied `source_url` and read the full source in its original context. The annotation artifact itself contains only a PII-redacted excerpt of at most 25 words, not the full review/post text.
 3. Complete every field only when the source supports it. Use `unknown`, `unclear`, or `none` when evidence is absent.
 4. Preserve an exact evidence quote for key claims; keep it to 25 words or fewer.
 5. Record an annotator code, not a person's name.
