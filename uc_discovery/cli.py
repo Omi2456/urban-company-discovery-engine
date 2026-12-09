@@ -212,7 +212,7 @@ def export():
 def export_ai_cache(path: Path = typer.Option(Path("public_data/ai_label_cache.json"))):
     """Export successful AI labels with pseudonymous IDs only; no text or URLs."""
     conn = connect()
-    cache = {"schema_version":1,"screening":[],"detailed":[]}
+    cache = {"schema_version":1,"screening":[],"detailed":[],"attempts":[]}
     for table, target in (("screening_labels","screening"),("ai_labels","detailed")):
         time_column = "screened_at" if table == "screening_labels" else "analysed_at"
         rows = conn.execute(
@@ -233,11 +233,25 @@ def export_ai_cache(path: Path = typer.Option(Path("public_data/ai_label_cache.j
                 "prompt_version":row["prompt_version"],"labels":labels,
                 "labelled_at":row["labelled_at"],
             })
+    for row in conn.execute(
+        """SELECT evidence_id,pass_name,provider,model,prompt_version,raw_output,
+                  normalized_output,error,created_at
+           FROM ai_attempts ORDER BY id"""
+    ):
+        cache["attempts"].append({
+            "annotation_id":hashlib.sha256(row["evidence_id"].encode()).hexdigest()[:20],
+            "pass_name":row["pass_name"],"provider":row["provider"],"model":row["model"],
+            "prompt_version":row["prompt_version"],"raw_output":row["raw_output"],
+            "normalized_output":row["normalized_output"],"error":row["error"],
+            "created_at":row["created_at"],
+        })
     conn.close()
     path.parent.mkdir(parents=True,exist_ok=True)
     path.write_text(json.dumps(cache,ensure_ascii=False,indent=2),encoding="utf-8")
     print({"screening_labels":len(cache["screening"]),
            "detailed_labels":len(cache["detailed"]),
+           "attempt_history":len(cache["attempts"]),
+           "failed_attempts":sum(bool(x["error"]) for x in cache["attempts"]),
            "pseudonymous_ids_only":True,"path":str(path)})
 
 
