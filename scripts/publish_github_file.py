@@ -26,12 +26,14 @@ def request(url: str, token: str, method: str = "GET", payload: dict | None = No
         raw = response.read()
         return json.loads(raw.decode("utf-8")) if raw else {}
 
-def publish_file(repository: str, local_path: Path, message: str, token: str) -> dict:
+def publish_file(repository: str, local_path: Path, message: str, token: str, remote_path: str | None = None) -> dict:
     if "/" not in repository:
         raise ValueError("GITHUB_REPOSITORY must be owner/name.")
     if not local_path.is_file():
         raise FileNotFoundError(local_path)
-    relative_path = local_path.as_posix()
+    relative_path = (remote_path or local_path.as_posix()).strip("/")
+    if not relative_path or relative_path.startswith("../") or "/../" in relative_path:
+        raise ValueError("Remote path must be a repository-relative path.")
     encoded_path = urllib.parse.quote(relative_path, safe="/")
     url = f"{API_ROOT}/repos/{repository}/contents/{encoded_path}"
     content = local_path.read_bytes()
@@ -63,12 +65,13 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("file", type=Path)
     parser.add_argument("--message", required=True)
+    parser.add_argument("--remote-path", help="Repository destination path; defaults to the local path")
     args = parser.parse_args()
     repository = os.environ.get("GITHUB_REPOSITORY", "")
     token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN", "")
     if not repository or not token:
         parser.error("GITHUB_REPOSITORY and GH_TOKEN (or GITHUB_TOKEN) are required.")
-    print(json.dumps(publish_file(repository, args.file, args.message, token)))
+    print(json.dumps(publish_file(repository, args.file, args.message, token, args.remote_path)))
     return 0
 
 if __name__ == "__main__":
