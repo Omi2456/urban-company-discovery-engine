@@ -132,7 +132,7 @@ jobs:
       - name: Publish inspectable review dataset to repository
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python scripts/publish_github_file.py exports/review_evidence.csv --message "Publish source-linked, excerpt-only review evidence"
+        run: python scripts/publish_github_file.py exports/review_evidence.csv --remote-path public_data/review_evidence.csv --message "Publish source-linked, excerpt-only review evidence"
       - name: Export aggregate-only public dashboard data
         run: |
           python -m uc_discovery.cli stats
