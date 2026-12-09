@@ -127,7 +127,7 @@ if not df.empty:
     with st.expander("Actual CSV source counts"):
         st.dataframe(pd.DataFrame([{"Source": k, "CSV rows": int(v)} for k, v in actual_counts.items()]), use_container_width=True, hide_index=True)
 
-tabs = st.tabs(["Overview", "Research questions", "Evidence browser", "Research chat", "Method & limitations"])
+tabs = st.tabs(["Overview", "Research questions", "Evidence browser", "Research chat", "Coverage & bias", "Method & limitations"])
 
 with tabs[0]:
     st.subheader("Source coverage")
@@ -404,6 +404,79 @@ with tabs[3]:
             st.caption("To enable model-generated answers, add GROQ_API_KEY in the app's Streamlit secrets. Without it, grounded retrieval remains available.")
 
 with tabs[4]:
+    st.subheader("Is this dataset sufficient for the business question?")
+    st.markdown("**Short answer: sufficient for exploratory discovery of possible friction; not sufficient to explain or estimate 90-day repeat booking.** The unit is a public source record—not a verified customer, completed booking or cohort member.")
+    if df.empty:
+        st.info("Coverage assessment is unavailable until the public evidence CSV is published.")
+    else:
+        source_counts = df["source"].astype(str).value_counts()
+        total_rows = len(df)
+        app_store_rows = int(source_counts.get("google_play", 0) + source_counts.get("apple_app_store", 0))
+        app_store_share = app_store_rows / total_rows if total_rows else 0
+        reddit_rows = int(source_counts.get("reddit", 0))
+        labelled_rows = int(df["ai_status"].eq("labelled").sum())
+        label_rate = labelled_rows / total_rows if total_rows else 0
+        m1, m2, m3, m4 = st.columns(4)
+        m1.metric("App-store share", f"{app_store_share:.1%}", help="Google Play plus Apple App Store records / all published records.")
+        m2.metric("Reddit records", f"{reddit_rows:,}", help="Current Reddit records are manual public search-index excerpts, not a complete automated corpus.")
+        m3.metric("Detailed AI coverage", f"{labelled_rows:,}/{total_rows:,}", f"{label_rate:.1%} of corpus")
+        m4.metric("Human-validated records", f"{human.get('labelled_records', 0):,}")
+        st.subheader("Observed source mix")
+        source_table = pd.DataFrame([
+            {"Source": name.replace("_", " ").title(), "Records": int(count),
+             "Share of corpus": f"{int(count)/total_rows:.1%}" if total_rows else "0%"}
+            for name, count in source_counts.items()
+        ])
+        st.dataframe(source_table, use_container_width=True, hide_index=True)
+        st.subheader("What the AI-labelled sample actually contains")
+        labelled_df = df[df["ai_status"].eq("labelled")].copy()
+        if not labelled_df.empty:
+            for field in ["brand_context", "repeat_evidence", "city", "household_context", "acquisition_channel", "recommendation_source"]:
+                labelled_df[field] = labelled_df["labels"].map(lambda item: str(item.get(field, "unknown") or "unknown") if isinstance(item, dict) else "unknown")
+            c1, c2 = st.columns(2)
+            brand_counts = labelled_df["brand_context"].value_counts(dropna=False)
+            repeat_counts = labelled_df["repeat_evidence"].value_counts(dropna=False)
+            c1.caption("Brand context among detailed-labelled records")
+            c1.dataframe(pd.DataFrame({"Brand context": brand_counts.index, "Records": brand_counts.values}), use_container_width=True, hide_index=True)
+            c2.caption("Explicit repeat evidence among detailed-labelled records")
+            c2.dataframe(pd.DataFrame({"Repeat evidence": repeat_counts.index, "Records": repeat_counts.values}), use_container_width=True, hide_index=True)
+            missing_rows = []
+            for field in ["city", "household_context", "acquisition_channel", "recommendation_source"]:
+                values = labelled_df[field].astype(str).str.lower()
+                known = int((~values.isin(["unknown", "not_stated", "none", ""])).sum())
+                missing_rows.append({"Dimension": field.replace("_", " ").title(), "Explicitly known": known, "Unknown / unstated": len(labelled_df)-known})
+            st.caption("Segment dimensions are shown only when explicitly stated in the source; subreddit, language and reviewer assumptions are not used to infer them.")
+            st.dataframe(pd.DataFrame(missing_rows), use_container_width=True, hide_index=True)
+            if "friction_theme" in labelled_df["labels"].iloc[0]:
+                friction_rows = []
+                for _, row in labelled_df.iterrows():
+                    labels = row.get("labels", {})
+                    theme = str(labels.get("friction_theme", "unknown") or "unknown")
+                    friction_rows.append({"Source": row.get("source", "unknown"), "Friction theme": theme})
+                friction_frame = pd.DataFrame(friction_rows)
+                friction_frame = friction_frame[~friction_frame["Friction theme"].str.lower().isin(["unknown", "not_stated", "none", ""])]
+                if not friction_frame.empty:
+                    st.subheader("Friction themes by source (AI-labelled pilot only)")
+                    st.caption("Counts are labelled public records, not customer prevalence. This cross-source view is descriptive; sample sizes are too small and uneven for source-level comparisons or opportunity ranking.")
+                    cross = pd.crosstab(friction_frame["Friction theme"], friction_frame["Source"])
+                    st.dataframe(cross, use_container_width=True)
+        st.subheader("Coverage gaps that constrain the conclusion")
+        gaps = [
+            "The corpus is dominated by app-store reviews; app feedback is not proof of a completed home-service booking.",
+            "Reddit is a small manually curated search-index excerpt sample; the URL audit found access restrictions from the runner.",
+            "No meaningful coverage is currently published from complaint forums, Trustpilot, YouTube comments, broader social conversations or public shareholder/earnings materials.",
+            "Public sources over-represent people motivated to post. Satisfied customers who quietly do not return are not observable.",
+            "The corpus has no customer-level anchor booking, later completed booking, refund/redo exclusion or 90-day cohort denominator.",
+            "AI labels are a small convenience pilot; independent human labels and holdout scores are not yet available."
+        ]
+        for gap in gaps:
+            st.markdown(f"- {gap}")
+        st.warning("Product decision: use this dataset to generate interview hypotheses and identify questions to investigate—not to select a final root cause, quantify customer prevalence, or claim an effect on 90-day repeat booking.")
+        st.subheader("What would make the evidence decision-grade?")
+        st.markdown("- Broaden permitted source types and preserve source-level provenance; prioritise sources describing actual home-service journeys rather than adding app reviews alone.\n- Increase detailed labels with source-balanced sampling, then independently annotate a frozen development/holdout sample.\n- Triangulate public evidence with the required 5–6 qualifying customer interviews, including both returners and non-returners across categories.\n- Keep silent non-returners explicit as an unobserved population; only internal cohort data could measure their prevalence or the 90-day outcome.")
+    st.divider()
+
+with tabs[5]:
     st.subheader("Method, evidence quality and limitations")
     st.markdown("- Public Google Play and Apple App Store reviews are app feedback, not verified completed-service transactions.\n- Reddit items may include manually curated search-index excerpts; these are not a representative post/comment sample.\n- AI labels are exploratory until independently annotated and evaluated on a blind holdout.\n- Exact model quotes are checked against original collected text before publication.\n- Source URLs are useful for traceability, but a reachable listing does not prove every individual review remains visible.\n- City, household, referral and repeat fields are only populated when explicit; unknown is not imputed.\n- Public posts over-represent people motivated to post. Satisfied silent users are not observable.\n- Public review data cannot calculate the 90-day repeat-booking metric; that requires internal booking/cohort data.")
     st.subheader("Historical AI pilot runs")
