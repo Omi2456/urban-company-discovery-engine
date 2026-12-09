@@ -441,3 +441,54 @@ def export_public():
 
 if __name__ == "__main__":
     app()
+
+
+@app.command("export-review-dataset")
+def export_review_dataset():
+    """Publish a reviewable, privacy-filtered public-source evidence CSV.
+
+    Excerpts are capped at 25 words per source item. Raw full-text evidence
+    remains in the short-lived private workflow artifact, not the repository.
+    """
+    import re
+    conn = connect()
+    rows = conn.execute("""SELECT e.*,a.provider,a.model,a.prompt_version,a.labels_json,
+                                  a.error AS ai_error
+                           FROM evidence e LEFT JOIN ai_labels a ON a.evidence_id=e.id
+                           ORDER BY e.source,e.published_at,e.id""").fetchall()
+    conn.close()
+    EXPORT_DIR.mkdir(parents=True, exist_ok=True)
+    path = EXPORT_DIR / "review_evidence.csv"
+    fields = ["record_id","source","source_type","source_url","published_at",
+              "rating","language","excerpt","excerpt_word_count","app_version",
+              "thumbs_up","ai_provider","ai_model","ai_prompt_version","ai_labels_json",
+              "ai_status"]
+    with path.open("w",encoding="utf-8-sig",newline="") as handle:
+        writer = csv.DictWriter(handle,fieldnames=fields)
+        writer.writeheader()
+        for row in rows:
+            safe_text = redact_pii(row["text"] or "")
+            words = re.findall(r"\\S+", safe_text)
+            excerpt = " ".join(words[:25])
+            try:
+                metadata = json.loads(row["metadata_json"] or "{}")
+            except (TypeError,json.JSONDecodeError):
+                metadata = {}
+            labels = row["labels_json"] if row["labels_json"] and row["labels_json"] != "{}" and not row["ai_error"] else ""
+            writer.writerow({
+                "record_id":hashlib.sha256(row["id"].encode()).hexdigest()[:20],
+                "source":row["source"],"source_type":row["source_type"],
+                "source_url":row["source_url"],"published_at":row["published_at"],
+                "rating":row["rating"],"language":row["language"],
+                "excerpt":excerpt,"excerpt_word_count":len(words[:25]),
+                "app_version":metadata.get("app_version",""),
+                "thumbs_up":metadata.get("thumbs_up",""),
+                "ai_provider":row["provider"] if labels else "",
+                "ai_model":row["model"] if labels else "",
+                "ai_prompt_version":row["prompt_version"] if labels else "",
+                "ai_labels_json":labels,
+                "ai_status":"labelled" if labels else ("failed" if row["ai_error"] else "not_labelled"),
+            })
+    print({"public_rows":len(rows),"path":str(path),
+           "excerpt_limit_words":25,"raw_full_text_published":False,
+           "ai_labelled_rows":sum(bool(r["labels_json"] and r["labels_json"] != "{}" and not r["ai_error"]) for r in rows)})
