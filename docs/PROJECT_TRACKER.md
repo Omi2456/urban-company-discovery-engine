@@ -6,11 +6,11 @@
 
 | Workstream | Current state | Remaining action | Owner |
 |---|---|---|---|
-| Public corpus | 952 records: 812 Google Play, 124 Apple App Store, 16 curated Reddit; checksum and aggregate snapshot reconcile | Run the updated collection workflow and report actual yield | Engine / project owner |
+| Public corpus | 1,966 records: 1,533 Google Play, 417 Apple App Store, 16 curated Reddit; checksum and aggregate snapshot reconcile | No additional raw collection is needed before MVP hypothesis testing | Complete |
 | Source scope | Google Play and Apple reviews plus a small curated Reddit sample; optional Reddit API requires approved OAuth access | Keep platform coverage, methods and limitations visible | Complete |
-| AI labels | 46 detailed outputs; 44 pass quote/schema checks, 2 excluded (4.6% usable coverage) | Expand the bounded batch toward 100 valid labels if quota permits | Engine / project owner |
+| AI labels | 46 detailed outputs; 44 pass quote/schema checks, 2 excluded (2.2% usable coverage) | Expand the bounded batch toward 100 valid labels if quota permits | Engine / project owner |
 | Human evaluation | 0 independent labels; 0 holdout scores | Independently label a frozen development/holdout sample before any accuracy claim | Project owner |
-| Dashboard | Read-only Streamlit app; integrity checks and optional grounded chat; 35 tests pass | Merge the pull request, then deploy on Streamlit Community Cloud and test the live app | Project owner |
+| Dashboard | Read-only Streamlit app; integrity checks; 35 tests pass; live dataset refreshed | Deploy from `main` on Streamlit Community Cloud and test the live app | Project owner |
 | Benchmark | Direct comparison to Rohit's repo documented in `ROHIT_BENCHMARK_AND_UC_BUILD_PLAN.md` | Close validation gaps; do not claim equivalent scale/evaluation | Joint |
 | Data adequacy | Useful for app-friction hypotheses; insufficient for service-level or 90-day retention claims | Use interviews and authorized cohort data for the core business question | Project owner |
 

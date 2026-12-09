@@ -11,13 +11,17 @@ This folder contains the privacy-filtered, multi-source evidence snapshot used b
 
 ## Snapshot and limitations
 
-The checked snapshot contains 952 unique public records: 812 Google Play, 124 Apple App Store and 16 curated Reddit excerpts. The Reddit sample is small and not a complete automated corpus. Collection methods, date windows, languages and audiences differ by source, so source counts are not directly comparable.
+The latest published corpus contains 1,966 unique public records: 1,533 Google Play, 417 Apple App Store and 16 curated Reddit excerpts. The Reddit sample is small and not a complete automated corpus. Collection methods, date windows, languages and audiences differ by source, so source counts are not directly comparable.
 
-The manifest contains 46 AI outputs: 44 passed exact-quote validation and 2 failed. Passing the quote/schema checks does not mean the labels were checked by a person. There are no independent human labels or blind holdout scores yet.
+The manifest reports 46 AI outputs: 44 passed quote/schema checks and 2 failed. Passing deterministic checks does not mean a person validated a label. There are no independent human labels or blind holdout scores yet.
 
-`record_id` is a hash-derived source-record identifier, not a customer identifier. `source_url` supports traceability but does not prove continued availability of a particular item. Excerpts are capped at 25 words. Best-effort PII filtering is not perfect; report personal information that remains.
+`record_id` is a hash-derived source-record identifier, not a customer identifier. `source_url` supports traceability but does not prove continued availability of an item. Excerpts are capped at 25 words. Best-effort PII filtering is not perfect; report personal information that remains.
 
 Public posts are self-selected. They are not verified completed bookings, unique customers, or a customer panel, and cannot establish 90-day repeat booking. Missing city, household, acquisition or repeat fields must remain unknown.
+
+## Latest URL audit
+
+The latest GitHub Actions run checked 30 Google Play and 30 Apple links; all 60 were reachable. It checked 16 Reddit links; all were access-restricted. A 403 response is not proof that an item was deleted. A link check does not establish representativeness or the continued visibility of every review.
 
 ## Reproducibility
 

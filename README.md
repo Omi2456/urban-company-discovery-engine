@@ -4,7 +4,7 @@ An evidence-first discovery engine for Urban Company public app reviews and disc
 
 ## Honest project status
 
-This repository contains a running bounded collection and analysis pipeline. The latest verified corpus volume and AI pilot results are documented in `AI_EVIDENCE_LOG.md`. **No AI accuracy or human-agreement claim is made until independent annotations and a blind holdout evaluation are complete.** Synthetic examples are not evidence.
+This repository contains a running bounded collection and analysis pipeline. The latest verified corpus contains 1,966 public records across Google Play, Apple App Store and a small curated Reddit sample. See `AI_EVIDENCE_LOG.md` for current counts and limits. **No AI accuracy or human-agreement claim is made until independent annotations and a blind holdout evaluation are complete.** Synthetic examples are not evidence.
 
 ## Public AI Evidence Log
 
