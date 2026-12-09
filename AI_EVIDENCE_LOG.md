@@ -2,7 +2,7 @@
 
 **Last verified:** 9 December 2026
 **Scope:** Discovery engine and public research evidence; the MVP is a separate next phase.
-**Current snapshot:** 952 public records: 812 Google Play, 124 Apple App Store, and 16 curated Reddit excerpts. Of 46 AI outputs, 44 pass quote/schema checks and 2 are excluded. Human annotation and blind-holdout evaluation have not been completed, so no accuracy or human-agreement claim is made.
+**Current snapshot:** 1,966 public records: 1,533 Google Play, 417 Apple App Store, and 16 curated Reddit excerpts. Of 46 AI outputs, 44 pass quote/schema checks and 2 are excluded. Human annotation and blind-holdout evaluation have not been completed, so no accuracy or human-agreement claim is made.
 
 This log follows the supplied reference's evidence-led reporting style: checks, outcomes, limitations and incomplete work are kept visible. Rohit's project metrics are not transferred to Urban Company.
 
@@ -10,15 +10,15 @@ This log follows the supplied reference's evidence-led reporting style: checks, 
 
 The engine collects bounded public app reviews and discussion excerpts, normalises and deduplicates records, applies two-pass AI screening/extraction, validates structured labels and exact quotes, and publishes a privacy-filtered evidence browser with precomputed research views.
 
-The current data is sufficient to deploy and explore. It is not sufficient to validate model quality, establish representative customer prevalence, or explain 90-day repeat booking. The Reddit slice is especially small. Public source records are not customers or verified bookings.
+The current data is sufficient to deploy and begin MVP hypothesis testing. It is not sufficient to validate model quality, establish representative customer prevalence, or explain 90-day repeat booking. The Reddit slice is especially small. Public source records are not customers or verified bookings.
 
 ## Checks and status
 
 | Check | Current evidence | Status |
 |---|---|---|
-| Dataset integrity | CSV, source counts, excerpt limits, manifest checksum and aggregate snapshot | Pass: 952 unique rows; all URLs use HTTPS; all excerpts are within 25 words; aggregate and manifest match |
-| Source coverage | 812 Play, 124 Apple, 16 curated Reddit; date/language/rating coverage shown in snapshot | Mixed-source sample; coverage differs by platform |
-| URL audit | Previous runner sample: 10/10 Play and 10/10 Apple reachable; 10/10 Reddit access-restricted | Re-run after expanded collection; 403 means restricted, not necessarily deleted |
+| Dataset integrity | CSV, source counts, excerpt limits, manifest checksum and aggregate snapshot | Pass: 1,966 unique rows; all URLs use HTTPS; all excerpts are within 25 words; aggregate and manifest match |
+| Source coverage | 1,533 Play, 417 Apple, 16 curated Reddit; date/language/rating coverage shown in snapshot | Mixed-source sample; coverage differs by platform |
+| URL audit | Latest runner sample: 30/30 Play and 30/30 Apple reachable; 16/16 Reddit access-restricted | Checked 76 URLs; 403 means restricted, not necessarily deleted |
 | AI screening/extraction | Versioned relevance pass and detailed extraction; source/language-balanced selection | 46 detailed outputs in snapshot; outputs remain hypotheses |
 | Exact quotes and schema | Exact substring and field checks; invalid outputs excluded from findings | 44 valid, 2 excluded; 44/46 exact quote checks |
 | Independent human labels | None recorded | Pending real annotation |

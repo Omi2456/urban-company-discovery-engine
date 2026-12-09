@@ -8,7 +8,7 @@
 
 | Standard | Rohit's reference | Urban Company engine | Gap |
 |---|---|---|---|
-| Collection breadth | 312,157 collected SIP-related posts across app stores, Reddit, YouTube and TradingQ&A; 3,003 detailed labels | 952 current published records: 812 Google Play, 124 Apple App Store, 16 curated Reddit; 44 quote-valid AI labels | Same multi-source idea, far smaller evidence volume. Reddit is a very small sample; the current automated workflow adds Play and available Apple reviews. |
+| Collection breadth | 312,157 collected SIP-related posts across app stores, Reddit, YouTube and TradingQ&A; 3,003 detailed labels | 1,966 current records: 1,533 Google Play, 417 Apple App Store, 16 curated Reddit; 44 quote-valid AI labels | Same multi-source idea, far smaller evidence volume. Reddit is a very small sample; Play and Apple coverage expanded in the latest automated run. |
 | Staged classification | Keyword filter, AI relevance/first-time pass, detailed extraction and code rules | Relevance screen, detailed extraction, source-balanced batch selection, schema and quote checks | Pattern is similar; UC labels remain exploratory. |
 | Counted research findings | Nine brief questions with explicit bases, numerators and denominators; journey and opportunity views | Research-question, journey/friction, source coverage, evidence browser and retrieval chat use precomputed, integrity-checked data | Core reporting pattern is present; small labelled sample limits confident ranking. |
 | Evidence and chat guardrails | Exact quotes, supported n-of-N claims, vague-claim controls and pre-call investment refusal | Exact quote/schema gate; chat retrieves published evidence and has a no-key retrieval fallback | Partial parity. Expand adversarial chat checks before treating it as an evaluated analyst. |
@@ -19,9 +19,9 @@ Reference counts describe its SIP project; they are not acceptance thresholds or
 
 ## Data adequacy and next steps
 
-The 952-row multi-source snapshot is enough to deploy the evidence browser and prepare exploratory interview hypotheses. The 44 quote-valid AI labels are about 4.6% of the corpus and have not been checked by an independent annotator. The 16 Reddit records are too few to establish source triangulation. App-store reviews and public discussions are self-selected and do not verify bookings.
+The latest 1,966-row multi-source snapshot is enough to deploy the evidence browser and prepare exploratory interview hypotheses. The 44 quote-valid AI labels are about 2.2% of the corpus and have not been checked by an independent annotator. The 16 Reddit records are too few to establish source triangulation. App-store reviews and public discussions are self-selected and do not verify bookings.
 
-The collection workflow requests up to 2,500 unique Google Play records across newest/relevant English and newest Hindi, adds available Apple RSS pages, and retains the curated Reddit sample. Actual yield depends on pagination, duplicates, feed availability, and authorized API access. Reddit OAuth collection only runs if an already-approved app is configured; there is no bypass.
+The latest collection run yielded 1,533 Google Play records, 417 Apple RSS reviews and 16 curated Reddit excerpts. The workflow requested up to 2,500 Play records across newest/relevant English and newest Hindi. Actual yield depends on pagination, duplicates, feed availability, and authorized API access. Reddit OAuth collection only runs if an already-approved app is configured; there is no bypass.
 
 For stronger model evaluation, work toward 100 valid detailed labels, then independently annotate a frozen sample of about 40, split into development and blind holdout where the pool permits. These are practical targets, not guarantees. Report per-field scores, disagreements, quote failures and actual sample sizes. If the model quota or source yield is lower, report what was achieved rather than implying the target was met.
 
