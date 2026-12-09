@@ -72,11 +72,23 @@ Urban Company adaptation: deterministic workflow for structured home-service pla
 6. Use primary interviews to test the candidate mechanisms and discover what public posts cannot reveal, especially silent satisfied customers and actual 90-day return behaviour.
 7. Only after a problem is supported by triangulated evidence, build the AI-native MVP and run target-user task tests.
 
-## Current known limitations (8 Dec 2026)
+## Current verified status (9 December 2026)
 
-- Latest verified collection run (8 Dec 2026, run 48057038720): 7,266 inserted records — 6,833 Google Play, 417 Apple App Store and 16 manually curated Reddit search-index excerpts. Google Play fetched 10,213 records (6,740 English + 93 Hindi inserted); Apple feed returned 500 entries, 417 inserted. Reddit's automated OAuth collector remains inactive because no approved credentials are configured; 16 short public search-index excerpts are imported as a clearly marked manual convenience sample.
-- Google Play pagination and Apple RSS collection are working. Reddit OAuth collection code is implemented but requires an already-approved Data API app and refresh token; unauthenticated collection is deliberately disabled. No Reddit comments or posts are currently in the verified corpus.
-- The current classifier code is two-pass and source/language stratified. Live classification has not yet succeeded: the previous 20-record GPT-OSS-20B pilot had 0 successful labels because the organisation had used 199,337 of its 200,000 daily tokens. The latest collection run skipped AI by design.
-- A public review is not a unique customer or booking. No public corpus result can calculate the brief's 90-day repeat-booking metric.
-- No human golden-set annotations, primary interviews, or MVP user tests are claimed complete until the corresponding records exist.
-- The public dashboard data snapshot is published and aggregate-only. The Streamlit app code exists, but deployment is not yet verified.
+The earlier 7,266-record snapshot described below has been superseded. The latest published inspectable dataset is 1,037 rows: 811 Google Play, 210 Apple App Store and 16 manually curated Reddit search-index excerpts. The CSV, manifest and aggregate snapshot agree; all 1,037 record IDs are unique and excerpts are capped at 25 words.
+
+AI batch #48 completed successfully after a Groq output-token-budget fix:
+- 30 records screened; 22 candidates received detailed labels.
+- 22/22 detailed outputs passed schema validation.
+- 22/22 evidence quotes passed exact-substring checks.
+- 0 failed requests in that batch.
+- The model is Groq `qwen/qwen3.8-27b`, with a 250-token screening cap and 900-token detailed extraction cap.
+- A second bounded batch is being run to increase the labelled sample toward 40.
+
+Human annotation remains the principal open validation gate. The current first successful batch can support at most 22 AI-vs-human candidate labels; the next run should expand the pool and regenerate the source-balanced development/holdout artifact. No agreement, precision, recall or F1 score is claimed before independent human annotations are imported.
+
+The published URL audit sampled 30 links: Google Play 10/10 and Apple App Store 10/10 reachable; Reddit 10/10 access-restricted from the runner. Reddit remains a 16-record manually curated public search-index sample because OAuth collection requires approved Data API credentials.
+
+The Streamlit dashboard code is present, includes integrity gates, evidence browsing, grounded retrieval and an AI evidence-log link. Deployment to Streamlit Community Cloud and a live evaluator smoke test are not yet verified.
+
+The survey responses and five interview summaries mentioned by the project owner have not yet been added to the repository. They must be inspected and triangulated before finalising the problem definition or selecting the MVP opportunity.
+
