@@ -20,7 +20,7 @@ The primary automated source is public Google Play app reviews for Urban Company
 
 The collection is an observational public-discussion corpus, not a customer panel, booking dataset or measure of Urban Company's 90-day repeat-booking rate. Reviews over-represent people motivated to post. App-store review text cannot establish the reviewer's household, city, booking history, whether they rebooked within 90 days, or whether a service was completed unless the author explicitly says so.
 
-The pipeline stores raw collection artifacts privately for a short retention period. The public repository contains short excerpts and metadata to make the evidence inspectable while limiting unnecessary republication of full user-generated text. Best-effort PII filtering is not perfect; please report any personal information that remains.
+The collector's full raw text and SQLite database remain only in the ephemeral GitHub Actions runner workspace and are not uploaded as artifacts or committed. The public repository contains short excerpts and metadata to make the evidence inspectable while limiting unnecessary republication of full user-generated text. Best-effort PII filtering is not perfect; please report any personal information that remains.
 
 ## Reproducibility
 Collection code: `uc_discovery/collectors/`
