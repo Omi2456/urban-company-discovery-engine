@@ -439,9 +439,6 @@ def export_public():
 
 
 
-if __name__ == "__main__":
-    app()
-
 
 @app.command("export-review-dataset")
 def export_review_dataset():
@@ -492,3 +489,7 @@ def export_review_dataset():
     print({"public_rows":len(rows),"path":str(path),
            "excerpt_limit_words":25,"raw_full_text_published":False,
            "ai_labelled_rows":sum(bool(r["labels_json"] and r["labels_json"] != "{}" and not r["ai_error"]) for r in rows)})
+
+
+if __name__ == "__main__":
+    app()
