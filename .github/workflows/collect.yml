@@ -1,4 +1,4 @@
-name: Collect public evidence # reproducible multi-source pipeline v5.9
+name: Collect public evidence # reproducible multi-source pipeline v6.0
 # AI classification is deliberately opt-in; a commit message containing [run-ai] enables one bounded source-balanced batch.
 # Detailed extraction uses a 900-token output cap to fit the configured Groq on-demand limit.
 on:
