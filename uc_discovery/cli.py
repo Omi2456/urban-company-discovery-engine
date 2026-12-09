@@ -241,8 +241,7 @@ def export_ai_cache(path: Path = typer.Option(Path("public_data/ai_label_cache.j
         cache["attempts"].append({
             "annotation_id":hashlib.sha256(row["evidence_id"].encode()).hexdigest()[:20],
             "pass_name":row["pass_name"],"provider":row["provider"],"model":row["model"],
-            "prompt_version":row["prompt_version"],"raw_output":row["raw_output"],
-            "normalized_output":row["normalized_output"],"error":row["error"],
+            "prompt_version":row["prompt_version"],"normalized_output":row["normalized_output"],"error":row["error"],
             "created_at":row["created_at"],
         })
     conn.close()
@@ -521,7 +520,18 @@ def export_review_dataset():
                 metadata = json.loads(row["metadata_json"] or "{}")
             except (TypeError,json.JSONDecodeError):
                 metadata = {}
-            labels = row["labels_json"] if row["labels_json"] and row["labels_json"] != "{}" and not row["ai_error"] else ""
+            labels = ""
+            if row["labels_json"] and row["labels_json"] != "{}" and not row["ai_error"]:
+                try:
+                    parsed_labels = json.loads(row["labels_json"])
+                    # Keep raw model responses in the runner-side attempt log only.
+                    parsed_labels.pop("__raw_model_output", None)
+                    screening = parsed_labels.get("screening")
+                    if isinstance(screening, dict):
+                        screening.pop("__raw_model_output", None)
+                    labels = json.dumps(parsed_labels, ensure_ascii=False)
+                except (TypeError, json.JSONDecodeError):
+                    labels = ""
             writer.writerow({
                 "record_id":hashlib.sha256(row["id"].encode()).hexdigest()[:20],
                 "source":row["source"],"source_type":row["source_type"],
