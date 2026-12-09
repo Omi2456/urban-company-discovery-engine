@@ -1,37 +1,37 @@
 {
-  "generated_at": "2026-12-09T08:04:11.937121+00:00",
+  "generated_at": "2026-12-09T08:17:31.022195+00:00",
   "corpus": {
     "records": 1037,
     "by_source": {
-      "apple_app_store": 209,
-      "google_play": 812,
+      "apple_app_store": 210,
+      "google_play": 811,
       "reddit": 16
     },
     "source_coverage": [
       {
         "source": "apple_app_store",
-        "records": 209,
-        "first_published": "2026-10-23T05:30:00-07:00",
+        "records": 210,
+        "first_published": "2026-10-29T22:57:10-07:00",
         "last_published": "2026-12-07T05:09:18-07:00",
-        "records_with_rating": 209,
+        "records_with_rating": 210,
         "source_types": {
-          "app_review": 209
+          "app_review": 210
         },
         "languages": {
-          "unknown": 209
+          "unknown": 210
         }
       },
       {
         "source": "google_play",
-        "records": 812,
+        "records": 811,
         "first_published": "2017-08-26T10:01:12",
         "last_published": "2026-12-08T07:58:28",
-        "records_with_rating": 812,
+        "records_with_rating": 811,
         "source_types": {
-          "app_review": 812
+          "app_review": 811
         },
         "languages": {
-          "en": 726,
+          "en": 725,
           "hi": 86
         }
       },
@@ -93,56 +93,145 @@
         "checked": 0,
         "valid": 0
       }
+    },
+    {
+      "run_id": "48258055697",
+      "generated_at": "2026-12-09T08:17:31.022010+00:00",
+      "model": "",
+      "screened": 30,
+      "candidates": 22,
+      "screening_failures": 0,
+      "detailed_labels": 22,
+      "schema_issue_records": 0,
+      "exact_quote_checks": {
+        "checked": 22,
+        "valid": 22
+      }
     }
   ],
   "ai_attempt_history": {
-    "total_attempts": 2,
-    "failed_attempts": 1,
+    "total_attempts": 52,
+    "failed_attempts": 0,
     "by_pass": {
       "detailed": {
-        "attempts": 1,
-        "failures": 1
+        "attempts": 22,
+        "failures": 0
       },
       "screen": {
-        "attempts": 1,
+        "attempts": 30,
         "failures": 0
       }
     }
   },
   "ai_pilot": {
     "screening": {
-      "successfully_screened": 1,
-      "candidate_records": 1,
+      "successfully_screened": 30,
+      "candidate_records": 22,
       "failed": 0,
       "prompt_version": "uc-screen-v1",
       "by_source_language": {
         "apple_app_store|unknown": {
-          "screened": 1,
-          "candidates": 1,
+          "screened": 8,
+          "candidates": 7,
+          "failed": 0
+        },
+        "google_play|en": {
+          "screened": 8,
+          "candidates": 4,
+          "failed": 0
+        },
+        "google_play|hi": {
+          "screened": 7,
+          "candidates": 5,
+          "failed": 0
+        },
+        "reddit|en": {
+          "screened": 7,
+          "candidates": 6,
           "failed": 0
         }
       }
     },
-    "successfully_labelled": 0,
-    "labelled_by_source_language": {},
+    "successfully_labelled": 22,
+    "labelled_by_source_language": {
+      "apple_app_store|unknown": 7,
+      "google_play|en": 4,
+      "google_play|hi": 5,
+      "reddit|en": 6
+    },
     "records_with_schema_issues": 0,
-    "prompt_version": "uc-discovery-v5-two-pass",
+    "prompt_version": "uc-discovery-v6-token-capped",
     "counts": {
-      "category": {},
-      "journey_stage": {},
-      "friction_theme": {},
-      "brand_context": {},
-      "first_hand": {},
-      "relevance": {},
-      "repeat_evidence": {},
-      "planned_reactive_or_avoided": {},
-      "recommendation_source": {},
-      "household_context": {},
-      "acquisition_channel": {}
+      "category": {
+        "cleaning": 6,
+        "unknown": 5,
+        "other": 5,
+        "AC repair and servicing": 2,
+        "beauty and grooming": 1,
+        "plumbing": 1,
+        "painting": 1,
+        "appliance repair": 1
+      },
+      "journey_stage": {
+        "post_service": 4,
+        "issue_resolution": 4,
+        "service_delivery": 4,
+        "booking_decision": 3,
+        "payment": 2,
+        "need_recognition": 2,
+        "unknown": 2,
+        "provider_comparison": 1
+      },
+      "friction_theme": {
+        "reliability_and_punctuality": 4,
+        "unknown": 4,
+        "price_transparency": 3,
+        "customer_support_and_recovery": 3,
+        "convenience_and_effort": 2,
+        "professional_quality": 2,
+        "scope_and_expectation_mismatch": 1,
+        "household_planning": 1,
+        "trust_and_safety": 1,
+        "platform_usability": 1
+      },
+      "brand_context": {
+        "unclear": 11,
+        "urban_company": 5,
+        "general_market": 3,
+        "competitor": 3
+      },
+      "first_hand": {
+        "yes": 16,
+        "unclear": 4,
+        "no": 2
+      },
+      "relevance": {
+        "relevant": 20,
+        "irrelevant": 2
+      },
+      "repeat_evidence": {
+        "none": 21,
+        "explicit_non_repeat": 1
+      },
+      "planned_reactive_or_avoided": {
+        "unknown": 12,
+        "planned": 8,
+        "reactive": 2
+      },
+      "recommendation_source": {
+        "unknown": 22
+      },
+      "household_context": {
+        "unknown": 22
+      },
+      "acquisition_channel": {
+        "unknown": 21,
+        "direct_brand": 1
+      }
     },
     "exact_quote_checks": {
-      "checked": 0,
-      "valid": 0
+      "checked": 22,
+      "valid": 22
     }
   },
   "human_annotation": {
