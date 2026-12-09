@@ -63,7 +63,7 @@ The engine must keep the following units separate:
 
 The earlier historical aggregate was reported as 6,833 Google Play + 417 Apple App Store + 16 Reddit = 7,266. An inspected retained Actions artifact contains 6,833 row-level Google Play records, but no Apple or Reddit rows. In that artifact, all 6,833 rows had category, city, first-hand status and relevance unreviewed/unknown, and no successful AI labels. It does not recover the full 7,266 multi-source snapshot.
 
-The historical Play-only artifact may be useful as a collection backup or for a separate exploratory archive after privacy filtering and deduplication. It should not be merged blindly into the current public corpus or represented as validated evidence.
+The historical Play-only artifact may be useful as a collection backup or for a separate exploratory archive after privacy filtering and deduplication. It should not be merged blindly into the current public corpus or represented as validated evidence. Its rating mix was also polarised: 3,288 one-star and 2,537 five-star reviews (85.2% combined), with 6,740 English and 93 Hindi records. This reinforces that the historical volume is not a balanced sample of all customers.
 
 ## 6. What would improve decision quality
 
