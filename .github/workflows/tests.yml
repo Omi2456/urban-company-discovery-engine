@@ -12,3 +12,8 @@ jobs:
           python-version: "3.11"
       - run: pip install -e ".[dev]"
       - run: pytest
+      - name: Verify CLI command registration and dashboard syntax
+        run: |
+          python -m uc_discovery.cli --help
+          python -m uc_discovery.cli export-review-dataset --help
+          python -m py_compile public_dashboard.py uc_discovery/cli.py uc_discovery/ai.py
