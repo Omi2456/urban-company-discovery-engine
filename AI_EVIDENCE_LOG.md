@@ -44,6 +44,8 @@ The dataset has 870 unique record IDs. Each published excerpt is capped at 25 wo
 
 The previous 7,266 figure belonged to a historical aggregate-only snapshot and is not the current inspectable row-level dataset. It must not be quoted as the current corpus size.
 
+A later inspection of retained GitHub Actions artifacts recovered one historical row-level export containing 6,833 Google Play records. That artifact is Play-only: all 6,833 rows had category, city, first-hand status and relevance unreviewed/unknown, and none had successful AI labels in that artifact. It does not recover the complete 7,266 multi-source snapshot (the 417 Apple and 16 Reddit rows were not present in the inspected artifact). The historical artifact is therefore a recoverable collection backup, not a validated research dataset or a replacement for the current 870-row multi-source publication.
+
 **Unit of analysis:** one public source record. It is not a unique customer, household, booking, completed service or repeat-booking event. App-store reviews may describe the app rather than an actual home-service visit.
 
 ## 2. Collection and source quality
