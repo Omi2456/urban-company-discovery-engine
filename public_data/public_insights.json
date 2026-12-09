@@ -1,38 +1,38 @@
 {
-  "generated_at": "2026-12-09T11:06:08.542803+00:00",
+  "generated_at": "2026-12-09T11:09:10.627187+00:00",
   "corpus": {
-    "records": 952,
+    "records": 1966,
     "by_source": {
-      "apple_app_store": 124,
-      "google_play": 812,
+      "apple_app_store": 417,
+      "google_play": 1533,
       "reddit": 16
     },
     "source_coverage": [
       {
         "source": "apple_app_store",
-        "records": 124,
-        "first_published": "2026-10-23T05:30:00-07:00",
-        "last_published": "2026-11-19T22:45:02-07:00",
-        "records_with_rating": 124,
+        "records": 417,
+        "first_published": "2026-10-23T09:35:39-07:00",
+        "last_published": "2026-12-07T23:17:44-07:00",
+        "records_with_rating": 417,
         "source_types": {
-          "app_review": 124
+          "app_review": 417
         },
         "languages": {
-          "unknown": 124
+          "unknown": 417
         }
       },
       {
         "source": "google_play",
-        "records": 812,
-        "first_published": "2017-08-26T10:01:12",
-        "last_published": "2026-12-08T09:20:35",
-        "records_with_rating": 812,
+        "records": 1533,
+        "first_published": "2016-02-22T10:39:37",
+        "last_published": "2026-12-08T10:53:13",
+        "records_with_rating": 1533,
         "source_types": {
-          "app_review": 812
+          "app_review": 1533
         },
         "languages": {
-          "hi": 86,
-          "en": 726
+          "hi": 93,
+          "en": 1440
         }
       },
       {
@@ -135,10 +135,26 @@
         "checked": 46,
         "valid": 45
       }
+    },
+    {
+      "run_id": "48288276781",
+      "generated_at": "2026-12-09T11:09:10.517786+00:00",
+      "model": "",
+      "screened": 83,
+      "candidates": 46,
+      "screening_failures": 0,
+      "detailed_labels": 46,
+      "usable_detailed_labels": 44,
+      "excluded_detailed_labels": 2,
+      "schema_issue_records": 1,
+      "exact_quote_checks": {
+        "checked": 46,
+        "valid": 44
+      }
     }
   ],
   "ai_attempt_history": {
-    "total_attempts": 130,
+    "total_attempts": 129,
     "failed_attempts": 0,
     "by_pass": {
       "detailed": {
@@ -146,14 +162,14 @@
         "failures": 0
       },
       "screen": {
-        "attempts": 84,
+        "attempts": 83,
         "failures": 0
       }
     }
   },
   "ai_pilot": {
     "screening": {
-      "successfully_screened": 84,
+      "successfully_screened": 83,
       "candidate_records": 46,
       "failed": 0,
       "prompt_version": "uc-screen-v1",
@@ -174,13 +190,15 @@
           "failed": 0
         },
         "apple_app_store|unknown": {
-          "screened": 13,
+          "screened": 12,
           "candidates": 8,
           "failed": 0
         }
       }
     },
     "successfully_labelled": 44,
+    "detailed_outputs_returned": 46,
+    "excluded_from_analysis": 2,
     "labelled_by_source_language": {
       "apple_app_store|unknown": 7,
       "google_play|en": 14,
@@ -266,9 +284,7 @@
       "checked": 46,
       "valid": 44
     },
-    "analysis_usable_records": 44,
-    "detailed_outputs_returned": 46,
-    "excluded_from_analysis": 2
+    "analysis_usable_records": 44
   },
   "human_annotation": {
     "labelled_records": 0,
@@ -433,20 +449,20 @@
     }
   },
   "source_url_audit": {
-    "sampled_records": 30,
+    "sampled_records": 76,
     "counts": {
-      "reachable": 20,
-      "access_restricted": 10
+      "reachable": 60,
+      "access_restricted": 16
     },
     "by_source": {
       "apple_app_store": {
-        "reachable": 10
+        "reachable": 30
       },
       "google_play": {
-        "reachable": 10
+        "reachable": 30
       },
       "reddit": {
-        "access_restricted": 10
+        "access_restricted": 16
       }
     }
   },
