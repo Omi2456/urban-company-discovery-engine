@@ -1,105 +1,96 @@
 # Urban Company AI Evidence Log
 
-**Last verified:** 8 December 2026  
-**Integrity status:** Google Play, Apple App Store and a small manual Reddit search-index excerpt sample are included. One small two-pass AI pilot succeeded; a later larger pilot was blocked by HTTP 429. No human labels or accuracy claims are made.
+**Last verified:** 9 December 2026  
+**Current integrity status:** The published evidence CSV, aggregate snapshot and manifest agree. The latest source-balanced AI run hit a provider output-token limit during detailed extraction. The code has been corrected with a token cap; a fresh run is still required. No human labels or accuracy claims are made.
 
-## 1. Corpus provenance
+## 1. Current published corpus
 
-Latest completed collection workflow: [GitHub Actions run 48062109346](https://github.com/Omi2456/urban-company-discovery-engine/actions/runs/48062109346)  
-Commit: `f4025ab807d3a4bb38181c5f1ccaeb0e994289f1`
+Latest successful collection and publication workflow: [GitHub Actions run 48257215891](https://github.com/Omi2456/urban-company-discovery-engine/actions/runs/48257215891)
 
-| Source | Raw records fetched/attempted | Inserted after deduplication | Excluded | Publication date range | Languages |
-|---|---:|---:|---:|---|---|
-| Google Play India | 10,213 | 6,833 | 3,380 | 2016-02-22 to 2026-12-07 | 6,740 English; 93 Hindi |
-| Apple App Store India RSS | 500 feed entries | 417 | 83 | 2026-10-22 to 2026-12-06 | Feed language not reliably detected |
-| Reddit public search-index seed | 16 manually curated excerpts | 16 | 0 | 2024-04-02 to 2026-12-08 | English |
-| **Total inserted** | **10,729** | **7,266** | **3,463** | — | — |
+| Source | Published records | Notes |
+|---|---:|---|
+| Google Play India | 812 | 726 English; 86 Hindi |
+| Apple App Store India | 209 | Limited RSS review window |
+| Reddit | 16 | Manually curated public search-index excerpts |
+| **Total** | **1,037** | Fresh bounded snapshot |
 
-Counts are public source records, not unique people, customers, households, bookings or repeat events. Google Play and Apple reviews are app feedback, not verified completed home-service transactions. The Apple feed is a limited recent-review window and is not a complete historical archive.
+The previous 7,266-record figure came from an older aggregate-only snapshot. The new workflow performs a fresh bounded collection and publishes the corresponding row-level CSV. The current inspectable dataset is 1,037 records; it should not be described as 7,266.
 
-### Reddit collection method and limitation
+The CSV has 1,037 unique pseudonymous record IDs, a 25-word excerpt cap and a SHA-256 manifest. The collection workflow validated CSV row counts and source counts against the aggregate snapshot before publication. The public repository contains excerpts and source links, not the raw full-text corpus or usernames.
 
-Reddit's public RSS returned HTTP 404 and public Reddit pages returned HTTP 403 to the GitHub runner. Reddit discontinued public RSS in November 2026; the automated collector therefore uses OAuth only when an already-approved Data API app is available. No approved credentials are configured.
-
-To include a transparent third-source signal without bypassing access controls, 16 short, source-linked excerpts were manually curated from public search-indexed Reddit threads. Each excerpt is at most 25 words, is marked `manual_public_search_excerpt`, and is not a full post or a representative sample. The 10 Reddit URLs in the deterministic URL audit returned HTTP 403 from the GitHub runner; this indicates automated access restriction, not necessarily a broken URL. New public Data API access requests closed on 31 October 2026; see [Reddit's developer registration guidance](https://developers.reddit.com/app-registration) and [Data API documentation](https://www.reddit.com/dev/api/).
+Counts are public source records, not unique customers, households, bookings or repeat events. Google Play and Apple reviews are app feedback, not verified completed home-service transactions.
 
 ## 2. Collection and URL quality
 
-- Latest workflow run: `48062109346`
+- Latest collection run: `48257215891`
 - URL audit sample: 30 records (10 Google Play, 10 Apple App Store, 10 Reddit)
 - Google Play and Apple: 20/20 reachable
-- Reddit: 10/10 returned HTTP 403 to the GitHub runner (access restricted, not classified as broken links)
-- Sampling method: deterministic sample per source, not random or representative
-- Caveat: URL reachability does not establish authorship, uniqueness, or continued visibility of the content
+- Reddit: 10/10 access-restricted (HTTP 403 to the GitHub runner)
+- Reddit corpus: 16 manually curated public search-index excerpts, not a full automated post/comment corpus
+- Sampling is bounded and deterministic, not random or representative
+
+A Reddit HTTP 403 indicates automated access restriction, not necessarily a broken source URL. Automated Reddit collection remains disabled unless already-approved OAuth Data API credentials are configured.
 
 ## 3. AI classification
 
-### Latest implementation
+### Architecture
 
 - Provider: Groq-compatible OpenAI API
-- Workflow default model: `qwen/qwen3.8-27b`
-- Pass 1 prompt: `uc-screen-v1` — relevance, first-hand status, brand context and candidate screening
-- Pass 2 prompt: `uc-discovery-v5-two-pass` — detailed journey, need, category, expectation, outcome, friction, workaround and explicit repeat evidence
-- Deterministic checks: controlled enums, exact input-substring quote validation (maximum 25 words), unknown-preserving rules
-- Architecture: two-pass screening and detailed extraction are implemented and automated unit tests pass
-- Persistence: successful pass-1 and pass-2 labels are stored in a pseudonymous cache keyed by hashed annotation IDs; no raw text or URLs are stored in the cache
+- Model: `qwen/qwen3.8-27b`
+- Pass 1: relevance, first-hand status, brand context and candidate screening
+- Pass 2: structured extraction of category, journey stage, need/trigger, friction, expectations, outcomes, workarounds, decision factors and explicit repeat evidence
+- Deterministic validation: controlled enums, unknown-preserving rules, exact input-substring quote validation, and prompt/model version tracking
+- Cache: pseudonymous IDs and structured labels only; no raw review text or source URLs in the AI cache
 
-### Live AI results
+### Latest run result
 
-- Successful 10-record two-pass pilot: workflow run `48058790106`, using `qwen/qwen3.8-27b`.
-- Pass 1 screened: 10; candidates: 1.
-- Pass 2 detailed labels: 1; failed requests: 0.
-- Schema issue records: 0; exact evidence quotes: 1 checked, 1 valid.
-- The one detailed label was in `google_play|en`; it was exploratory and not human-validated.
-- Subsequent 40-record pilot: workflow run `48060758151`; 40 records selected, first screening request returned HTTP 429, 0 records screened, 0 detailed labels, 1 failed request and 39 not attempted. This is an API rate-limit/quota failure, not a classification error.
-- Earlier GPT-OSS-20B pilot: 20 failed attempts due to HTTP 429; reported daily token usage at that time was 199,337 / 200,000.
-- The first successful Qwen pilot occurred before the persistent pseudonymous cache was added, so its row-level labels were not retained; only its aggregate result is documented here.
+Run `48257215891` selected 30 source-balanced records:
 
-The successful 10-record pilot proves the two-pass path can run, but one detailed label is far too small for conclusions or model-accuracy claims. The later 40-record attempt was blocked by HTTP 429. Human holdout evaluation remains pending.
+| Measure | Result |
+|---|---:|
+| Selected | 30 |
+| Pass 1 attempted | 1 |
+| Pass 1 screened successfully | 1 |
+| Pass 1 candidates | 1 |
+| Pass 2 detailed labels | 0 |
+| Failed requests | 1 |
+| Not attempted after rate limit | 29 |
 
-## 4. Human-labelled golden set
+The screening call succeeded. The detailed extraction call was rejected by Groq with HTTP 429 because the request expected 1,348 output tokens, exceeding the account's 1,000 output-tokens-per-minute request limit. This is an operational token-budget failure, not a classification disagreement. The failed attempt is preserved in the pseudonymous cache.
 
-- Candidate sample generated in the latest run: 40 records
-- Source split: 14 Apple App Store; 13 Google Play; 13 Reddit manual excerpts
-- Development candidates: 20
-- Blind holdout candidates: 20
+### Code correction
+
+The detailed extraction request now sets `max_tokens=900`, and the prompt asks for concise free-text fields. The prompt version is `uc-discovery-v6-token-capped`. An automated test checks that the output-token cap is sent. The code/test change passed CI.
+
+A new source-balanced AI run must still confirm that detailed extraction succeeds under the 900-token cap. Until that run succeeds, current published detailed AI labels remain zero. Do not treat a screening-only label as a completed detailed classification.
+
+## 4. Human-labelled golden set and holdout
+
 - Independently human-labelled records: 0
-- Human annotators: pending
-- Artifact: `uc-golden-annotation-sample` from run `48062109346`; best-effort PII redaction, pseudonymous IDs, no source URLs or author metadata
+- Holdout matches: 0
+- Agreement, macro precision, macro recall and macro F1: not available
+- The latest annotation artifact was generated when the AI-labelled pool was empty. It is a general evidence sample, not a valid AI-vs-human holdout. Do not use it to claim model accuracy.
+- After a successful AI run, regenerate the blind annotation artifact from successfully AI-labelled records. Preserve its development/holdout split and annotate without viewing AI predictions.
 
-The candidate sample is a deterministic, source-balanced convenience sample, not a statistically representative sample. Human labels must be completed without viewing AI predictions. If only one annotator is available, report single-annotator labels and do not claim inter-annotator agreement.
+Human annotation is a manual task. If only one annotator is available, report single-annotator labels; do not claim inter-annotator agreement. A small holdout is a diagnostic, not a population accuracy estimate.
 
-## 5. Holdout evaluation
+## 5. Evaluation rules
 
-No human labels have been imported. Therefore, agreement, macro precision, macro recall, macro F1 and confusion matrices are **not yet available**. No AI accuracy claim is made.
+- Keep development and holdout records separate.
+- Never tune prompts or taxonomies using holdout labels.
+- Report per-field sample sizes and unknown exclusions.
+- Use agreement, precision, recall, macro F1 and confusion matrices for categorical fields where sample sizes permit.
+- Review free-text and multi-label fields qualitatively; do not force exact-match F1 on them.
+- Preserve counterexamples, failed requests, quote failures and disagreements.
 
-| Field | Human-labelled n | Agreement | Macro F1 |
-|---|---:|---:|---:|
-| Relevance | 0 | Not available | Not available |
-| First-hand status | 0 | Not available | Not available |
-| Brand context | 0 | Not available | Not available |
-| Service category | 0 | Not available | Not available |
-| Journey stage | 0 | Not available | Not available |
-| Friction theme | 0 | Not available | Not available |
-| Repeat evidence | 0 | Not available | Not available |
+## 6. Interpretation limitations
 
-Unknown human labels must be excluded field-by-field and reported. Small-sample scores are diagnostic, not population accuracy.
-
-## 6. AI errors and human corrections
-
-No valid AI-vs-human error examples exist yet because human labels have not been imported. The previous HTTP 429 failures are operational failures, not classification examples.
-
-Add 2–3 real examples only after successful AI classification and independent human annotation. Show the short evidence excerpt, AI output, human correction and reason. Do not invent examples or expose personal identifiers.
-
-## 7. Limitations and interpretation
-
-- Public reviews and forum posts are self-selected and over-represent people motivated to post.
-- Public feedback cannot reveal the silent satisfied majority or establish the true booking denominator.
-- A negative review does not prove non-repeat; a positive review does not prove repeat.
-- The corpus cannot calculate the brief's 90-day repeat-booking metric.
-- Reddit evidence is a small manual search-index excerpt sample, not a full automated post/comment corpus; automated runner URL checks are blocked by HTTP 403.
+- Public reviews and forum posts are self-selected and are not representative of all customers.
+- Public complaints and praise do not establish whether a customer booked again within 90 days.
+- A negative review does not prove churn; a positive review does not prove repeat booking.
+- The public corpus cannot calculate Urban Company's 90-day repeat-booking metric. That requires internal booking/cohort data.
 - City, household, referral and acquisition fields are sparse unless explicitly stated.
-- AI insights remain unvalidated until a successful larger two-pass pilot and independent human holdout evaluation are complete.
-- Primary interviews and user testing remain necessary to validate the customer problem and solution.
+- Reddit evidence is a small manually curated search-index excerpt sample, not a full automated corpus.
+- URL reachability does not prove authorship, uniqueness or continued visibility of source content.
 
-**Integrity rule:** Update this file only with verified workflow outputs and real human annotations. Preserve failed runs, unavailable sources, low agreement and counterexamples rather than hiding them.
+**Integrity rule:** Update this file only with verified workflow outputs and genuine human annotations. Preserve failures, unavailable sources, low agreement and counterexamples rather than hiding them.
