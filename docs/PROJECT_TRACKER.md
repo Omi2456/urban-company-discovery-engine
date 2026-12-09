@@ -12,6 +12,7 @@
 | Human golden set | No independent human labels yet | Owner labels the annotation artifact without viewing AI predictions | Project owner |
 | Holdout evaluation | Evaluation code exists; no human holdout matches yet | Import labels and publish field/per-label metrics and disagreements | Engine + owner |
 | Evaluator dashboard | Streamlit read-only dashboard code exists; live deployment not verified | Deploy on Streamlit Community Cloud and smoke-test without API key | Project owner |
+| Legacy artifact privacy | Seven prior Actions artifacts contain full raw review text; current workflow no longer uploads them; expiry 15 Dec 2026 | Decide whether to delete after preserving only a privacy-filtered export; do not share raw artifact links | Project owner + engine |
 | Primary research | Survey/interview source files not present in repo | Add anonymised actual responses and interview notes; no invented records | Project owner |
 | Insight promotion | No final opportunity should be claimed from current public corpus alone | Triangulate human-checked public evidence with primary research and counterexamples | Joint |
 
