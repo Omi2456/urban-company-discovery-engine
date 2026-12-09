@@ -882,22 +882,6 @@
       "labelled_at": "2026-12-09T09:29:53.039320+00:00"
     },
     {
-      "annotation_id": "cafecab3961e12a20709",
-      "source": "apple_app_store",
-      "language": "unknown",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "prompt_version": "uc-screen-v1",
-      "labels": {
-        "relevance": "uncertain",
-        "first_hand": "unclear",
-        "brand_context": "unclear",
-        "candidate": false,
-        "reason": "Generic satisfaction statement lacks specific service, brand, or context to determine relevance."
-      },
-      "labelled_at": "2026-12-09T09:30:01.756860+00:00"
-    },
-    {
       "annotation_id": "46fdbfa265bdff77aad8",
       "source": "google_play",
       "language": "en",
@@ -4132,16 +4116,6 @@
       "normalized_output": "{\"relevance\": \"uncertain\", \"first_hand\": \"unclear\", \"brand_context\": \"unclear\", \"candidate\": false, \"reason\": \"Vague complaint without specifying the service, brand, or context.\"}",
       "error": "",
       "created_at": "2026-12-09T09:29:53.039412+00:00"
-    },
-    {
-      "annotation_id": "cafecab3961e12a20709",
-      "pass_name": "screen",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "prompt_version": "uc-screen-v1",
-      "normalized_output": "{\"relevance\": \"uncertain\", \"first_hand\": \"unclear\", \"brand_context\": \"unclear\", \"candidate\": false, \"reason\": \"Generic satisfaction statement lacks specific service, brand, or context to determine relevance.\"}",
-      "error": "",
-      "created_at": "2026-12-09T09:30:01.756996+00:00"
     },
     {
       "annotation_id": "46fdbfa265bdff77aad8",
