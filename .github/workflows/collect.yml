@@ -1,4 +1,5 @@
 name: Collect public evidence # reproducible multi-source pipeline v5.9
+# AI classification is deliberately opt-in; a commit message containing [run-ai] enables one bounded source-balanced batch.
 on:
   workflow_dispatch:
     inputs:
