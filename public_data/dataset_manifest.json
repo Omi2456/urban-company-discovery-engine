@@ -1,25 +1,25 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T08:17:31.144658+00:00",
+  "generated_at": "2026-12-09T08:32:40.284867+00:00",
   "csv_file": "review_evidence.csv",
-  "row_count": 1037,
-  "unique_record_ids": 1037,
+  "row_count": 870,
+  "unique_record_ids": 870,
   "source_counts": {
-    "apple_app_store": 210,
+    "apple_app_store": 43,
     "google_play": 811,
     "reddit": 16
   },
   "ai_status_counts": {
-    "labelled": 22,
-    "not_labelled": 1015
+    "labelled": 32,
+    "not_labelled": 838
   },
   "exact_quote_checks": {
-    "checked": 22,
-    "valid": 22,
+    "checked": 32,
+    "valid": 32,
     "invalid": 0
   },
   "excerpt_word_limit": 25,
-  "sha256": "d6e35216a2abb527162a2df6c53b933ca418754e1acff112a0e3570b7c16b180",
+  "sha256": "b935a7bbc24190d4355bb11dfa6566c2fff448740115b28b6a1b6cf5d4f11d49",
   "aggregate_snapshot_matches_csv": true,
   "limitations": [
     "Rows are public-source records, not unique customers or bookings.",
