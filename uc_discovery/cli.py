@@ -11,7 +11,7 @@ from .config import DB_PATH, EXPORT_DIR
 from .evaluation import evaluate
 from .ai import analyse_pending, PROMPT_VERSION, SCREEN_PROMPT_VERSION, AI_MODEL
 from .quality import audit_source_urls
-from .privacy import redact_pii
+from .privacy import redact_pii, redact_nested_pii
 
 app = typer.Typer(no_args_is_help=True, help="Urban Company evidence-first discovery pipeline")
 
@@ -225,12 +225,9 @@ def export_ai_cache(path: Path = typer.Option(Path("public_data/ai_label_cache.j
         for row in rows:
             try:
                 labels = json.loads(row["labels_json"])
-                labels.pop("__raw_model_output", None)
-                screening = labels.get("screening")
-                if isinstance(screening, dict):
-                    screening.pop("__raw_model_output", None)
-                quote = labels.get("evidence_quote")
-                if isinstance(quote, str) and quote and redact_pii(quote) != quote:
+                original_quote = labels.get("evidence_quote", "")
+                labels = redact_nested_pii(labels)
+                if original_quote and labels.get("evidence_quote", "") != original_quote:
                     labels["evidence_quote"] = ""
                     labels["evidence_quote_valid"] = False
             except (TypeError,json.JSONDecodeError):
@@ -251,12 +248,9 @@ def export_ai_cache(path: Path = typer.Option(Path("public_data/ai_label_cache.j
         try:
             normalized = json.loads(normalized_output) if normalized_output else {}
             if isinstance(normalized, dict):
-                normalized.pop("__raw_model_output", None)
-                screening = normalized.get("screening")
-                if isinstance(screening, dict):
-                    screening.pop("__raw_model_output", None)
-                quote = normalized.get("evidence_quote")
-                if isinstance(quote, str) and quote and redact_pii(quote) != quote:
+                original_quote = normalized.get("evidence_quote", "")
+                normalized = redact_nested_pii(normalized)
+                if original_quote and normalized.get("evidence_quote", "") != original_quote:
                     normalized["evidence_quote"] = ""
                     normalized["evidence_quote_valid"] = False
                 normalized_output = json.dumps(normalized, ensure_ascii=False)
