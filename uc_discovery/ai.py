@@ -73,13 +73,13 @@ def screen(text: str) -> dict:
     try:
         response = client.chat.completions.create(
             model=AI_MODEL, temperature=0,
-            messages=messages, response_format={"type": "json_object"}, max_tokens=900)
+            messages=messages, response_format={"type": "json_object"}, max_tokens=250)
     except Exception as first_error:
         if getattr(first_error, "status_code", None) == 429:
             raise
         try:
             response = client.chat.completions.create(
-                model=AI_MODEL, temperature=0, messages=messages, max_tokens=900)
+                model=AI_MODEL, temperature=0, messages=messages, max_tokens=250)
         except Exception:
             raise first_error
     raw = (response.choices[0].message.content or "").strip()
@@ -211,7 +211,7 @@ def classify(text: str) -> dict:
     try:
         response = client.chat.completions.create(
             model=AI_MODEL, temperature=0,
-            messages=messages, response_format={"type": "json_object"})
+            messages=messages, response_format={"type": "json_object"}, max_tokens=900)
     except Exception as first_error:
         # A 429 is a quota/rate-limit response, not a JSON-mode compatibility issue.
         # Never issue a second request after a rate-limit response.
@@ -220,7 +220,7 @@ def classify(text: str) -> dict:
         # Some OpenAI-compatible endpoints do not implement JSON response_format.
         try:
             response = client.chat.completions.create(
-                model=AI_MODEL, temperature=0, messages=messages)
+                model=AI_MODEL, temperature=0, messages=messages, max_tokens=900)
         except Exception:
             raise first_error
     raw = response.choices[0].message.content or ""
