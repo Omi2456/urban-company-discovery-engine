@@ -87,6 +87,7 @@ def screen(text: str) -> dict:
     labels = json.loads(raw)
     if not isinstance(labels, dict):
         raise ValueError("Screening response was not a JSON object.")
+    labels["__raw_model_output"] = raw[:12000]
     allowed = {
         "relevance": {"relevant", "irrelevant", "uncertain"},
         "first_hand": {"yes", "no", "unclear"},
@@ -175,6 +176,19 @@ def validate_labels(labels: dict, source_text: str) -> tuple[dict, list[str]]:
     if not valid_quote:
         invalid.append("evidence_quote")
     return cleaned, invalid
+
+
+def _log_attempt(conn, evidence_id, pass_name, prompt_version, raw_output="", normalized_output=None, error=""):
+    """Append every provider attempt; retries never erase prior failures."""
+    conn.execute(
+        """INSERT INTO ai_attempts
+           (evidence_id,pass_name,provider,model,prompt_version,raw_output,normalized_output,error,created_at)
+           VALUES (?,?,?,?,?,?,?,?,?)""",
+        (evidence_id,pass_name,AI_PROVIDER,AI_MODEL,prompt_version,
+         str(raw_output or "")[:12000],
+         json.dumps(normalized_output,ensure_ascii=False) if normalized_output is not None else "",
+         str(error or "")[:1000],datetime.now(timezone.utc).isoformat()),
+    )
 
 
 def _client():
@@ -279,15 +293,19 @@ def analyse_pending(limit: int = 50, pause_seconds: float = 2.1, retry_failed: b
         if not row["screen_json"] or row["screen_json"] == "{}" or row["screen_error"]:
             try:
                 screen_labels = screen(row["text"])
+                screened_at = datetime.now(timezone.utc).isoformat()
                 conn.execute("INSERT OR REPLACE INTO screening_labels VALUES (?,?,?,?,?,?,?)",
                     (row["id"], AI_PROVIDER, AI_MODEL, SCREEN_PROMPT_VERSION,
                      json.dumps(screen_labels, ensure_ascii=False),
-                     datetime.now(timezone.utc).isoformat(), ""))
+                     screened_at, ""))
+                _log_attempt(conn,row["id"],"screen",SCREEN_PROMPT_VERSION,
+                             screen_labels.get("__raw_model_output",""),screen_labels)
                 screened_count += 1
             except Exception as exc:
                 conn.execute("INSERT OR REPLACE INTO screening_labels VALUES (?,?,?,?,?,?,?)",
                     (row["id"], AI_PROVIDER, AI_MODEL, SCREEN_PROMPT_VERSION, "{}",
                      datetime.now(timezone.utc).isoformat(), str(exc)[:1000]))
+                _log_attempt(conn,row["id"],"screen",SCREEN_PROMPT_VERSION,error=exc)
                 failed += 1
                 conn.commit()
                 if getattr(exc, "status_code", None) == 429 or "429" in str(exc):
@@ -322,11 +340,14 @@ def analyse_pending(limit: int = 50, pause_seconds: float = 2.1, retry_failed: b
                 (row["id"], AI_PROVIDER, AI_MODEL, PROMPT_VERSION,
                  json.dumps(labels, ensure_ascii=False),
                  datetime.now(timezone.utc).isoformat(), ""))
+            _log_attempt(conn,row["id"],"detailed",PROMPT_VERSION,
+                         labels.get("__raw_model_output",""),labels)
             done += 1
         except Exception as exc:
             conn.execute("INSERT OR REPLACE INTO ai_labels VALUES (?,?,?,?,?,?,?)",
                 (row["id"], AI_PROVIDER, AI_MODEL, PROMPT_VERSION, "{}",
                  datetime.now(timezone.utc).isoformat(), str(exc)[:1000]))
+            _log_attempt(conn,row["id"],"detailed",PROMPT_VERSION,error=exc)
             failed += 1
             if getattr(exc, "status_code", None) == 429 or "429" in str(exc):
                 rate_limited = True
