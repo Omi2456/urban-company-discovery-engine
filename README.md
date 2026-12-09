@@ -88,18 +88,25 @@ The candidate file is source-balanced and split into development and holdout row
 - Include disagreements, rejected AI labels, quote failures and examples of uncertainty.
 - Do not call an AI-generated label "human validated". A second model is not an independent human annotator.
 
-## Read-only public dashboard
+## Read-only public dashboard and deployment
 
-`public_dashboard.py` reads only the aggregate file `public_data/public_insights.json`; it does not read the SQLite research database, show raw review text, or call an LLM on page load. Deploy this file as the Streamlit app entry point after the first aggregate snapshot has been published. Do **not** deploy `app.py` publicly: it is a local research browser that displays source text.
+The public dashboard entry point is `public_dashboard.py`. It reads only these published files:
 
-## Deploy the public dashboard
+- `public_data/review_evidence.csv`: excerpt-only, source-linked records (maximum 25 words per record).
+- `public_data/public_insights.json`: aggregate source coverage, AI status, human evaluation and URL-audit results.
+- `public_data/dataset_manifest.json`: actual CSV row count, source counts, SHA-256 checksum and export-integrity checks.
+- `public_data/ai_label_cache.json`: pseudonymous structured labels and attempt/failure metadata; no raw review text or usernames.
 
-Deploy the repository through Streamlit Community Cloud using:
+The dashboard checks the CSV row count against the manifest and aggregate snapshot before presenting evidence-based findings. Research-question sections show numerators, known denominators, full labelled-record denominators, unknown counts and supporting source links. The evidence browser exposes exact validated model quotes where safe to publish. Research chat retrieves only precomputed CSV evidence; any model answer must cite retrieved record IDs, otherwise the app falls back to showing the evidence records.
+
+Deploy on Streamlit Community Cloud using:
 - Repository: `Omi2456/urban-company-discovery-engine`
 - Branch: `main`
 - Main file path: `public_dashboard.py`
 
-No API secret is required for this dashboard; it reads the aggregate snapshot in `public_data/public_insights.json`. **Do not deploy `app.py` publicly** because it is a local research browser and can display raw evidence.
+Add `GROQ_API_KEY` under Streamlit secrets only if model-generated research-chat answers are desired. The evidence browser and deterministic retrieval fallback work without a key. Never commit API credentials. Do not deploy `app.py` publicly; it is the local research browser and can display full source text.
+
+Before sharing the deployed URL, confirm that the CSV, aggregate JSON and manifest exist on the default branch, that the integrity check passes, and that source links open. Streamlit Community Cloud may sleep an inactive app; open it shortly before evaluator testing.
 
 ## Security controls\n\nSee [`docs/SECURITY_CONTROLS.md`](docs/SECURITY_CONTROLS.md) for API-key handling, Reddit access restrictions, privacy boundaries, quota protection and evidence safeguards.\n\n## Responsible collection and interpretation
 
