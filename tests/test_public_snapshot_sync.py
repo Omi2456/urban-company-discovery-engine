@@ -41,14 +41,12 @@ def test_public_aggregate_sync_uses_only_quote_verified_labels(tmp_path):
     assert payload["ai_pilot"]["exact_quote_checks"] == {"checked": 2, "valid": 1}
 
 
-def test_public_aggregate_sync_rejects_non_google_play_rows(tmp_path):
+def test_public_aggregate_sync_accepts_supported_mixed_sources(tmp_path):
     csv_path = tmp_path / "review_evidence.csv"
-    csv_path.write_text("source,ai_labels_json\nreddit,\n", encoding="utf-8")
+    csv_path.write_text("source,source_type,published_at,rating,language,ai_status,ai_labels_json\nreddit,post,2026-12-08,,,not_labelled,\n", encoding="utf-8")
     insights_path = tmp_path / "public_insights.json"
     insights_path.write_text(json.dumps({}), encoding="utf-8")
-    try:
-        sync_snapshot(csv_path, insights_path)
-    except ValueError as exc:
-        assert "Google Play-only" in str(exc)
-    else:
-        raise AssertionError("non-Google Play evidence was accepted")
+    summary = sync_snapshot(csv_path, insights_path)
+    payload = json.loads(insights_path.read_text(encoding="utf-8"))
+    assert summary["sources"] == {"reddit": 1}
+    assert payload["corpus"]["by_source"] == {"reddit": 1}

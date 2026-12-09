@@ -16,10 +16,10 @@ The business outcome in the project brief is repeat completed booking within 90 
 | How does this differ by category/city/household/acquisition? | `category`, `city`, `household_context`, `acquisition_channel` | Supports subgroup cuts only where the source explicitly states the dimension. Missingness must be shown; no inference from language or rating. |
 
 ## Unit of analysis
-One collected public Google Play review. It is not a unique person, household, completed booking, or customer. Duplicate reviews are deduplicated during ingestion.
+One collected public source record. It is not a unique person, household, completed booking, or customer. Duplicate records are deduplicated during ingestion.
 
 ## Pipeline
-1. Bounded Google Play collection with original URLs and source metadata.
+1. Bounded Google Play and Apple App Store collection, plus a small curated Reddit sample and optional authorized Reddit API collection.
 2. Normalisation, minimum-text filtering, stable identifiers and content-hash deduplication.
 3. Deterministic URL host/reachability audit on a fixed sample.
 4. Two-pass AI analysis: first-pass relevance/first-hand/brand-context screening, then detailed extraction for candidate records using a versioned prompt and controlled enums.
@@ -39,7 +39,7 @@ One collected public Google Play review. It is not a unique person, household, c
 - A single public post or a high-frequency complaint is never described as a population-level insight.
 
 ## Bias and limitations
-Google Play reviews skew toward people motivated to leave feedback and cover app users only. A review is not a verified service transaction, and a single platform does not cover iOS customers or conversations elsewhere. Public reviews do not reveal silent satisfied customers or the denominator of completed bookings. The source audit verifies URL reachability only. AI output is a hypothesis until independently checked by humans.
+Public reviews and discussions skew toward people motivated to post. App-store reviews may focus on the app; Reddit is a small, non-comprehensive sample. Methods, audiences and time windows differ, so source counts are not directly comparable. No public record verifies a service transaction, reveals silent satisfied customers, or supplies the completed-booking denominator. The source audit verifies URL reachability only. AI output is a hypothesis until independently checked by humans.
 
 ## How to report
 Always show raw records by source, date coverage, language, AI-labelled count, URL-audit sample and result, human-labelled count, holdout n, field-level scores, quote-validation rate, known failure examples and unknown rates. Separate collection volume from relevant first-hand UC evidence. Do not claim a 90-day retention rate from this corpus.

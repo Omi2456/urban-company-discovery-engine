@@ -35,9 +35,10 @@ quote_checks = Counter()
 bad_urls = []
 overlong = []
 malformed_labels = []
+allowed_sources = {"google_play", "apple_app_store", "reddit"}
 for row in rows:
-    if row.get("source") != "google_play":
-        raise SystemExit(f"Google Play-only publication contains another source: {row.get('source')}")
+    if row.get("source") not in allowed_sources:
+        raise SystemExit(f"Unsupported public source: {row.get('source')}")
     parsed = urlparse(row["source_url"])
     if parsed.scheme != "https" or not parsed.netloc:
         bad_urls.append(row["record_id"])
@@ -120,9 +121,9 @@ manifest = {
     "sha256": digest,
     "aggregate_snapshot_matches_csv": True,
     "limitations": [
-        "Rows are public Google Play app reviews, not unique customers or verified bookings.",
+        "Rows are public app reviews and a small Reddit sample, not unique customers or verified bookings.",
         "AI labels are not human-validated unless a separate holdout evaluation says so.",
-        "This single-platform, self-selected sample does not represent all Urban Company customers.",
+        "This self-selected, uneven multi-source sample does not represent all Urban Company customers.",
         "A source URL does not prove continued visibility of the individual item.",
     ],
 }

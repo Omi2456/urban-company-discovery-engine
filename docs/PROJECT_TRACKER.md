@@ -6,11 +6,11 @@
 
 | Workstream | Current state | Remaining action | Owner |
 |---|---|---|---|
-| Public corpus | 812 Google Play India reviews; 726 English, 86 Hindi; checksum and aggregate snapshot reconcile | Optional: collect more Play reviews if the decision needs more app-friction coverage | Engine / project owner |
-| Source scope | Publication, workflow and validator enforce Google Play only | None | Complete |
-| AI labels | 23 detailed outputs; 22 pass quote/schema checks (2.7% of corpus) | Increase label sample only if needed for theme ranking; stay within provider quota | Engine / project owner |
+| Public corpus | 952 records: 812 Google Play, 124 Apple App Store, 16 curated Reddit; checksum and aggregate snapshot reconcile | Run the updated collection workflow and report actual yield | Engine / project owner |
+| Source scope | Google Play and Apple reviews plus a small curated Reddit sample; optional Reddit API requires approved OAuth access | Keep platform coverage, methods and limitations visible | Complete |
+| AI labels | 46 detailed outputs; 44 pass quote/schema checks, 2 excluded (4.6% usable coverage) | Expand the bounded batch toward 100 valid labels if quota permits | Engine / project owner |
 | Human evaluation | 0 independent labels; 0 holdout scores | Independently label a frozen development/holdout sample before any accuracy claim | Project owner |
-| Dashboard | Read-only Streamlit app; integrity checks and optional grounded chat; local smoke test after scope update pending | Run local smoke; then push/merge branch and deploy on Streamlit Community Cloud | Engine / project owner |
+| Dashboard | Read-only Streamlit app; integrity checks and optional grounded chat; 35 tests pass | Merge the pull request, then deploy on Streamlit Community Cloud and test the live app | Project owner |
 | Benchmark | Direct comparison to Rohit's repo documented in `ROHIT_BENCHMARK_AND_UC_BUILD_PLAN.md` | Close validation gaps; do not claim equivalent scale/evaluation | Joint |
 | Data adequacy | Useful for app-friction hypotheses; insufficient for service-level or 90-day retention claims | Use interviews and authorized cohort data for the core business question | Project owner |
 

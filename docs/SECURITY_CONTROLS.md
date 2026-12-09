@@ -2,7 +2,7 @@
 
 ## Data boundaries
 
-- The public publication is Google Play-only for the Urban Company India app. Do not add Apple, Reddit or other source rows to the public review dataset without an explicit scope change.
+- The public publication permits Google Play reviews, Apple App Store reviews and the existing curated Reddit sample. Automated Reddit collection is allowed only through an already-approved OAuth Data API app; never use access-control bypasses. The validator rejects unsupported source types.
 - Do not use logged-in Urban Company accounts, private groups, paywalls, CAPTCHA bypasses, browser cookies, or unauthorised APIs.
 - Reviewer usernames and profile data are not retained.
 - The public repository and public dashboard must not contain the SQLite research database, full raw review corpus, source URLs, usernames or direct source identifiers.

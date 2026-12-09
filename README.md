@@ -1,6 +1,6 @@
 # Urban Company Discovery Engine
 
-An evidence-first discovery engine for Urban Company Google Play reviews. It surfaces app-friction hypotheses with source-linked evidence and makes data limitations visible.
+An evidence-first discovery engine for Urban Company public app reviews and discussions. It surfaces source-linked hypotheses and makes data limitations visible.
 
 ## Honest project status
 
@@ -24,7 +24,7 @@ See [`docs/ENGINE_METHOD.md`](docs/ENGINE_METHOD.md) for a question-by-question 
 
 ## Architecture
 
-1. Collect public Google Play reviews for the Urban Company India app with continuation-token pagination. The published engine is intentionally Google Play-only.
+1. Collect public Google Play and Apple App Store reviews, plus Reddit discussions only from the existing curated sample or an already-approved OAuth Data API app.
 2. Normalise and deduplicate records while preserving source URL, date, rating, language and source metadata. Do not retain reviewer usernames.
 3. Run relevance and journey analysis with a configurable OpenAI-compatible model (Groq supported).
 4. Validate exact evidence quotes and compare predictions against a human-labelled golden set and blind holdout.
@@ -55,11 +55,11 @@ python -m uc_discovery.cli collect-playstore --app-id com.urbanclap.urbanclap --
 python -m uc_discovery.cli stats
 ```
 
-The requested count is a per-language maximum, not a guarantee; pagination may end early. The publication and dashboard enforce Google Play-only records, even if other-source collectors remain available in the research CLI.
+The requested count is a per-language maximum, not a guarantee; pagination may end early. Apple RSS access is limited to available pages. Reddit is sparse and automated collection is skipped unless authorized credentials are already configured. The dashboard reports actual source counts and warns that source methods and coverage differ.
 
 ### GitHub Actions collection
 
-Open **Actions → Collect Google Play reviews → Run workflow**. The workflow targets up to 1,000 newest English, 1,000 relevant English and 500 newest Hindi reviews; actual pagination yield may be lower and duplicates are removed. It audits Google Play source links and creates up to 40 PII-redacted human-annotation candidates. AI analysis is opt-in (`run_ai=true`), defaults to a bounded 100-record batch, and requires `GROQ_API_KEY` in GitHub Actions secrets. The workflow never uploads the raw corpus or research database. It publishes a privacy-filtered excerpt of up to 25 words, source URL, rating/date/language and pseudonymous ID. See `docs/SECURITY_CONTROLS.md` for the privacy boundaries and legacy artifact note. Annotation candidates are a convenience sample, not ground truth. The pseudonymous AI cache contains labels and hashes only so runs can resume without republishing raw text. Never put API keys in source code, commit history, logs or chat.
+Open **Actions → Collect public evidence → Run workflow**. The workflow targets up to 1,000 newest English, 1,000 relevant English and 500 newest Hindi Play reviews; actual pagination yield may be lower and duplicates are removed. It also fetches available Apple RSS pages and includes the small curated Reddit sample. New Reddit collection requires secrets for an already-approved OAuth app. It audits source links and creates up to 40 PII-redacted human-annotation candidates. AI analysis is opt-in (`run_ai=true`), defaults to a bounded 100-record batch, and requires `GROQ_API_KEY` in GitHub Actions secrets. The workflow never uploads the raw corpus or research database. It publishes a privacy-filtered excerpt of up to 25 words, source URL, rating/date/language and pseudonymous ID. See `docs/SECURITY_CONTROLS.md` for the privacy boundaries and legacy artifact note. Annotation candidates are a convenience sample, not ground truth. The pseudonymous AI cache contains labels and hashes only so runs can resume without republishing raw text. Never put API keys in source code, commit history, logs or chat.
 
 
 ## Public dashboard deployment

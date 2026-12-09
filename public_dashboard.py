@@ -24,8 +24,8 @@ st.markdown("""
 </style>
 <div class="uc-line"></div>
 <div class="uc-kicker">Consumer growth · Public evidence</div>
-<div class="uc-title">What brings customers back?</div>
-<div class="uc-sub">An evidence-first exploration of Urban Company Google Play reviews. This sample can surface app-related friction; it cannot stand in for the full home-service journey or booking history.</div>
+<div class="uc-title">What should Urban Company explore next?</div>
+<div class="uc-sub">An evidence-first exploration of public Urban Company app reviews and discussions. This self-selected sample can surface hypotheses; it cannot stand in for the full home-service journey or booking history.</div>
 <div class="uc-sub"><a href="https://github.com/Omi2456/urban-company-discovery-engine/blob/main/AI_EVIDENCE_LOG.md" target="_blank">Read the AI Evidence Log and validation methodology ↗</a></div>
 """, unsafe_allow_html=True)
 
@@ -445,8 +445,8 @@ with tabs[4]:
         labelled_rows = int(df["ai_status"].eq("labelled").sum())
         label_rate = labelled_rows / total_rows if total_rows else 0
         m1, m2, m3, m4 = st.columns(4)
-        m1.metric("Google Play reviews", f"{total_rows:,}", help="Public Google Play reviews in this snapshot; not unique customers or verified bookings.")
-        m2.metric("Google Play URLs checked", f"{audit.get('sampled_records', 0):,}")
+        m1.metric("Public evidence records", f"{total_rows:,}", help="Public reviews and discussions; not unique customers or verified bookings.")
+        m2.metric("Source links checked (prior run)", f"{audit.get('sampled_records', 0):,}")
         m3.metric("Detailed AI coverage", f"{labelled_rows:,}/{total_rows:,}", f"{label_rate:.1%} of corpus")
         m4.metric("Human-validated records", f"{human.get('labelled_records', 0):,}")
         quote_checks = manifest.get("exact_quote_checks", {})
@@ -503,8 +503,8 @@ with tabs[4]:
                     st.dataframe(cross, width="stretch")
         st.subheader("Coverage gaps that constrain the conclusion")
         gaps = [
-            "The evidence is limited to Google Play app reviews; it does not capture iOS users or conversations outside the app store.",
-            "A review may describe the app, support, or one service incident; it is not a verified completed booking.",
+            "The sample combines Google Play, Apple App Store and a small curated Reddit set; source collection and coverage differ.",
+            "A review or discussion may describe the app, support, or one service incident; it is not a verified completed booking.",
             "Reviews are self-selected and skew toward people motivated to post; satisfied silent customers are not observable.",
             "The corpus has no customer-level anchor booking, later completed booking, refund/redo exclusion or 90-day cohort denominator.",
             "AI labels are a small convenience pilot; independent human labels and holdout scores are not yet available."
@@ -518,12 +518,12 @@ with tabs[4]:
 
 with tabs[5]:
     st.subheader("Method, evidence quality and limitations")
-    st.markdown("- Evidence is limited to public Google Play reviews for the Urban Company app.\n- App feedback is not a verified completed-service transaction.\n- AI labels are exploratory until independently annotated and evaluated on a blind holdout.\n- Exact model quotes are checked against original collected text before publication.\n- Source URLs are useful for traceability, but a reachable listing does not prove every individual review remains visible.\n- City, household, referral and repeat fields are only populated when explicit; unknown is not imputed.\n- Public reviews over-represent people motivated to post. Satisfied silent users are not observable.\n- Public review data cannot calculate the 90-day repeat-booking metric; that requires internal booking/cohort data.")
+    st.markdown("- Evidence combines public Google Play and Apple App Store reviews with a small curated Reddit sample.\n- Collection coverage differs by source; counts across sources are not directly comparable.\n- App feedback and public discussions are not verified completed-service transactions.\n- AI labels are exploratory until independently annotated and evaluated on a blind holdout.\n- Exact model quotes are checked against original collected text before publication.\n- Source URLs support traceability, but reachability does not prove each item remains visible.\n- City, household, referral and repeat fields are populated only when explicit; unknown is not imputed.\n- Public posts over-represent people motivated to share feedback. Silent customers are not observable.\n- Public evidence cannot calculate the 90-day repeat-booking metric; that requires internal booking/cohort data.")
     st.subheader("Historical AI pilot runs")
     history = data.get("historical_ai_pilots", [])
     if history:
         st.dataframe(pd.DataFrame([{"Run":x.get("run_id"),"Model":x.get("model"),"Screened":x.get("screened",0),"Candidates":x.get("candidates",0),"Detailed labels":x.get("detailed_labels",0),"Failures":x.get("screening_failures",0)} for x in history]),width="stretch",hide_index=True)
     st.subheader("Source URL audit")
-    st.write(f"Sampled {audit.get('sampled_records',0)} URLs. Access restrictions (e.g. HTTP 403) are not classified as broken links.")
+    st.write(f"Prior collection run sampled {audit.get('sampled_records',0)} URLs. Access restrictions (e.g. HTTP 403) are not classified as broken links; rerun the audit after the next collection.")
     st.json(audit)
     st.caption(f"Aggregate export generated: {data.get('generated_at','not available')} · Independent research prototype, not affiliated with Urban Company.")

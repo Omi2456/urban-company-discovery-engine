@@ -25,8 +25,6 @@ def sync_snapshot(csv_path: Path, insights_path: Path) -> dict:
     returned = quote_checked = quote_valid = excluded = schema_issues = 0
     for row in rows:
         source = row.get("source", "unknown") or "unknown"
-        if source != "google_play":
-            raise ValueError(f"Google Play-only snapshot received source {source!r}")
         by_source[source] += 1
         item = coverage.setdefault(source, {
             "source": source, "records": 0, "first_published": None, "last_published": None,
@@ -88,10 +86,7 @@ def sync_snapshot(csv_path: Path, insights_path: Path) -> dict:
     pilot["counts"] = {field: dict(counter.most_common()) for field, counter in counters.items()}
     pilot["exact_quote_checks"] = {"checked": quote_checked, "valid": quote_valid}
     screening = pilot.get("screening", {})
-    screened_strata = {
-        key: value for key, value in screening.get("by_source_language", {}).items()
-        if key.startswith("google_play|")
-    }
+    screened_strata = screening.get("by_source_language", {})
     screening["by_source_language"] = screened_strata
     screening["successfully_screened"] = sum(int(value.get("screened", 0)) for value in screened_strata.values())
     screening["candidate_records"] = sum(int(value.get("candidates", 0)) for value in screened_strata.values())
@@ -99,7 +94,6 @@ def sync_snapshot(csv_path: Path, insights_path: Path) -> dict:
     pilot["screening"] = screening
     audit = payload.setdefault("source_url_audit", {})
     audit_by_source = audit.get("by_source", {})
-    audit_by_source = {"google_play": audit_by_source["google_play"]} if "google_play" in audit_by_source else {}
     audit["by_source"] = audit_by_source
     audit["sampled_records"] = sum(sum(int(v) for v in stats.values()) for stats in audit_by_source.values())
     audit["counts"] = dict(Counter(
@@ -107,8 +101,9 @@ def sync_snapshot(csv_path: Path, insights_path: Path) -> dict:
         for _ in range(int(count))
     ))
     payload["limitations"] = [
-        "The dataset contains public Google Play app reviews only; it does not cover iOS users or conversations outside the app store.",
-        "A Google Play review is not a verified completed home-service booking or a unique customer.",
+        "The dataset combines public app reviews and a small Reddit sample; it is not representative of all customers.",
+        "A public review or discussion is not a verified completed home-service booking or a unique customer.",
+        "Source coverage, ranking, language and date windows differ; cross-source counts are not directly comparable.",
         "Public reviews are self-selected and overrepresent people motivated to leave feedback.",
         "Review text cannot establish whether a customer booked again within 90 days; that requires linked booking-cohort data.",
         "AI labels are exploratory until independently checked against a human-labelled holdout set.",

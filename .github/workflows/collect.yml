@@ -1,5 +1,5 @@
-name: Collect Google Play reviews # reproducible Play-only pipeline v7.0
-# AI classification is deliberately opt-in; a commit message containing [run-ai] enables one bounded language-balanced Play batch.
+name: Collect public evidence # reproducible multi-source pipeline v8.0
+# AI classification is deliberately opt-in; a commit message containing [run-ai] enables one bounded source-balanced batch.
 # Detailed extraction uses a 900-token output cap to fit the configured Groq on-demand limit.
 on:
   workflow_dispatch:
@@ -56,6 +56,31 @@ jobs:
           python -m uc_discovery.cli collect-playstore --app-id com.urbanclap.urbanclap --count "$RECENT_EN" --lang en --country in --sort newest
           python -m uc_discovery.cli collect-playstore --app-id com.urbanclap.urbanclap --count "$RELEVANT_EN" --lang en --country in --sort relevant
           python -m uc_discovery.cli collect-playstore --app-id com.urbanclap.urbanclap --count "$RECENT_HI" --lang hi --country in --sort newest
+      - name: Collect public Apple App Store reviews where available
+        continue-on-error: true
+        run: |
+          for PAGE in 1 2 3 4 5 6 7 8 9 10; do
+            python -m uc_discovery.cli collect-appstore --app-id 1032480595 --country in --page "$PAGE" || echo "Apple page $PAGE unavailable; continuing."
+            sleep 1
+          done
+      - name: Collect Reddit discussions only through an approved OAuth app
+        continue-on-error: true
+        env:
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+          REDDIT_REFRESH_TOKEN: ${{ secrets.REDDIT_REFRESH_TOKEN }}
+          REDDIT_USER_AGENT: UCDiscoveryEngine/1.0 (public product research)
+        run: |
+          if [ -z "$REDDIT_CLIENT_ID" ] || [ -z "$REDDIT_CLIENT_SECRET" ] || [ -z "$REDDIT_REFRESH_TOKEN" ]; then
+            echo "Reddit API credentials are not configured; using the existing curated public sample only."
+          else
+            python -m uc_discovery.cli collect-reddit --subreddit mumbai --query '"Urban Company"' --count 100
+            python -m uc_discovery.cli collect-reddit --subreddit india --query '"Urban Company"' --count 100
+            python -m uc_discovery.cli collect-reddit --subreddit pune --query '"Urban Company"' --count 100
+            python -m uc_discovery.cli collect-reddit --subreddit bangalore --query '"Urban Company"' --count 100
+          fi
+      - name: Include existing curated Reddit research sample
+        run: python -m uc_discovery.cli import-csv data/reddit_manual_seed.csv
       - name: Restore pseudonymous AI labels from previous runs
         run: |
           if [ -f public_data/ai_label_cache.json ]; then

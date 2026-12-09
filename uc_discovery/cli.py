@@ -97,23 +97,30 @@ def sample_golden(
     count: int = typer.Option(40, min=10, max=200),
     seed: str = typer.Option("20261208"),
 ):
-    """Create a Google Play language/rating-stratified annotation sample."""
+    """Create a source/language/rating-stratified annotation sample."""
     conn = connect()
-    ai_labelled_total = conn.execute(
-        """SELECT COUNT(*) FROM ai_labels a JOIN evidence e ON e.id=a.evidence_id
-           WHERE e.source='google_play'
-             AND COALESCE(a.error,'')='' AND a.labels_json!='{}'"""
-    ).fetchone()[0]
-    sources = [r[0] for r in conn.execute("SELECT DISTINCT source FROM evidence WHERE source='google_play' ORDER BY source")]
+    ai_labelled_ids = set()
+    for record in conn.execute(
+        """SELECT a.evidence_id,a.labels_json FROM ai_labels a
+           WHERE COALESCE(a.error,'')='' AND a.labels_json!='{}'"""
+    ):
+        try:
+            parsed = json.loads(record["labels_json"])
+        except (TypeError, json.JSONDecodeError):
+            continue
+        if _usable_public_labels(parsed):
+            ai_labelled_ids.add(record["evidence_id"])
+    ai_labelled_total = len(ai_labelled_ids)
+    sources = [r[0] for r in conn.execute("SELECT DISTINCT source FROM evidence ORDER BY source")]
     pools = {}
     for source in sources:
         if ai_labelled_total:
-            pools[source] = conn.execute(
+            pools[source] = [row for row in conn.execute(
                 """SELECT e.id,e.source,e.source_type,e.source_url,e.published_at,e.rating,e.language,e.title,e.text
                    FROM evidence e JOIN ai_labels a ON a.evidence_id=e.id
                    WHERE e.source=? AND COALESCE(a.error,'')='' AND a.labels_json!='{}'""",
                 (source,),
-            ).fetchall()
+            ).fetchall() if row["id"] in ai_labelled_ids]
         else:
             pools[source] = conn.execute(
                 "SELECT id,source,source_type,source_url,published_at,rating,language,title,text FROM evidence WHERE source=?",
@@ -374,15 +381,15 @@ def import_ai_cache(path: Path = typer.Option(Path("public_data/ai_label_cache.j
 
 @app.command("export-public")
 def export_public():
-    """Export aggregate-only Google Play evidence for the public dashboard."""
+    """Export aggregate-only public evidence for the dashboard."""
     from collections import Counter
     from datetime import datetime, timezone
     conn = connect()
-    total = conn.execute("SELECT COUNT(*) FROM evidence WHERE source='google_play'").fetchone()[0]
+    total = conn.execute("SELECT COUNT(*) FROM evidence").fetchone()[0]
     sources = {r["source"]: r["n"] for r in conn.execute(
-        "SELECT source,COUNT(*) n FROM evidence WHERE source='google_play' GROUP BY source ORDER BY source")}
+        "SELECT source,COUNT(*) n FROM evidence GROUP BY source ORDER BY source")}
     coverage = []
-    for source_row in conn.execute("SELECT DISTINCT source FROM evidence WHERE source='google_play' ORDER BY source"):
+    for source_row in conn.execute("SELECT DISTINCT source FROM evidence ORDER BY source"):
         source = source_row["source"]
         dates = conn.execute(
             "SELECT MIN(published_at) first_published,MAX(published_at) last_published,COUNT(*) records,SUM(CASE WHEN rating IS NOT NULL THEN 1 ELSE 0 END) rated FROM evidence WHERE source=?",
@@ -398,7 +405,7 @@ def export_public():
     detailed_rows = conn.execute(
         """SELECT a.labels_json,e.source,e.language FROM ai_labels a
            JOIN evidence e ON e.id=a.evidence_id
-           WHERE e.source='google_play' AND COALESCE(a.error,'')='' AND a.labels_json!='{}'""").fetchall()
+           WHERE COALESCE(a.error,'')='' AND a.labels_json!='{}'""").fetchall()
     ai_rows = []
     excluded_label_records = 0
     quote_valid = quote_total = 0
@@ -427,7 +434,7 @@ def export_public():
     for screen_row in conn.execute(
         """SELECT s.labels_json,s.error,e.source,e.language
            FROM screening_labels s JOIN evidence e ON e.id=s.evidence_id
-           WHERE e.source='google_play'"""
+           """
     ):
         stratum = str(screen_row["source"]) + "|" + str(screen_row["language"] or "unknown")
         bucket = screening_by_stratum.setdefault(stratum, {"screened":0,"candidates":0,"failed":0})
@@ -564,7 +571,7 @@ def export_public():
 
 @app.command("export-review-dataset")
 def export_review_dataset():
-    """Publish a reviewable, privacy-filtered Google Play evidence CSV.
+    """Publish a reviewable, privacy-filtered public evidence CSV.
 
     Excerpts are capped at 25 words per source item. Raw full-text evidence
     remains in the short-lived private workflow artifact, not the repository.
@@ -574,7 +581,6 @@ def export_review_dataset():
     rows = conn.execute("""SELECT e.*,a.provider,a.model,a.prompt_version,a.labels_json,
                                   a.error AS ai_error
                            FROM evidence e LEFT JOIN ai_labels a ON a.evidence_id=e.id
-                           WHERE e.source='google_play'
                            ORDER BY e.source,e.published_at,e.id""").fetchall()
     conn.close()
     EXPORT_DIR.mkdir(parents=True, exist_ok=True)

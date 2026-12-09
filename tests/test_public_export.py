@@ -53,8 +53,8 @@ def test_public_export_contains_aggregates_only(tmp_path, monkeypatch):
     cli.export_public()
     payload = json.loads((tmp_path / "exports" / "public_insights.json").read_text())
     serialised = json.dumps(payload)
-    assert payload["corpus"]["records"] == 2
-    assert payload["corpus"]["by_source"] == {"google_play": 2}
+    assert payload["corpus"]["records"] == 3
+    assert payload["corpus"]["by_source"] == {"apple_app_store": 1, "google_play": 2}
     assert payload["ai_pilot"]["successfully_labelled"] == 1
     assert payload["ai_pilot"]["detailed_outputs_returned"] == 2
     assert payload["ai_pilot"]["excluded_from_analysis"] == 1
@@ -70,7 +70,7 @@ def test_public_review_export_excludes_labels_without_valid_quotes(tmp_path, mon
     db_path = tmp_path / "test.db"
     conn = real_connect(db_path)
     rows = [
-        ("good-id", "A technician arrived on time and fixed the tap.",
+            ("good-id", "A technician arrived on time and fixed the tap.",
          {"category": "plumbing", "evidence_quote": "arrived on time", "evidence_quote_valid": True, "schema_issues": []}),
         ("bad-id", "The service took too long.",
          {"category": "cleaning", "evidence_quote": "It was excellent", "evidence_quote_valid": False, "schema_issues": ["evidence_quote"]}),
@@ -93,7 +93,7 @@ def test_public_review_export_excludes_labels_without_valid_quotes(tmp_path, mon
         (id,source,source_type,source_url,collected_at,text,content_hash)
         VALUES (?,?,?,?,?,?,?)""",
         ("apple-id", "apple_app_store", "app_review", "https://apps.apple.com/app/id1",
-         "2026-12-08T00:00:00Z", "Must not appear in the Play-only publication.", "apple-hash"),
+         "2026-12-08T00:00:00Z", "Apple reviews are part of the public evidence snapshot.", "apple-hash"),
     )
     conn.commit()
     conn.close()
@@ -109,7 +109,7 @@ def test_public_review_export_excludes_labels_without_valid_quotes(tmp_path, mon
     assert exported[good_id]["ai_status"] == "labelled"
     assert json.loads(exported[good_id]["ai_labels_json"])["category"] == "plumbing"
     assert exported[bad_id]["ai_status"] == "failed"
-    assert len(exported) == 2
+    assert len(exported) == 3
     assert json.loads(exported[bad_id]["ai_labels_json"]) == {
         "evidence_quote_valid": False,
         "schema_issues": ["evidence_quote"],

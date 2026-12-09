@@ -1,12 +1,14 @@
-# Google Play collection protocol
+# Multi-source collection protocol
 
-The current published scope is Google Play reviews for the Urban Company India app. Other collectors may remain in the research CLI, but the publication exporter, reconciler and validator reject non-Play evidence. A source is counted only after a run returns records, deduplication completes and the run is recorded.
+The published evidence combines Google Play and Apple App Store reviews with a small curated Reddit sample. The workflow targets up to 2,500 Google Play reviews, fetches available Apple RSS pages, and can query Reddit only through an already-approved OAuth Data API app. The existing curated Reddit sample remains a separate, explicitly described input. A source is counted only after records return, deduplication completes and the dataset validator passes.
 
 ## Initial source plan
 
 | Source | Method | Constraints / caveats |
 |---|---|---|
 | Google Play India | Bounded public review feed via `google-play-scraper` for package `com.urbanclap.urbanclap` | Count is a maximum, not a guaranteed yield; pagination/ranking and language affect coverage; respect source terms and rate limits |
+| Apple App Store India | Public customer-review RSS feed for Urban Company app ID `1032480595` | At most 10 available pages; feed may be intermittent and language may be unknown |
+| Reddit | Existing curated public search excerpts; optional OAuth Data API search | Current curated sample is small; automated search requires an already-approved app and credentials; no unauthenticated fallback or access bypass |
 
 ## Run log requirements
 

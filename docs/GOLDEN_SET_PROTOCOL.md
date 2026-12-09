@@ -10,7 +10,7 @@ After a collection run, execute:
 python -m uc_discovery.cli sample-golden --count 40 --seed 20261208
 ```
 
-The command writes `exports/golden_set_candidates.csv`. When successful Google Play AI labels exist, it samples from those records so blind human labels can be matched to model predictions for holdout evaluation; AI predictions are not included in the annotation file. If no AI labels exist, it falls back to a general Google Play sample and prints a warning that it cannot support AI holdout evaluation yet. It round-robins across available language/rating strata using a deterministic hash order, records those strata in the annotation file and assigns alternating rows to development and holdout. The sample is reproducible for a fixed database and seed; it is not statistically representative.
+The command writes `exports/golden_set_candidates.csv`. When quote/schema-valid AI labels exist, it samples across available source/language/rating strata so blind human labels can be matched to model predictions for holdout evaluation; AI predictions are not included in the annotation file. If no valid AI labels exist, it falls back to a general public-evidence sample and prints a warning that it cannot support AI holdout evaluation yet. It round-robins across available strata using a deterministic hash order and assigns alternating rows to development and holdout. The sample is reproducible for a fixed database and seed; it is not statistically representative.
 
 ## Annotation procedure
 1. Hide or ignore any AI outputs while annotating.
