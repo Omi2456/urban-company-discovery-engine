@@ -90,13 +90,25 @@ def sample_golden(
 ):
     """Create a source-balanced, PII-redacted human-annotation candidate sample."""
     conn = connect()
+    ai_labelled_total = conn.execute(
+        """SELECT COUNT(*) FROM ai_labels
+           WHERE COALESCE(error,'')='' AND labels_json!='{}'"""
+    ).fetchone()[0]
     sources = [r[0] for r in conn.execute("SELECT DISTINCT source FROM evidence ORDER BY source")]
     pools = {}
     for source in sources:
-        pools[source] = conn.execute(
-            "SELECT id,source,source_type,published_at,rating,title,text FROM evidence WHERE source=?",
-            (source,),
-        ).fetchall()
+        if ai_labelled_total:
+            pools[source] = conn.execute(
+                """SELECT e.id,e.source,e.source_type,e.published_at,e.rating,e.title,e.text
+                   FROM evidence e JOIN ai_labels a ON a.evidence_id=e.id
+                   WHERE e.source=? AND COALESCE(a.error,'')='' AND a.labels_json!='{}'""",
+                (source,),
+            ).fetchall()
+        else:
+            pools[source] = conn.execute(
+                "SELECT id,source,source_type,published_at,rating,title,text FROM evidence WHERE source=?",
+                (source,),
+            ).fetchall()
         pools[source] = sorted(
             pools[source],
             key=lambda row: hashlib.sha256(f"{seed}:{row['id']}".encode()).hexdigest(),
@@ -136,7 +148,8 @@ def sample_golden(
            "development":sum(i%2==0 for i in range(len(selected))),
            "holdout":sum(i%2==1 for i in range(len(selected))),
            "path":str(path),
-           "warning":"Best-effort PII redaction is not perfect. Human labels must be completed independently; AI predictions are intentionally omitted."})
+           "ai_labelled_pool":ai_labelled_total,
+           "warning":("Candidates were sampled from successfully AI-labelled records, but AI predictions are intentionally omitted from the annotation file. " if ai_labelled_total else "No AI labels existed; this is a general evidence sample and will not overlap the model holdout. ") + "Best-effort PII redaction is not perfect. Human labels must be completed independently."})
 
 
 @app.command()
