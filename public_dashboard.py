@@ -153,7 +153,12 @@ with tabs[1]:
             ("Which service categories appear in the evidence?", "category", "Service categories"),
             ("Are needs planned, reactive or avoided?", "planned_reactive_or_avoided", "Need context"),
             ("What do people explicitly say about repeat behaviour?", "repeat_evidence", "Explicit repeat evidence"),
-            ("What household and acquisition context is stated?", "household_context", "Household context"),
+            ("What household context is explicitly stated?", "household_context", "Household context"),
+            ("Which cities are explicitly named?", "city", "Explicitly stated city"),
+            ("Which acquisition channels are explicitly mentioned?", "acquisition_channel", "Acquisition channel"),
+            ("What expectations are stated before service?", "expectation", "Explicit expectation phrases"),
+            ("What outcomes are explicitly reported?", "outcome", "Reported outcome phrases"),
+            ("What workarounds or alternatives are mentioned?", "alternative_or_workaround", "Explicit alternatives and workarounds"),
         ]
         for question, field, title in question_specs:
             values = [str(row.get(field,"unknown") or "unknown") for row in labelled["labels"]]
@@ -164,7 +169,7 @@ with tabs[1]:
             denom = len(labelled)
             known_denom = len(valid)
             unknown_count = denom - known_denom
-            counts = pd.Series(valid).value_counts() if valid else pd.Series(dtype=int)
+            counts = pd.Series(valid).value_counts().head(12) if valid else pd.Series(dtype=int)
             with st.expander(question, expanded=(field=="friction_theme")):
                 st.caption(f"{title}: each row shows numerator / known denominator (records with an explicit non-unknown label for this field). The full labelled corpus denominator is {denom}; {unknown_count} records are unknown / unstated for this field.")
                 if counts.empty:
