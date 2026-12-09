@@ -7,6 +7,7 @@
 | Workstream | Current verified state | Next action | Owner |
 |---|---|---|---|
 | Public corpus | 870 rows: 811 Play Store, 43 Apple App Store, 16 Reddit manual excerpts | Improve source diversity and inspect recoverability of the historical 7,266-row snapshot; do not inflate counts | Engine |
+| Additional public sources | 5 Trustpilot and 2 Reddit excerpts curated in `data/public_review_seed.csv`; not yet imported into the published snapshot | Add the seed import step after the active AI collection run completes, then verify manifest counts | Engine |
 | Corpus adequacy | Useful for exploratory app-friction hypotheses; not sufficient for repeat-booking root-cause claims | Add a visible adequacy/bias assessment and broaden permitted source mix | Engine |
 | AI extraction | 32 detailed labels; schema 32/32 clean; exact quotes 32/32 valid | Extend to at least 40 if quota and source mix allow | Engine |
 | Human golden set | No independent human labels yet | Owner labels the annotation artifact without viewing AI predictions | Project owner |
