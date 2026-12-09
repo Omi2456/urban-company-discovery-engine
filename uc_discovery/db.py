@@ -23,6 +23,19 @@ CREATE TABLE IF NOT EXISTS evidence (
  metadata_json TEXT DEFAULT '{}'
 );
 CREATE INDEX IF NOT EXISTS idx_evidence_source ON evidence(source);
+CREATE TABLE IF NOT EXISTS ai_attempts (
+ id INTEGER PRIMARY KEY AUTOINCREMENT,
+ evidence_id TEXT NOT NULL REFERENCES evidence(id),
+ pass_name TEXT NOT NULL,
+ provider TEXT NOT NULL,
+ model TEXT NOT NULL,
+ prompt_version TEXT NOT NULL,
+ raw_output TEXT DEFAULT '',
+ normalized_output TEXT DEFAULT '',
+ error TEXT DEFAULT '',
+ created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_ai_attempts_evidence ON ai_attempts(evidence_id);
 CREATE INDEX IF NOT EXISTS idx_evidence_date ON evidence(published_at);
 CREATE INDEX IF NOT EXISTS idx_evidence_category ON evidence(category);
 CREATE TABLE IF NOT EXISTS collection_runs (
