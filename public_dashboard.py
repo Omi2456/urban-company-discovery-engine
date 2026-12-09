@@ -26,6 +26,7 @@ st.markdown("""
 <div class="uc-kicker">Consumer growth · Public evidence</div>
 <div class="uc-title">What brings customers back?</div>
 <div class="uc-sub">An evidence-first exploration of public conversations about home services in India—from need recognition and provider choice to service outcomes, workarounds and repeat consideration.</div>
+<div class="uc-sub"><a href="https://github.com/Omi2456/urban-company-discovery-engine/blob/main/AI_EVIDENCE_LOG.md" target="_blank">Read the AI Evidence Log and validation methodology ↗</a></div>
 """, unsafe_allow_html=True)
 
 if not DATA_PATH.exists():
