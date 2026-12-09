@@ -182,7 +182,57 @@ with tabs[1]:
                     support["exact_model_quote"] = support["labels"].map(lambda x: x.get("evidence_quote", "") if isinstance(x, dict) else "")
                     cols = [x for x in ["record_id","source","published_at","excerpt","exact_model_quote","source_url"] if x in support.columns]
                     st.dataframe(support[cols].head(8), use_container_width=True, hide_index=True, column_config={"source_url":st.column_config.LinkColumn("Source",display_text="Open source")})
-        st.caption("These are counts of labelled public records, not people or bookings. Every category count uses the same detailed-labelled-record denominator; fields with unknown values should be interpreted cautiously.")
+        # Multi-label decision factors: denominator is records with at least one
+        # explicitly extracted factor; counts can exceed the denominator because
+        # one record may mention several factors.
+        factor_counts = {}
+        factor_support = {}
+        factor_denominator = 0
+        trigger_rows = []
+        for _, item in labelled.iterrows():
+            labels = item.get("labels", {}) if isinstance(item.get("labels", {}), dict) else {}
+            factors = labels.get("decision_factors", [])
+            if isinstance(factors, list):
+                clean_factors = sorted({str(value).strip() for value in factors if str(value).strip()})
+                if clean_factors:
+                    factor_denominator += 1
+                    for factor in clean_factors:
+                        factor_counts[factor] = factor_counts.get(factor, 0) + 1
+                        factor_support.setdefault(factor, []).append(item)
+            trigger = str(labels.get("need_or_trigger", "") or "").strip()
+            if trigger and trigger.lower() not in ("unknown", "not stated", "none"):
+                trigger_rows.append({
+                    "record_id": item.get("record_id", ""),
+                    "source": item.get("source", ""),
+                    "need_or_trigger": trigger,
+                    "excerpt": item.get("excerpt", ""),
+                    "source_url": item.get("source_url", ""),
+                })
+        with st.expander("What explicit factors shape provider choice?", expanded=False):
+            st.caption(f"Numerator = records mentioning each factor. Denominator = records with at least one explicitly extracted decision factor ({factor_denominator}); factors are multi-select, so percentages need not sum to 100%.")
+            if factor_counts:
+                factor_table = pd.DataFrame([
+                    {"Decision factor": key, "Numerator": value,
+                     "Denominator": factor_denominator,
+                     "Share": f"{value}/{factor_denominator} ({value/factor_denominator:.1%})"}
+                    for key, value in sorted(factor_counts.items(), key=lambda pair: pair[1], reverse=True)
+                ])
+                st.dataframe(factor_table, use_container_width=True, hide_index=True)
+                selected_factor = st.selectbox("Supporting records for factor", ["All factors"] + list(factor_counts), key="factor_support")
+                selected_records = labelled if selected_factor == "All factors" else pd.DataFrame(factor_support[selected_factor])
+                st.dataframe(selected_records[[col for col in ["record_id", "source", "excerpt", "source_url"] if col in selected_records.columns]].head(8),
+                             use_container_width=True, hide_index=True,
+                             column_config={"source_url": st.column_config.LinkColumn("Source", display_text="Open source")})
+            else:
+                st.info("No explicit decision-factor labels are available yet.")
+        with st.expander("What needs or triggers are explicitly described?", expanded=False):
+            st.caption(f"{len(trigger_rows)} of {len(labelled)} detailed-labelled records contain a non-unknown need/trigger description.")
+            if trigger_rows:
+                st.dataframe(pd.DataFrame(trigger_rows).head(20), use_container_width=True, hide_index=True,
+                             column_config={"source_url": st.column_config.LinkColumn("Source", display_text="Open source")})
+            else:
+                st.info("No explicit need/trigger descriptions are available yet.")
+        st.caption("These are counts of labelled public records, not people or bookings. Category counts use explicit known labels; decision-factor counts are multi-label and use their own stated denominator. Unknown values are never imputed.")
 
 with tabs[2]:
     st.subheader("Search the source-linked evidence")
