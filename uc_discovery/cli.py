@@ -130,7 +130,10 @@ def sample_golden(
     fields = ["split","annotation_id","source","source_type","source_url","published_at","rating",
               "title","text","annotator_code","relevance","first_hand","brand_context",
               "category","city","journey_stage","friction_theme","repeat_evidence",
-              "planned_reactive_or_avoided","evidence_quote","notes"]
+              "planned_reactive_or_avoided","decision_factors","need_or_trigger",
+              "expectation","outcome","alternative_or_workaround",
+              "recommendation_source","household_context","acquisition_channel",
+              "evidence_quote","notes"]
     with path.open("w",encoding="utf-8-sig",newline="") as handle:
         writer = csv.DictWriter(handle,fieldnames=fields)
         writer.writeheader()
@@ -173,7 +176,10 @@ def import_human_labels(path: Path):
     conn.close()
     label_fields = ["relevance","first_hand","brand_context","category","city",
                     "journey_stage","friction_theme","repeat_evidence",
-                    "planned_reactive_or_avoided","evidence_quote"]
+                    "planned_reactive_or_avoided","decision_factors","need_or_trigger",
+                    "expectation","outcome","alternative_or_workaround",
+                    "recommendation_source","household_context","acquisition_channel",
+                    "evidence_quote"]
     imported = skipped = 0
     with path.open(encoding="utf-8-sig", newline="") as handle:
         for row in csv.DictReader(handle):
