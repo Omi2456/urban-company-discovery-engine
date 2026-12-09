@@ -110,3 +110,18 @@ def test_reddit_refreshes_oauth_token_without_logging_credentials():
     assert len(rows) == 1
     assert session.calls[0] == "https://www.reddit.com/api/v1/access_token"
     assert session.calls[1].startswith("https://oauth.reddit.com/")
+
+
+def test_playstore_collector_uses_requested_sort(monkeypatch):
+    from google_play_scraper import Sort
+    from uc_discovery.collectors import playstore
+
+    observed = []
+    def fake_reviews(*args, **kwargs):
+        observed.append(kwargs["sort"])
+        return [], None
+
+    monkeypatch.setattr(playstore, "reviews", fake_reviews)
+    playstore.collect("com.example.app", count=1, lang="en", sort="relevant")
+    playstore.collect("com.example.app", count=1, lang="en", sort="newest")
+    assert observed == [Sort.MOST_RELEVANT, Sort.NEWEST]
