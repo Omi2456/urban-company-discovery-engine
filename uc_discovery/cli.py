@@ -288,11 +288,27 @@ def import_ai_cache(path: Path = typer.Option(Path("public_data/ai_label_cache.j
                 imported_screening += 1
             else:
                 imported_detailed += 1
+    imported_attempts = 0
+    for item in cache.get("attempts",[]):
+        evidence_id = id_map.get(item.get("annotation_id",""))
+        if not evidence_id:
+            skipped += 1
+            continue
+        conn.execute(
+            """INSERT INTO ai_attempts
+               (evidence_id,pass_name,provider,model,prompt_version,raw_output,normalized_output,error,created_at)
+               VALUES (?,?,?,?,?,?,?,?,?)""",
+            (evidence_id,item.get("pass_name","unknown"),item.get("provider","unknown"),
+             item.get("model","unknown"),item.get("prompt_version","unknown"),
+             item.get("raw_output",""),item.get("normalized_output",""),
+             item.get("error",""),item.get("created_at","")),
+        )
+        imported_attempts += 1
     conn.commit()
     conn.close()
     print({"imported_screening":imported_screening,
-           "imported_detailed":imported_detailed,"skipped":skipped,
-           "prompt_version_matched":True})
+           "imported_detailed":imported_detailed,"imported_attempts":imported_attempts,
+           "skipped":skipped,"prompt_version_matched":True})
 
 
 @app.command("export-public")
