@@ -137,12 +137,16 @@ jobs:
         run: |
           python -m uc_discovery.cli stats
           python -m uc_discovery.cli export-public
-      - name: Publish aggregate snapshot and pseudonymous AI cache
+      - name: Validate published CSV against aggregate counts
+        run: |
+          python scripts/validate_public_dataset.py exports/review_evidence.csv exports/public_insights.json exports/dataset_manifest.json
+      - name: Publish aggregate snapshot, dataset manifest and pseudonymous AI cache
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp exports/public_insights.json public_data/public_insights.json
-          for FILE in public_insights.json ai_label_cache.json; do
+          cp exports/dataset_manifest.json public_data/dataset_manifest.json
+          for FILE in public_insights.json dataset_manifest.json ai_label_cache.json; do
             CONTENT="$(base64 -w 0 "public_data/$FILE")"
             SHA="$(gh api "repos/$GITHUB_REPOSITORY/contents/public_data/$FILE" --jq .sha 2>/dev/null || true)"
             if [ -n "$SHA" ]; then
