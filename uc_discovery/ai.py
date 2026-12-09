@@ -215,6 +215,8 @@ def classify(text: str) -> dict:
     labels = json.loads(raw)
     if not isinstance(labels, dict):
         raise ValueError("Model response was not a JSON object.")
+    # Preserve exact model JSON before deterministic normalisation.
+    labels["__raw_model_output"] = raw[:12000]
     return labels
 
 
