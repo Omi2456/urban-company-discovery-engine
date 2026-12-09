@@ -11,11 +11,16 @@
 - Only aggregate-only public_insights.json is read by the dashboard. A separate ai_label_cache.json stores hashed evidence IDs and structured AI labels only, with no text or URLs, so labels can persist across fresh runner sessions. The dashboard does not read this cache or call an LLM on page load.
 - app.py is a local research browser and must not be deployed publicly.
 
+
+## Legacy artifact cleanup
+
+A repository audit found seven retained GitHub Actions artifacts named `uc-discovery-export` from earlier workflow versions. They contain `exports/evidence.json` with full raw review text; one artifact contains 6,833 Google Play records. The current workflow no longer uploads this raw export, but the legacy artifacts remain downloadable until their configured expiry (15 December 2026). Do not share or link these raw artifacts. They were not deleted during this pass because one is the only recovered row-level backup of the historical Play-only dataset; deletion versus secure archival should be decided before expiry. The public 25-word excerpt export and the short-lived annotation sample remain the intended sharing surfaces.
+
 ## API-key handling and quota protection
 
 - API keys are read from environment variables or GitHub Actions secrets. Never commit keys, print them, or put them in frontend code.
 - The default collection workflow does not call the LLM.
-- AI analysis is opt-in through a manual workflow dispatch and limited to 10 records per run.
+- AI analysis is opt-in through a manual workflow dispatch or an explicitly marked `[run-ai]` workflow commit. The current bounded default is up to 40 candidate records per run; actual detailed labels may be lower because pass-1 screening filters candidates and provider limits can stop a batch.
 - The OpenAI-compatible client has automatic retries disabled. A 429 is recorded and stops the current batch immediately; it does not trigger a second format-fallback request.
 - Failed rows are not automatically retried on future collection runs. Retrying requires an explicit retry_failed request after the quota has recovered.
 - The evaluator-facing public dashboard is precomputed and does not consume model quota.
