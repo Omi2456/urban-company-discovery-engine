@@ -555,11 +555,11 @@ def export_review_dataset():
             if row["labels_json"] and row["labels_json"] != "{}" and not row["ai_error"]:
                 try:
                     parsed_labels = json.loads(row["labels_json"])
-                    # Keep raw model responses in the runner-side attempt log only.
-                    parsed_labels.pop("__raw_model_output", None)
-                    screening = parsed_labels.get("screening")
-                    if isinstance(screening, dict):
-                        screening.pop("__raw_model_output", None)
+                    original_quote = parsed_labels.get("evidence_quote", "")
+                    parsed_labels = redact_nested_pii(parsed_labels)
+                    if original_quote and parsed_labels.get("evidence_quote", "") != original_quote:
+                        parsed_labels["evidence_quote"] = ""
+                        parsed_labels["evidence_quote_valid"] = False
                     labels = json.dumps(parsed_labels, ensure_ascii=False)
                 except (TypeError, json.JSONDecodeError):
                     labels = ""
