@@ -4,7 +4,7 @@ An evidence-first discovery pipeline for public conversations about Urban Compan
 
 ## Honest project status
 
-This repository contains collection and analysis code. **No real corpus volume, AI accuracy, customer insight, or user research result is claimed until a collection/evaluation run has completed.** Synthetic examples are not evidence.
+This repository contains a running bounded collection and analysis pipeline. The latest verified corpus volume and AI pilot results are documented in `AI_EVIDENCE_LOG.md`. **No AI accuracy or human-agreement claim is made until independent annotations and a blind holdout evaluation are complete.** Synthetic examples are not evidence.
 
 ## Public AI Evidence Log
 
@@ -12,7 +12,7 @@ See [`AI_EVIDENCE_LOG.md`](AI_EVIDENCE_LOG.md) for collection provenance, AI pil
 
 ## Method and evaluator traceability
 
-See [`docs/ENGINE_METHOD.md`](docs/ENGINE_METHOD.md) for a question-by-question mapping from the project brief to engine fields, unit of analysis, pipeline, quality gates and limitations. The AI pipeline uses a first-pass relevance screen (`uc-screen-v1`) followed by a detailed extractor (`uc-discovery-v5-two-pass`) for candidate records. Deterministic validation checks controlled labels and exact evidence quotes; results remain exploratory until independently human-validated.
+See [`docs/ENGINE_METHOD.md`](docs/ENGINE_METHOD.md) for a question-by-question mapping from the project brief to engine fields, unit of analysis, pipeline, quality gates and limitations. The AI pipeline uses a first-pass relevance screen (`uc-screen-v1`) followed by a detailed extractor (`uc-discovery-v6-token-capped`) for candidate records. Deterministic validation checks controlled labels and exact evidence quotes; results remain exploratory until independently human-validated.
 
 ## Architecture
 
@@ -51,7 +51,7 @@ Play Store count is a per-language maximum, not a guarantee. Pagination may end 
 
 ### GitHub Actions collection
 
-Open **Actions → Collect public evidence → Run workflow**. The workflow targets up to 500 newest English, 300 relevant English and 200 newest Hindi Play Store reviews (actual pagination yield may be lower; duplicate reviews across sort orders are deduplicated), collects from the public Apple RSS feed and uses Reddit OAuth only when approved credentials are configured, audits a deterministic sample of source URLs, and creates a 40-row human-annotation candidate file on the runner. The full raw corpus and research database are never uploaded or committed. The workflow publishes `public_data/review_evidence.csv` to the repository: one source-linked row per collected item, with a best-effort PII-filtered excerpt capped at 25 words, rating/date/language metadata and a pseudonymous record ID. Full raw review text and the SQLite research database remain only on the ephemeral GitHub Actions runner and are not uploaded as artifacts or committed. Dataset field definitions, provenance and limitations are documented in `public_data/README_DATASET.md`. The workflow also creates a 40-row annotation candidate artifact for independent human labelling; those candidates are not ground truth. The AI pilot is opt-in (`run_ai=true`) and source-balanced across available source/language strata; the default collection run does not consume LLM quota. The current workflow default is 30 records, adjustable through `ai_limit`. Each successful detailed label retains the raw model JSON, validated labels and exact quote check; an append-only attempt log preserves model failures and retries by pseudonymous evidence ID. Never place API keys or OAuth credentials in source code, commit history, logs, or chat. Reddit secrets, if you already have approved access, are `REDDIT_CLIENT_ID`, `REDDIT_CLIENT_SECRET`, and `REDDIT_REFRESH_TOKEN` in GitHub Actions secrets. The workflow publishes aggregate dashboard data plus a separate pseudonymous AI-label cache (`public_data/ai_label_cache.json`) containing hashed IDs and labels only—no review text, source URLs or usernames. This allows later collection runs to restore prior labels and continue incrementally.
+Open **Actions → Collect public evidence → Run workflow**. The workflow targets up to 500 newest English, 300 relevant English and 200 newest Hindi Play Store reviews (actual pagination yield may be lower; duplicate reviews across sort orders are deduplicated), collects from the public Apple RSS feed and uses Reddit OAuth only when approved credentials are configured, audits a deterministic sample of source URLs, and creates up to 40 human-annotation candidate rows from the successfully AI-labelled pool on the runner. The full raw corpus and research database are never uploaded or committed. The workflow publishes `public_data/review_evidence.csv` to the repository: one source-linked row per collected item, with a best-effort PII-filtered excerpt capped at 25 words, rating/date/language metadata and a pseudonymous record ID. Full raw review text and the SQLite research database remain only on the ephemeral GitHub Actions runner and are not uploaded as artifacts or committed. Dataset field definitions, provenance and limitations are documented in `public_data/README_DATASET.md`. The workflow also creates an annotation candidate artifact of up to 40 successfully AI-labelled records for independent human labelling; the actual row count depends on how many detailed labels exist, and the candidates are not ground truth. The AI pilot is opt-in (`run_ai=true`) and source-balanced across available source/language strata; the default collection run does not consume LLM quota. The current workflow default is 30 records, adjustable through `ai_limit`. Each successful detailed label retains the raw model JSON, validated labels and exact quote check; an append-only attempt log preserves model failures and retries by pseudonymous evidence ID. Never place API keys or OAuth credentials in source code, commit history, logs, or chat. Reddit secrets, if you already have approved access, are `REDDIT_CLIENT_ID`, `REDDIT_CLIENT_SECRET`, and `REDDIT_REFRESH_TOKEN` in GitHub Actions secrets. The workflow publishes aggregate dashboard data plus a separate pseudonymous AI-label cache (`public_data/ai_label_cache.json`) containing hashed IDs and labels only—no review text, source URLs or usernames. This allows later collection runs to restore prior labels and continue incrementally.
 
 
 ## Public dashboard deployment
@@ -83,7 +83,7 @@ The candidate file is source-balanced and split into development and holdout row
 
 
 
-- Build a human-labelled sample before looking at model predictions (target at least 20 records; 30 is preferable if time permits).
+- Independently annotate the available AI-labelled sample (target 40 records: approximately 20 development and 20 holdout, if available).
 - Keep a separate blind holdout; never tune prompts on it.
 - Report sample size and per-field agreement/precision/recall/F1 where meaningful.
 - Include disagreements, rejected AI labels, quote failures and examples of uncertainty.
