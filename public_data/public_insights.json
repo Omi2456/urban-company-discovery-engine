@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T09:36:16.278904+00:00",
+  "generated_at": "2026-12-09T11:06:08.542803+00:00",
   "corpus": {
     "records": 952,
     "by_source": {
@@ -31,8 +31,8 @@
           "app_review": 812
         },
         "languages": {
-          "en": 726,
-          "hi": 86
+          "hi": 86,
+          "en": 726
         }
       },
       {
@@ -40,7 +40,7 @@
         "records": 16,
         "first_published": "2024-04-02",
         "last_published": "2026-12-08",
-        "records_with_rating": 16,
+        "records_with_rating": 0,
         "source_types": {
           "manual_public_search_excerpt": 16
         },
@@ -180,18 +180,18 @@
         }
       }
     },
-    "successfully_labelled": 46,
+    "successfully_labelled": 44,
     "labelled_by_source_language": {
-      "google_play|en": 15,
+      "apple_app_store|unknown": 7,
+      "google_play|en": 14,
       "google_play|hi": 8,
-      "reddit|en": 15,
-      "apple_app_store|unknown": 8
+      "reddit|en": 15
     },
     "records_with_schema_issues": 1,
     "prompt_version": "uc-discovery-v6-token-capped",
     "counts": {
       "category": {
-        "unknown": 11,
+        "unknown": 10,
         "cleaning": 10,
         "other": 9,
         "AC repair and servicing": 5,
@@ -199,15 +199,15 @@
         "plumbing": 2,
         "painting": 2,
         "carpentry and handyman": 2,
-        "beauty and grooming": 2
+        "beauty and grooming": 1
       },
       "journey_stage": {
-        "post_service": 10,
         "service_delivery": 10,
+        "post_service": 8,
         "issue_resolution": 8,
+        "unknown": 4,
         "booking_decision": 4,
         "need_recognition": 4,
-        "unknown": 4,
         "information_search": 3,
         "payment": 2,
         "provider_comparison": 1
@@ -216,56 +216,59 @@
         "unknown": 11,
         "reliability_and_punctuality": 7,
         "customer_support_and_recovery": 6,
-        "professional_quality": 5,
         "price_transparency": 5,
-        "scope_and_expectation_mismatch": 3,
+        "professional_quality": 3,
         "trust_and_safety": 3,
+        "scope_and_expectation_mismatch": 3,
         "convenience_and_effort": 2,
         "platform_usability": 2,
         "household_planning": 1,
         "availability_and_matching": 1
       },
       "brand_context": {
-        "urban_company": 19,
+        "urban_company": 17,
         "unclear": 16,
         "general_market": 7,
         "competitor": 4
       },
       "first_hand": {
-        "yes": 34,
-        "unclear": 7,
+        "yes": 33,
+        "unclear": 6,
         "no": 5
       },
       "relevance": {
-        "relevant": 44,
+        "relevant": 42,
         "irrelevant": 2
       },
       "repeat_evidence": {
-        "none": 42,
+        "none": 41,
         "explicit_non_repeat": 2,
-        "explicit_repeat": 2
+        "explicit_repeat": 1
       },
       "planned_reactive_or_avoided": {
-        "unknown": 21,
-        "planned": 16,
+        "unknown": 20,
+        "planned": 15,
         "reactive": 9
       },
       "recommendation_source": {
-        "unknown": 46
+        "unknown": 44
       },
       "household_context": {
-        "unknown": 44,
+        "unknown": 42,
         "family_household": 2
       },
       "acquisition_channel": {
-        "unknown": 43,
+        "unknown": 41,
         "direct_brand": 3
       }
     },
     "exact_quote_checks": {
       "checked": 46,
-      "valid": 45
-    }
+      "valid": 44
+    },
+    "analysis_usable_records": 44,
+    "detailed_outputs_returned": 46,
+    "excluded_from_analysis": 2
   },
   "human_annotation": {
     "labelled_records": 0,
@@ -448,11 +451,12 @@
     }
   },
   "limitations": [
-    "Public reviews and forum posts are self-selected and are not representative of all customers.",
-    "Public complaints and praise do not establish whether a customer booked again within 90 days.",
-    "AI labels are exploratory until checked against an independently human-labelled holdout set.",
-    "URL reachability does not prove authorship or continued visibility of source content.",
-    "Counts describe collected public records, not unique Urban Company customers or bookings.",
-    "Reddit includes a small manually curated public search-index excerpt sample, not a full automated post/comment corpus."
+    "The dataset combines public app reviews and a small Reddit sample; it is not representative of all customers.",
+    "A public review or discussion is not a verified completed home-service booking or a unique customer.",
+    "Source coverage, ranking, language and date windows differ; cross-source counts are not directly comparable.",
+    "Public reviews are self-selected and overrepresent people motivated to leave feedback.",
+    "Review text cannot establish whether a customer booked again within 90 days; that requires linked booking-cohort data.",
+    "AI labels are exploratory until independently checked against a human-labelled holdout set.",
+    "URL reachability does not prove authorship or continued visibility of an individual review."
   ]
 }

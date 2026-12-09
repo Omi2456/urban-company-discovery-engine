@@ -2,9 +2,8 @@
 
 ## Data boundaries
 
-- Collect only publicly accessible Google Play reviews, Apple's public customer-review RSS feed, and Reddit public RSS search results.
+- The public publication permits Google Play reviews, Apple App Store reviews and the existing curated Reddit sample. Automated Reddit collection is allowed only through an already-approved OAuth Data API app; never use access-control bypasses. The validator rejects unsupported source types.
 - Do not use logged-in Urban Company accounts, private groups, paywalls, CAPTCHA bypasses, browser cookies, or unauthorised APIs.
-- Reddit's public RSS feeds were discontinued in November 2026 and unauthenticated JSON endpoints are not used. Automated Reddit collection requires an already-approved OAuth Data API app and refresh token; otherwise it is explicitly skipped. A separate 16-record public search-index excerpt seed is manually curated, source-linked and clearly marked as a convenience sample; it is not a full-post scrape. No cookies, browser sessions, password grants, proxies, or access-control bypasses are used.
 - Reviewer usernames and profile data are not retained.
 - The public repository and public dashboard must not contain the SQLite research database, full raw review corpus, source URLs, usernames or direct source identifiers.
 - A 40-row, best-effort PII-redacted annotation sample may be uploaded as a short-lived GitHub Actions artifact. It contains pseudonymous IDs, no source URLs or author metadata, and redacts common email, phone, URL and long numeric identifiers. This is a small research sample, not a guarantee of perfect anonymisation.
@@ -20,7 +19,7 @@ A repository audit found seven retained GitHub Actions artifacts named `uc-disco
 
 - API keys are read from environment variables or GitHub Actions secrets. Never commit keys, print them, or put them in frontend code.
 - The default collection workflow does not call the LLM.
-- AI analysis is opt-in through a manual workflow dispatch or an explicitly marked `[run-ai]` workflow commit. The current bounded default is up to 40 candidate records per run; actual detailed labels may be lower because pass-1 screening filters candidates and provider limits can stop a batch.
+- AI analysis is opt-in through a manual workflow dispatch or an explicitly marked `[run-ai]` workflow commit. The current bounded default is up to 100 records per run; actual detailed labels may be lower because pass-1 screening filters candidates and provider limits can stop a batch.
 - The OpenAI-compatible client has automatic retries disabled. A 429 is recorded and stops the current batch immediately; it does not trigger a second format-fallback request.
 - Failed rows are not automatically retried on future collection runs. Retrying requires an explicit retry_failed request after the quota has recovered.
 - The evaluator-facing public dashboard is precomputed and does not consume model quota.
@@ -36,8 +35,6 @@ A repository audit found seven retained GitHub Actions artifacts named `uc-disco
 
 ## Operational limitations
 
-- Apple RSS is an undocumented public feed with a limited recent-review window, intermittent empty pages, and no guarantee of complete coverage.
-- Reddit has discontinued public RSS and is transitioning Data API access. New public API access requests closed October 31, 2026; only already-approved app access may be usable. The manual search-index seed is limited and non-representative; disclose that it is not an automated Reddit corpus.
-- Google Play pagination can return fewer reviews than the requested maximum.
+- Google Play pagination can return fewer reviews than the requested maximum. Ranking and language filters affect which reviews are returned.
 - Public conversations are self-selected and cannot establish population-level booking or retention rates.
-- A successful workflow run means the steps completed; it does not mean all sources returned records or that AI classification was accurate. Always report actual per-source counts and AI success/failure counts.
+- A successful workflow run means the steps completed; it does not mean AI classification was accurate. Always report actual review counts, language/rating coverage, AI success/failure counts and exact quote validity.

@@ -1,47 +1,30 @@
 # Project execution tracker
 
-**Purpose:** Internal execution control for the NextLeap Urban Company graduation project. This is not part of the AI Evidence Log. Update statuses only after verification.
+**Purpose:** Track the NextLeap Urban Company project. Mark work complete only when supported by evidence.
 
-## Engine release
+## Discovery engine
 
-| Workstream | Current verified state | Next action | Owner |
+| Workstream | Current state | Remaining action | Owner |
 |---|---|---|---|
-| Public corpus | 870 rows: 811 Play Store, 43 Apple App Store, 16 Reddit manual excerpts | Improve source diversity and inspect recoverability of the historical 7,266-row snapshot; do not inflate counts | Engine |
-| Additional public sources | 5 Trustpilot and 2 Reddit excerpts curated in `data/public_review_seed.csv`; not yet imported into the published snapshot | Add the seed import step after the active AI collection run completes, then verify manifest counts | Engine |
-| Corpus adequacy | Useful for exploratory app-friction hypotheses; not sufficient for repeat-booking root-cause claims | Add a visible adequacy/bias assessment and broaden permitted source mix | Engine |
-| AI extraction | 32 detailed labels; schema 32/32 clean; exact quotes 32/32 valid | Extend to at least 40 if quota and source mix allow | Engine |
-| Human golden set | No independent human labels yet | Owner labels the annotation artifact without viewing AI predictions | Project owner |
-| Holdout evaluation | Evaluation code exists; no human holdout matches yet | Import labels and publish field/per-label metrics and disagreements | Engine + owner |
-| Evaluator dashboard | Streamlit read-only dashboard code exists; live deployment not verified | Deploy on Streamlit Community Cloud and smoke-test without API key | Project owner |
-| Legacy artifact privacy | Seven prior Actions artifacts contain full raw review text; current workflow no longer uploads them; expiry 15 Dec 2026 | Decide whether to delete after preserving only a privacy-filtered export; do not share raw artifact links | Project owner + engine |
-| Primary research | Survey/interview source files not present in repo | Add anonymised actual responses and interview notes; no invented records | Project owner |
-| Insight promotion | No final opportunity should be claimed from current public corpus alone | Triangulate human-checked public evidence with primary research and counterexamples | Joint |
+| Public corpus | 952 records: 812 Google Play, 124 Apple App Store, 16 curated Reddit; checksum and aggregate snapshot reconcile | Run the updated collection workflow and report actual yield | Engine / project owner |
+| Source scope | Google Play and Apple reviews plus a small curated Reddit sample; optional Reddit API requires approved OAuth access | Keep platform coverage, methods and limitations visible | Complete |
+| AI labels | 46 detailed outputs; 44 pass quote/schema checks, 2 excluded (4.6% usable coverage) | Expand the bounded batch toward 100 valid labels if quota permits | Engine / project owner |
+| Human evaluation | 0 independent labels; 0 holdout scores | Independently label a frozen development/holdout sample before any accuracy claim | Project owner |
+| Dashboard | Read-only Streamlit app; integrity checks and optional grounded chat; 35 tests pass | Merge the pull request, then deploy on Streamlit Community Cloud and test the live app | Project owner |
+| Benchmark | Direct comparison to Rohit's repo documented in `ROHIT_BENCHMARK_AND_UC_BUILD_PLAN.md` | Close validation gaps; do not claim equivalent scale/evaluation | Joint |
+| Data adequacy | Useful for app-friction hypotheses; insufficient for service-level or 90-day retention claims | Use interviews and authorized cohort data for the core business question | Project owner |
 
-## Project delivery beyond the engine
+## Product project beyond the engine
 
-| Deliverable | Evidence required before marking complete |
+| Deliverable | What is required to complete it |
 |---|---|
-| Business metric decomposition | Explicit 90-day cohort definition, customer-side behaviours, measurable leading indicators and data limitations |
-| Primary research | 5–6 qualifying UC customers, returners and non-returners, more than one service category, total bookings recorded |
-| Problem definition | Segment, journey moment, root cause, workaround, user value and business rationale supported by triangulation |
-| AI-native MVP | Publicly deployed, real task works, no booking/messaging/account actions and no UC scraping |
-| MVP user testing | At least 3 target users attempt real tasks; observed outcomes and iteration log |
-| Success and guardrails | Business metric, leading indicators, guardrails, tool-choice evaluation and anti-unnecessary-service measure |
-| Risks | Solution-specific failure modes and mitigations |
-| Final deck | Maximum 10 slides; engine explanation, metric, findings, research, problem, MVP/testing, metrics, risks and limitations |
+| Problem definition | Segment, journey moment, root cause, workaround, user value and business rationale triangulated with actual research |
+| Primary research | Interviews with qualifying Urban Company customers, including returners and non-returners across service categories; preserve consent and anonymise notes |
+| Business metric | Define the 90-day repeat-booking cohort and leading indicators using authorized booking data |
+| AI-native MVP | Deploy a real target-user task with clear safety/privacy guardrails; no account or booking actions unless separately designed and authorized |
+| MVP user testing | At least three target users complete real tasks; record observations and iterations |
+| Final deck | Concise story: problem, evidence, research, MVP, test results, success measures, risks and limitations |
 
-## Owner-only actions (do not automate or fabricate)
+## Owner-only inputs
 
-1. Independently annotate the generated golden-set CSV. Preserve annotation IDs and development/holdout split; do not look at model predictions before submitting labels.
-2. Upload anonymised primary-research survey responses and interview notes that were actually collected. Remove names, phone numbers, addresses and booking documents.
-3. Complete qualifying interviews and MVP tests with real participants if these have not yet happened.
-
-## Definition of done for the engine
-
-- Dataset integrity checks pass and the dashboard states the corpus unit of analysis.
-- Source mix, dates, language, source types, AI-label coverage, missingness and bias are visible.
-- Research questions show numerators, denominators, unknowns, source links and counterexamples.
-- At least 40 detailed AI labels have passed schema and exact-quote checks, or the shortfall and reason are explicitly documented.
-- Human labels are independent; holdout is frozen; field-level and per-label metrics, confusion and disagreements are reported.
-- Read-only dashboard works without a model API key and source links are smoke-tested.
-- No claim is made that public reviews estimate the 90-day repeat-booking rate.
+Do not fabricate interviews, survey responses, human annotations, cohort metrics or user-test results. Add only anonymised records that were actually collected, and provide internal booking data only when its use is authorized.

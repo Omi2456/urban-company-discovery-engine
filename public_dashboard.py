@@ -24,8 +24,8 @@ st.markdown("""
 </style>
 <div class="uc-line"></div>
 <div class="uc-kicker">Consumer growth · Public evidence</div>
-<div class="uc-title">What brings customers back?</div>
-<div class="uc-sub">An evidence-first exploration of public conversations about home services in India—from need recognition and provider choice to service outcomes, workarounds and repeat consideration.</div>
+<div class="uc-title">What should Urban Company explore next?</div>
+<div class="uc-sub">An evidence-first exploration of public Urban Company app reviews and discussions. This self-selected sample can surface hypotheses; it cannot stand in for the full home-service journey or booking history.</div>
 <div class="uc-sub"><a href="https://github.com/Omi2456/urban-company-discovery-engine/blob/main/AI_EVIDENCE_LOG.md" target="_blank">Read the AI Evidence Log and validation methodology ↗</a></div>
 """, unsafe_allow_html=True)
 
@@ -125,7 +125,7 @@ if not df.empty:
             st.error(reason)
         st.warning("Evidence findings and chat are disabled until the published CSV, manifest and aggregate snapshot agree.")
     with st.expander("Actual CSV source counts"):
-        st.dataframe(pd.DataFrame([{"Source": k, "CSV rows": int(v)} for k, v in actual_counts.items()]), use_container_width=True, hide_index=True)
+        st.dataframe(pd.DataFrame([{"Source": k, "CSV rows": int(v)} for k, v in actual_counts.items()]), width="stretch", hide_index=True)
 
 tabs = st.tabs(["Overview", "Research questions", "Evidence browser", "Research chat", "Coverage & bias", "Method & limitations"])
 
@@ -140,14 +140,18 @@ with tabs[0]:
             "Latest published": x.get("last_published") or "Unknown",
             "Rated": x.get("records_with_rating",0),
             "Languages": ", ".join(f"{k}: {v}" for k,v in x.get("languages",{}).items())
-        } for x in coverage]), use_container_width=True, hide_index=True)
+        } for x in coverage]), width="stretch", hide_index=True)
     st.subheader("AI pipeline status")
     screen = pilot.get("screening", {})
     x,y,z = st.columns(3)
     x.metric("Pass 1 screened", f"{screen.get('successfully_screened',0):,}")
     y.metric("Pass 1 candidates", f"{screen.get('candidate_records',0):,}")
     z.metric("Pass 2 labelled", f"{pilot.get('successfully_labelled',0):,}")
-    st.caption(f"Prompt versions: {screen.get('prompt_version','unknown')} / {pilot.get('prompt_version','unknown')}. A valid exact evidence quote is required; AI outputs remain exploratory until blind human holdout evaluation.")
+    st.caption(f"Prompt versions: {screen.get('prompt_version','unknown')} / {pilot.get('prompt_version','unknown')}. Only labels with a valid exact quote and clean schema enter research findings; all AI outputs remain exploratory until blind human holdout evaluation.")
+    excluded = int(pilot.get("excluded_from_analysis", 0))
+    returned = int(pilot.get("detailed_outputs_returned", pilot.get("successfully_labelled", 0) + excluded))
+    if excluded:
+        st.info(f"{excluded} of {returned} detailed model outputs were excluded because their quote or schema checks failed.")
     pass2_relevance = pilot.get("counts", {}).get("relevance", {})
     pass2_irrelevant = int(pass2_relevance.get("irrelevant", 0))
     if pass2_irrelevant:
@@ -158,7 +162,7 @@ with tabs[0]:
     elif attempts.get("failed_attempts", 0):
         st.caption(f"{attempts.get('failed_attempts', 0)} failed AI attempts are preserved in the audit trail and are excluded from successful label counts.")
     if screen.get("by_source_language"):
-        st.dataframe(pd.DataFrame([{"Source / language":k,**v} for k,v in screen["by_source_language"].items()]), use_container_width=True, hide_index=True)
+        st.dataframe(pd.DataFrame([{"Source / language":k,**v} for k,v in screen["by_source_language"].items()]), width="stretch", hide_index=True)
     attempts = data.get("ai_attempt_history", {})
     if attempts:
         st.subheader("AI attempt audit trail")
@@ -166,24 +170,24 @@ with tabs[0]:
         ax.metric("Total model attempts", f"{attempts.get('total_attempts',0):,}")
         ay.metric("Failed attempts preserved", f"{attempts.get('failed_attempts',0):,}")
         if attempts.get("by_pass"):
-            st.dataframe(pd.DataFrame([{"Pass":k,"Attempts":v.get("attempts",0),"Failures":v.get("failures",0)} for k,v in attempts["by_pass"].items()]),use_container_width=True,hide_index=True)
+            st.dataframe(pd.DataFrame([{"Pass":k,"Attempts":v.get("attempts",0),"Failures":v.get("failures",0)} for k,v in attempts["by_pass"].items()]),width="stretch",hide_index=True)
     st.subheader("Human evaluation")
     holdout = human.get("holdout_evaluation", {})
     st.write(f"Blind holdout records matched: **{holdout.get('matched_items',0)}**")
     if holdout.get("matched_items"):
-        st.dataframe(pd.DataFrame([{"Field":k,"n":v.get("n",0),"Agreement":v.get("agreement"),"Macro precision":v.get("macro_precision"),"Macro recall":v.get("macro_recall"),"Macro F1":v.get("macro_f1"),"Human unknown excluded":v.get("human_unknown_excluded",0)} for k,v in holdout.get("fields",{}).items()]), use_container_width=True, hide_index=True)
+        st.dataframe(pd.DataFrame([{"Field":k,"n":v.get("n",0),"Agreement":v.get("agreement"),"Macro precision":v.get("macro_precision"),"Macro recall":v.get("macro_recall"),"Macro F1":v.get("macro_f1"),"Human unknown excluded":v.get("human_unknown_excluded",0)} for k,v in holdout.get("fields",{}).items()]), width="stretch", hide_index=True)
         per_label_rows = []
         for field, metrics in holdout.get("fields", {}).items():
             for label, score in metrics.get("per_label", {}).items():
                 per_label_rows.append({"Field":field,"Label":label,"Support":score.get("support",0),"Precision":score.get("precision"),"Recall":score.get("recall"),"F1":score.get("f1")})
         if per_label_rows:
             with st.expander("Per-label performance and class-level errors"):
-                st.dataframe(pd.DataFrame(per_label_rows),use_container_width=True,hide_index=True)
+                st.dataframe(pd.DataFrame(per_label_rows),width="stretch",hide_index=True)
         disagreements = holdout.get("disagreements", [])
         if disagreements:
             with st.expander(f"Human–AI disagreements ({len(disagreements)} shown)"):
                 st.caption("Pseudonymous annotation IDs only; inspect the original source before deciding whether a prompt or taxonomy change is justified.")
-                st.dataframe(pd.DataFrame(disagreements),use_container_width=True,hide_index=True)
+                st.dataframe(pd.DataFrame(disagreements),width="stretch",hide_index=True)
         by_source = holdout.get("by_source", {})
         if by_source:
             with st.expander("Holdout performance by source"):
@@ -191,13 +195,13 @@ with tabs[0]:
                 for source, result in by_source.items():
                     for field, metrics in result.get("fields", {}).items():
                         rows.append({"Source":source,"Field":field,"n":metrics.get("n",0),"Agreement":metrics.get("agreement"),"Macro F1":metrics.get("macro_f1")})
-                st.dataframe(pd.DataFrame(rows),use_container_width=True,hide_index=True)
+                st.dataframe(pd.DataFrame(rows),width="stretch",hide_index=True)
         quote_checks = holdout.get("human_quote_checks", {})
         st.caption(f"Human-annotated exact quotes: {quote_checks.get('valid',0)}/{quote_checks.get('checked',0)} valid; {quote_checks.get('invalid',0)} invalid.")
         qualitative = holdout.get("qualitative_fields", {})
         if qualitative:
             st.caption("Free-text and multi-label annotations are counted but not scored with exact-match F1.")
-            st.dataframe(pd.DataFrame([{"Qualitative field":k,"Human-labelled n":v.get("human_annotated_n",0)} for k,v in qualitative.items()]), use_container_width=True, hide_index=True)
+            st.dataframe(pd.DataFrame([{"Qualitative field":k,"Human-labelled n":v.get("human_annotated_n",0)} for k,v in qualitative.items()]), width="stretch", hide_index=True)
     else:
         st.info("No independent human holdout labels are present. Accuracy is not reported.")
 
@@ -259,13 +263,13 @@ with tabs[1]:
                                           "All labelled records":[denom]*len(counts)})
                     chart["Share of known labels"] = chart["Numerator"].map(lambda n: f"{n}/{known_denom} ({n/known_denom:.1%})" if known_denom else "0/0")
                     chart["Share of all labelled records"] = chart["Numerator"].map(lambda n: f"{n}/{denom} ({n/denom:.1%})" if denom else "0/0")
-                    st.dataframe(chart, use_container_width=True, hide_index=True)
+                    st.dataframe(chart, width="stretch", hide_index=True)
                     chosen = st.selectbox("Inspect supporting evidence", ["All labels"]+list(counts.index), key=f"support_{field}")
                     support = labelled if chosen=="All labels" else labelled[labelled["labels"].map(lambda x: str(x.get(field,"unknown"))==chosen)]
                     support = support.copy()
                     support["exact_model_quote"] = support["labels"].map(lambda x: x.get("evidence_quote", "") if isinstance(x, dict) else "")
                     cols = [x for x in ["record_id","source","published_at","excerpt","exact_model_quote","source_url"] if x in support.columns]
-                    st.dataframe(support[cols].head(8), use_container_width=True, hide_index=True, column_config={"source_url":st.column_config.LinkColumn("Source",display_text="Open source")})
+                    st.dataframe(support[cols].head(8), width="stretch", hide_index=True, column_config={"source_url":st.column_config.LinkColumn("Source",display_text="Open source")})
         # Multi-label decision factors: denominator is records with at least one
         # explicitly extracted factor; counts can exceed the denominator because
         # one record may mention several factors.
@@ -301,23 +305,23 @@ with tabs[1]:
                      "Share": f"{value}/{factor_denominator} ({value/factor_denominator:.1%})"}
                     for key, value in sorted(factor_counts.items(), key=lambda pair: pair[1], reverse=True)
                 ])
-                st.dataframe(factor_table, use_container_width=True, hide_index=True)
+                st.dataframe(factor_table, width="stretch", hide_index=True)
                 selected_factor = st.selectbox("Supporting records for factor", ["All factors"] + list(factor_counts), key="factor_support")
                 selected_records = labelled if selected_factor == "All factors" else pd.DataFrame(factor_support[selected_factor])
                 st.dataframe(selected_records[[col for col in ["record_id", "source", "excerpt", "source_url"] if col in selected_records.columns]].head(8),
-                             use_container_width=True, hide_index=True,
+                             width="stretch", hide_index=True,
                              column_config={"source_url": st.column_config.LinkColumn("Source", display_text="Open source")})
             else:
                 st.info("No explicit decision-factor labels are available yet.")
         with st.expander("What needs or triggers are explicitly described?", expanded=False):
             st.caption(f"{len(trigger_rows)} of {len(labelled)} detailed-labelled records contain a non-unknown need/trigger description.")
             if trigger_rows:
-                st.dataframe(pd.DataFrame(trigger_rows).head(20), use_container_width=True, hide_index=True,
+                st.dataframe(pd.DataFrame(trigger_rows).head(20), width="stretch", hide_index=True,
                              column_config={"source_url": st.column_config.LinkColumn("Source", display_text="Open source")})
             else:
                 st.info("No explicit need/trigger descriptions are available yet.")
         st.subheader("Compare candidate friction areas")
-        st.caption("This is a descriptive comparison of the current 32-record AI pilot—not an opportunity ranking. Counts are records, not customers. No area is human-validated yet.")
+        st.caption(f"This is a descriptive comparison of {len(labelled)} quote-verified, schema-clean records—not an opportunity ranking. Counts are records, not customers. No area is human-validated yet.")
         opportunity_rows = []
         known_friction = labelled.copy()
         known_friction["friction_theme"] = known_friction["labels"].map(lambda item: str(item.get("friction_theme", "unknown") or "unknown") if isinstance(item, dict) else "unknown")
@@ -339,7 +343,7 @@ with tabs[1]:
             })
         if opportunity_rows:
             opportunity_table = pd.DataFrame(opportunity_rows).sort_values(["Records", "Sources represented"], ascending=False)
-            st.dataframe(opportunity_table, use_container_width=True, hide_index=True)
+            st.dataframe(opportunity_table, width="stretch", hide_index=True)
             st.caption("Interpretation: a higher count only means more mentions in this selected, uneven public sample. Source diversity is a robustness check, not proof of prevalence. Explicit repeat mentions are not 90-day cohort outcomes.")
         else:
             st.info("No explicit friction themes are available for comparison yet.")
@@ -369,7 +373,7 @@ with tabs[2]:
         view = view.copy()
         view["exact_model_quote"] = view["labels"].map(lambda x: x.get("evidence_quote", "") if isinstance(x, dict) else "")
         cols = [x for x in ["record_id","source","source_type","published_at","rating","language","excerpt","exact_model_quote","ai_status","source_url"] if x in view.columns]
-        st.dataframe(view[cols].head(300), use_container_width=True, hide_index=True, height=560, column_config={"source_url":st.column_config.LinkColumn("Original source",display_text="Open")})
+        st.dataframe(view[cols].head(300), width="stretch", hide_index=True, height=560, column_config={"source_url":st.column_config.LinkColumn("Original source",display_text="Open")})
         st.download_button("Download filtered evidence (CSV)", view[cols].to_csv(index=False).encode("utf-8"), "uc_filtered_evidence.csv", "text/csv")
 
 with tabs[3]:
@@ -426,7 +430,7 @@ with tabs[3]:
                         st.markdown(f"**[{item['id']}] · {item['source']} · {item['date']}**")
                         st.write(item["excerpt"])
                 st.markdown("**Retrieved source records**")
-                st.dataframe(ranked[[x for x in ["record_id","source","published_at","excerpt","source_url"] if x in ranked.columns]],use_container_width=True,hide_index=True,column_config={"source_url":st.column_config.LinkColumn("Source",display_text="Open")})
+                st.dataframe(ranked[[x for x in ["record_id","source","published_at","excerpt","source_url"] if x in ranked.columns]],width="stretch",hide_index=True,column_config={"source_url":st.column_config.LinkColumn("Source",display_text="Open")})
         if not get_groq_key():
             st.caption("To enable model-generated answers, add GROQ_API_KEY in the app's Streamlit secrets. Without it, grounded retrieval remains available.")
 
@@ -438,32 +442,32 @@ with tabs[4]:
     else:
         source_counts = df["source"].astype(str).value_counts()
         total_rows = len(df)
-        app_store_rows = int(source_counts.get("google_play", 0) + source_counts.get("apple_app_store", 0))
-        app_store_share = app_store_rows / total_rows if total_rows else 0
-        reddit_rows = int(source_counts.get("reddit", 0))
         labelled_rows = int(df["ai_status"].eq("labelled").sum())
         label_rate = labelled_rows / total_rows if total_rows else 0
         m1, m2, m3, m4 = st.columns(4)
-        m1.metric("App-store share", f"{app_store_share:.1%}", help="Google Play plus Apple App Store records / all published records.")
-        m2.metric("Reddit records", f"{reddit_rows:,}", help="Current Reddit records are manual public search-index excerpts, not a complete automated corpus.")
+        m1.metric("Public evidence records", f"{total_rows:,}", help="Public reviews and discussions; not unique customers or verified bookings.")
+        m2.metric("Source links checked (prior run)", f"{audit.get('sampled_records', 0):,}")
         m3.metric("Detailed AI coverage", f"{labelled_rows:,}/{total_rows:,}", f"{label_rate:.1%} of corpus")
         m4.metric("Human-validated records", f"{human.get('labelled_records', 0):,}")
+        quote_checks = manifest.get("exact_quote_checks", {})
+        if quote_checks.get("checked"):
+            st.caption(f"Published quote check: {quote_checks.get('valid', 0)}/{quote_checks.get('checked', 0)} exact model quotes valid. Invalid outputs are excluded from research counts.")
         st.subheader("Observed source mix")
         source_table = pd.DataFrame([
             {"Source": name.replace("_", " ").title(), "Records": int(count),
              "Share of corpus": f"{int(count)/total_rows:.1%}" if total_rows else "0%"}
             for name, count in source_counts.items()
         ])
-        st.dataframe(source_table, use_container_width=True, hide_index=True)
-        st.subheader("Rating skew (app reviews only)")
-        rated = df[df["rating"].astype(str).str.fullmatch(r"[1-5]")]
+        st.dataframe(source_table, width="stretch", hide_index=True)
+        st.subheader("Rating mix (Google Play sample)")
+        rated = df[df["source"].eq("google_play") & df["rating"].astype(str).str.fullmatch(r"[1-5]")]
         if not rated.empty:
             rating_counts = rated["rating"].astype(str).value_counts().reindex(["1", "2", "3", "4", "5"], fill_value=0)
             st.dataframe(pd.DataFrame([
-                {"Star rating": f"{stars} star", "Records": int(count), "Share of rated app reviews": f"{int(count)/len(rated):.1%}"}
+                {"Star rating": f"{stars} star", "Records": int(count), "Share of rated Google Play reviews": f"{int(count)/len(rated):.1%}"}
                 for stars, count in rating_counts.items()
-            ]), use_container_width=True, hide_index=True)
-            st.caption(f"{len(rated):,} app reviews have ratings. The 16 current Reddit excerpts are unstarred. This is the distribution of people who chose to leave an app review—not customer satisfaction prevalence.")
+            ]), width="stretch", hide_index=True)
+            st.caption(f"{len(rated):,} Google Play reviews have ratings. This is the distribution of people who chose to leave an app review—not customer satisfaction prevalence.")
         st.subheader("What the AI-labelled sample actually contains")
         labelled_df = df[df["ai_status"].eq("labelled")].copy()
         if not labelled_df.empty:
@@ -473,35 +477,35 @@ with tabs[4]:
             brand_counts = labelled_df["brand_context"].value_counts(dropna=False)
             repeat_counts = labelled_df["repeat_evidence"].value_counts(dropna=False)
             c1.caption("Brand context among detailed-labelled records")
-            c1.dataframe(pd.DataFrame({"Brand context": brand_counts.index, "Records": brand_counts.values}), use_container_width=True, hide_index=True)
+            c1.dataframe(pd.DataFrame({"Brand context": brand_counts.index, "Records": brand_counts.values}), width="stretch", hide_index=True)
             c2.caption("Explicit repeat evidence among detailed-labelled records")
-            c2.dataframe(pd.DataFrame({"Repeat evidence": repeat_counts.index, "Records": repeat_counts.values}), use_container_width=True, hide_index=True)
+            c2.dataframe(pd.DataFrame({"Repeat evidence": repeat_counts.index, "Records": repeat_counts.values}), width="stretch", hide_index=True)
             missing_rows = []
             for field in ["city", "household_context", "acquisition_channel", "recommendation_source"]:
                 values = labelled_df[field].astype(str).str.lower()
                 known = int((~values.isin(["unknown", "not_stated", "none", ""])).sum())
                 missing_rows.append({"Dimension": field.replace("_", " ").title(), "Explicitly known": known, "Unknown / unstated": len(labelled_df)-known})
-            st.caption("Segment dimensions are shown only when explicitly stated in the source; subreddit, language and reviewer assumptions are not used to infer them.")
-            st.dataframe(pd.DataFrame(missing_rows), use_container_width=True, hide_index=True)
+            st.caption("Segment dimensions are shown only when explicitly stated; language and reviewer assumptions are not used to infer them.")
+            st.dataframe(pd.DataFrame(missing_rows), width="stretch", hide_index=True)
             if "friction_theme" in labelled_df["labels"].iloc[0]:
                 friction_rows = []
                 for _, row in labelled_df.iterrows():
                     labels = row.get("labels", {})
                     theme = str(labels.get("friction_theme", "unknown") or "unknown")
-                    friction_rows.append({"Source": row.get("source", "unknown"), "Friction theme": theme})
+                    friction_rows.append({"record_id": row.get("record_id", ""), "Rating": row.get("rating", "unknown"), "Friction theme": theme})
                 friction_frame = pd.DataFrame(friction_rows)
                 friction_frame = friction_frame[~friction_frame["Friction theme"].str.lower().isin(["unknown", "not_stated", "none", ""])]
                 if not friction_frame.empty:
-                    st.subheader("Friction themes by source (AI-labelled pilot only)")
-                    st.caption("Counts are labelled public records, not customer prevalence. This cross-source view is descriptive; sample sizes are too small and uneven for source-level comparisons or opportunity ranking.")
-                    cross = pd.crosstab(friction_frame["Friction theme"], friction_frame["Source"])
-                    st.dataframe(cross, use_container_width=True)
+                    st.subheader("Friction themes by rating (AI-labelled pilot only)")
+                    st.caption("Counts are labelled public records, not customer prevalence. The AI-labelled sample is small and rating-skewed; this view is descriptive, not an opportunity ranking.")
+                    friction_frame["Rating"] = friction_frame["Rating"].map(lambda value: f"{value} star" if str(value).isdigit() else "unknown")
+                    cross = pd.crosstab(friction_frame["Friction theme"], friction_frame["Rating"])
+                    st.dataframe(cross, width="stretch")
         st.subheader("Coverage gaps that constrain the conclusion")
         gaps = [
-            "The corpus is dominated by app-store reviews; app feedback is not proof of a completed home-service booking.",
-            "Reddit is a small manually curated search-index excerpt sample; the URL audit found access restrictions from the runner.",
-            "No meaningful coverage is currently published from complaint forums, Trustpilot, YouTube comments, broader social conversations or public shareholder/earnings materials.",
-            "Public sources over-represent people motivated to post. Satisfied customers who quietly do not return are not observable.",
+            "The sample combines Google Play, Apple App Store and a small curated Reddit set; source collection and coverage differ.",
+            "A review or discussion may describe the app, support, or one service incident; it is not a verified completed booking.",
+            "Reviews are self-selected and skew toward people motivated to post; satisfied silent customers are not observable.",
             "The corpus has no customer-level anchor booking, later completed booking, refund/redo exclusion or 90-day cohort denominator.",
             "AI labels are a small convenience pilot; independent human labels and holdout scores are not yet available."
         ]
@@ -509,17 +513,17 @@ with tabs[4]:
             st.markdown(f"- {gap}")
         st.warning("Product decision: use this dataset to generate interview hypotheses and identify questions to investigate—not to select a final root cause, quantify customer prevalence, or claim an effect on 90-day repeat booking.")
         st.subheader("What would make the evidence decision-grade?")
-        st.markdown("- Broaden permitted source types and preserve source-level provenance; prioritise sources describing actual home-service journeys rather than adding app reviews alone.\n- Increase detailed labels with source-balanced sampling, then independently annotate a frozen development/holdout sample.\n- Triangulate public evidence with the required 5–6 qualifying customer interviews, including both returners and non-returners across categories.\n- Keep silent non-returners explicit as an unobserved population; only internal cohort data could measure their prevalence or the 90-day outcome.")
+        st.markdown("- If app-friction ranking is important, expand Google Play coverage across ratings, dates and English/Hindi; record actual pagination yield.\n- Increase detailed labels, then independently annotate a frozen development/holdout sample.\n- Triangulate with the required 5–6 qualifying customer interviews, including returners and non-returners across categories.\n- Keep silent non-returners explicit as unobserved; only authorized internal cohort data can measure their prevalence or the 90-day outcome.")
     st.divider()
 
 with tabs[5]:
     st.subheader("Method, evidence quality and limitations")
-    st.markdown("- Public Google Play and Apple App Store reviews are app feedback, not verified completed-service transactions.\n- Reddit items may include manually curated search-index excerpts; these are not a representative post/comment sample.\n- AI labels are exploratory until independently annotated and evaluated on a blind holdout.\n- Exact model quotes are checked against original collected text before publication.\n- Source URLs are useful for traceability, but a reachable listing does not prove every individual review remains visible.\n- City, household, referral and repeat fields are only populated when explicit; unknown is not imputed.\n- Public posts over-represent people motivated to post. Satisfied silent users are not observable.\n- Public review data cannot calculate the 90-day repeat-booking metric; that requires internal booking/cohort data.")
+    st.markdown("- Evidence combines public Google Play and Apple App Store reviews with a small curated Reddit sample.\n- Collection coverage differs by source; counts across sources are not directly comparable.\n- App feedback and public discussions are not verified completed-service transactions.\n- AI labels are exploratory until independently annotated and evaluated on a blind holdout.\n- Exact model quotes are checked against original collected text before publication.\n- Source URLs support traceability, but reachability does not prove each item remains visible.\n- City, household, referral and repeat fields are populated only when explicit; unknown is not imputed.\n- Public posts over-represent people motivated to share feedback. Silent customers are not observable.\n- Public evidence cannot calculate the 90-day repeat-booking metric; that requires internal booking/cohort data.")
     st.subheader("Historical AI pilot runs")
     history = data.get("historical_ai_pilots", [])
     if history:
-        st.dataframe(pd.DataFrame([{"Run":x.get("run_id"),"Model":x.get("model"),"Screened":x.get("screened",0),"Candidates":x.get("candidates",0),"Detailed labels":x.get("detailed_labels",0),"Failures":x.get("screening_failures",0)} for x in history]),use_container_width=True,hide_index=True)
+        st.dataframe(pd.DataFrame([{"Run":x.get("run_id"),"Model":x.get("model"),"Screened":x.get("screened",0),"Candidates":x.get("candidates",0),"Detailed labels":x.get("detailed_labels",0),"Failures":x.get("screening_failures",0)} for x in history]),width="stretch",hide_index=True)
     st.subheader("Source URL audit")
-    st.write(f"Sampled {audit.get('sampled_records',0)} URLs. Access restrictions (e.g. HTTP 403) are not classified as broken links.")
+    st.write(f"Prior collection run sampled {audit.get('sampled_records',0)} URLs. Access restrictions (e.g. HTTP 403) are not classified as broken links; rerun the audit after the next collection.")
     st.json(audit)
     st.caption(f"Aggregate export generated: {data.get('generated_at','not available')} · Independent research prototype, not affiliated with Urban Company.")

@@ -1,21 +1,18 @@
-# Collection protocol and source register
+# Multi-source collection protocol
 
-This project intentionally separates the ability to collect from the evidence that has actually been collected. A source is not counted as collected until a collector run has returned records, deduplication has completed and the run is recorded.
+The published evidence combines Google Play and Apple App Store reviews with a small curated Reddit sample. The workflow targets up to 2,500 Google Play reviews, fetches available Apple RSS pages, and can query Reddit only through an already-approved OAuth Data API app. The existing curated Reddit sample remains a separate, explicitly described input. A source is counted only after records return, deduplication completes and the dataset validator passes.
 
 ## Initial source plan
 
 | Source | Method | Constraints / caveats |
 |---|---|---|
-| Google Play | Bounded public review collector using google-play-scraper | Confirm package ID; source terms and rate limits apply; collector currently requests a bounded newest-review page |
-| Apple App Store | Public customer-review RSS feed | Feed has limited pagination/coverage; app ID must be verified |
-| Reddit | Public, permitted search/API or manually curated public links | No login bypass, scraping private communities or evading rate limits |
-| YouTube | Official YouTube Data API | API key and quota required; only collect public comments returned by the API |
-| Consumer forums | Public pages/endpoints where access is permitted | Review site terms, robots and copyright; avoid bulk copying |
-| Company disclosures | Public annual reports, investor presentations and earnings-call materials | Use for company-level context, not as individual customer evidence |
+| Google Play India | Bounded public review feed via `google-play-scraper` for package `com.urbanclap.urbanclap` | Count is a maximum, not a guaranteed yield; pagination/ranking and language affect coverage; respect source terms and rate limits |
+| Apple App Store India | Public customer-review RSS feed for Urban Company app ID `1032480595` | At most 10 available pages; feed may be intermittent and language may be unknown |
+| Reddit | Existing curated public search excerpts; optional OAuth Data API search | Current curated sample is small; automated search requires an already-approved app and credentials; no unauthenticated fallback or access bypass |
 
 ## Run log requirements
 
-For every source/run, capture: start/end time, query or app ID, date window, attempted/fetched/unique/duplicate/excluded/error counts, pagination/limits, collector version, and reason for any source being skipped.
+For every run, capture: start/end time, package, sort/language/country, date window, attempted/fetched/unique/duplicate/excluded/error counts, pagination/limits and collector version.
 
 ## Inclusion and exclusion
 

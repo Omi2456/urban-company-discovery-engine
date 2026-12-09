@@ -10,7 +10,7 @@ After a collection run, execute:
 python -m uc_discovery.cli sample-golden --count 40 --seed 20261208
 ```
 
-The command writes `exports/golden_set_candidates.csv`. When successful AI labels exist, it samples from those AI-labelled records so the blind human labels can be matched to model predictions for holdout evaluation; AI predictions are not included in the annotation file. If no AI labels exist, it falls back to a general evidence sample and prints a warning that it cannot support AI holdout evaluation yet. It balances candidates across available source platforms using a deterministic hash order and assigns alternating rows to development and holdout. The sample is reproducible for a fixed database and seed; it is not a statistically representative sample.
+The command writes `exports/golden_set_candidates.csv`. When quote/schema-valid AI labels exist, it samples across available source/language/rating strata so blind human labels can be matched to model predictions for holdout evaluation; AI predictions are not included in the annotation file. If no valid AI labels exist, it falls back to a general public-evidence sample and prints a warning that it cannot support AI holdout evaluation yet. It round-robins across available strata using a deterministic hash order and assigns alternating rows to development and holdout. The sample is reproducible for a fixed database and seed; it is not statistically representative.
 
 ## Annotation procedure
 1. Hide or ignore any AI outputs while annotating.
@@ -52,4 +52,4 @@ python -m uc_discovery.cli evaluate --split development
 The import stores human labels separately from AI labels. Do not add model predictions to the human-label columns. For the final report, evaluate the frozen holdout split separately; do not use development rows as the headline score. The import preserves the split in the human-label record. Use `--split holdout` for the final diagnostic; use `--split development` only while iterating. Do not use the all-rows score as the headline result.
 
 
-The `recommendation_source`, `household_context`, and `acquisition_channel` fields directly support the brief's questions about who customers turn to and differences by household/acquisition source. Expect substantial unknowns in public posts; do not fill gaps using subreddit membership or demographics. Validate these dimensions in primary interviews.
+The `recommendation_source`, `household_context`, and `acquisition_channel` fields directly support the brief's questions about who customers turn to and differences by household/acquisition source. Expect substantial unknowns in app reviews; do not fill gaps using language, ratings or demographics. Validate these dimensions in primary interviews.

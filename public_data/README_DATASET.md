@@ -1,33 +1,30 @@
-# Public evidence dataset
+# Public Urban Company discovery evidence
 
-This folder contains the inspectable, source-linked evidence snapshot used by the Urban Company discovery pipeline.
+This folder contains the privacy-filtered, multi-source evidence snapshot used by the discovery dashboard.
 
 ## Files
-- `review_evidence.csv`: one row per collected public evidence item. The repository version contains a maximum 25-word excerpt, a source URL, publication date, rating where available, language, and pseudonymous record ID. It does not contain author handles or the full raw review text.
-- `public_insights.json`: aggregate-only source coverage, label counts, validation diagnostics and URL-audit summary.
-- `ai_label_cache.json`: pseudonymous structured AI label cache and attempt/failure metadata. Raw model payloads and full source text are not published here.
-- `dataset_manifest.json`: actual CSV row count, per-source counts, AI status counts, exact-quote validation counts and SHA-256 checksum. The dashboard verifies the CSV against this manifest.
 
-## How to read the CSV
-- `record_id` is a one-way hash-derived identifier; it is not a customer identifier.
-- `source_url` points to the public source/listing used by the collector. A reachable listing does not prove that every individual item remains visible.
-- `excerpt` is a short, PII-filtered extract capped at 25 words per item. It is not the complete original review.
-- `ai_status=labelled` means an AI label exists for that record; it does not mean a human validated it.
-- `not_labelled` and `failed` are deliberately distinct. Failed AI requests are not silently counted as screened or labelled.
-- Missing category, city, household context, acquisition channel or repeat behaviour means the source did not establish it. Do not infer these attributes.
+- `review_evidence.csv`: one row per source record, with a maximum 25-word PII-filtered excerpt, public URL, metadata and pseudonymous record ID. Full text and author handles are not published.
+- `public_insights.json`: aggregate coverage, AI label counts, validation diagnostics and source URL audit.
+- `ai_label_cache.json`: pseudonymous evidence IDs and structured AI labels/attempt metadata; no source text or URLs.
+- `dataset_manifest.json`: actual row count, source counts, AI status, quote checks and CSV SHA-256. The dashboard verifies these against the published files.
 
-## Provenance and limitations
-The primary automated source is public Google Play app reviews for Urban Company (India, package `com.urbanclap.urbanclap`). The bounded collection target is 500 newest English reviews, 300 relevant English reviews and 200 newest Hindi reviews; duplicates across sort orders are removed during ingestion. Actual rows may be lower and are recorded in the manifest. The collector uses the public review feed through `google-play-scraper`. Apple App Store RSS and Reddit OAuth collectors are implemented, but availability depends on source pagination/access and configured credentials. Curated Reddit search excerpts are separately identified as manual public-search excerpts; they are not full posts and are not a representative sample.
+## Snapshot and limitations
 
-The collection is an observational public-discussion corpus, not a customer panel, booking dataset or measure of Urban Company's 90-day repeat-booking rate. Reviews over-represent people motivated to post. App-store review text cannot establish the reviewer's household, city, booking history, whether they rebooked within 90 days, or whether a service was completed unless the author explicitly says so.
+The checked snapshot contains 952 unique public records: 812 Google Play, 124 Apple App Store and 16 curated Reddit excerpts. The Reddit sample is small and not a complete automated corpus. Collection methods, date windows, languages and audiences differ by source, so source counts are not directly comparable.
 
-The collector's full raw text and SQLite database remain only in the ephemeral GitHub Actions runner workspace and are not uploaded as artifacts or committed. The public repository contains short excerpts and metadata to make the evidence inspectable while limiting unnecessary republication of full user-generated text. Best-effort PII filtering is not perfect; please report any personal information that remains.
+The manifest contains 46 AI outputs: 44 passed exact-quote validation and 2 failed. Passing the quote/schema checks does not mean the labels were checked by a person. There are no independent human labels or blind holdout scores yet.
+
+`record_id` is a hash-derived source-record identifier, not a customer identifier. `source_url` supports traceability but does not prove continued availability of a particular item. Excerpts are capped at 25 words. Best-effort PII filtering is not perfect; report personal information that remains.
+
+Public posts are self-selected. They are not verified completed bookings, unique customers, or a customer panel, and cannot establish 90-day repeat booking. Missing city, household, acquisition or repeat fields must remain unknown.
 
 ## Reproducibility
-Collection code: `uc_discovery/collectors/`
-Pipeline workflow: `.github/workflows/collect.yml`
-Taxonomy and annotation rules: `taxonomy/` and `docs/ANNOTATION_GUIDE.md`
-Golden-set protocol: `docs/GOLDEN_SET_PROTOCOL.md`
-AI evidence and known limitations: `AI_EVIDENCE_LOG.md`
 
-**Do not report AI labels as validated insights until independent human annotation and a holdout evaluation have been completed and documented.**
+- Collectors: `uc_discovery/collectors/`
+- Workflow: `.github/workflows/collect.yml`
+- Taxonomy and annotation: `taxonomy/` and `docs/ANNOTATION_GUIDE.md`
+- Evaluation protocol: `docs/GOLDEN_SET_PROTOCOL.md`
+- Source-mix adequacy: `docs/DATASET_ADEQUACY.md`
+
+The workflow expands Play coverage, collects Apple RSS pages where available, and includes the existing curated Reddit sample. Reddit API collection is optional and requires an already-approved OAuth app. Raw text and the SQLite research database remain on the short-lived runner and are not published.

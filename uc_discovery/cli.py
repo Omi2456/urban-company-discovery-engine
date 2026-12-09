@@ -16,6 +16,15 @@ from .privacy import redact_pii, redact_nested_pii
 app = typer.Typer(no_args_is_help=True, help="Urban Company evidence-first discovery pipeline")
 
 
+def _usable_public_labels(labels: object) -> bool:
+    """Only promote detailed labels with a valid quote and clean schema to analysis."""
+    return (
+        isinstance(labels, dict)
+        and labels.get("evidence_quote_valid") is True
+        and not labels.get("schema_issues")
+    )
+
+
 @app.command()
 def init():
     conn = connect()
@@ -88,38 +97,51 @@ def sample_golden(
     count: int = typer.Option(40, min=10, max=200),
     seed: str = typer.Option("20261208"),
 ):
-    """Create a source-balanced, PII-redacted human-annotation candidate sample."""
+    """Create a source/language/rating-stratified annotation sample."""
     conn = connect()
-    ai_labelled_total = conn.execute(
-        """SELECT COUNT(*) FROM ai_labels
-           WHERE COALESCE(error,'')='' AND labels_json!='{}'"""
-    ).fetchone()[0]
+    ai_labelled_ids = set()
+    for record in conn.execute(
+        """SELECT a.evidence_id,a.labels_json FROM ai_labels a
+           WHERE COALESCE(a.error,'')='' AND a.labels_json!='{}'"""
+    ):
+        try:
+            parsed = json.loads(record["labels_json"])
+        except (TypeError, json.JSONDecodeError):
+            continue
+        if _usable_public_labels(parsed):
+            ai_labelled_ids.add(record["evidence_id"])
+    ai_labelled_total = len(ai_labelled_ids)
     sources = [r[0] for r in conn.execute("SELECT DISTINCT source FROM evidence ORDER BY source")]
     pools = {}
     for source in sources:
         if ai_labelled_total:
-            pools[source] = conn.execute(
-                """SELECT e.id,e.source,e.source_type,e.source_url,e.published_at,e.rating,e.title,e.text
+            pools[source] = [row for row in conn.execute(
+                """SELECT e.id,e.source,e.source_type,e.source_url,e.published_at,e.rating,e.language,e.title,e.text
                    FROM evidence e JOIN ai_labels a ON a.evidence_id=e.id
                    WHERE e.source=? AND COALESCE(a.error,'')='' AND a.labels_json!='{}'""",
                 (source,),
-            ).fetchall()
+            ).fetchall() if row["id"] in ai_labelled_ids]
         else:
             pools[source] = conn.execute(
-                "SELECT id,source,source_type,source_url,published_at,rating,title,text FROM evidence WHERE source=?",
+                "SELECT id,source,source_type,source_url,published_at,rating,language,title,text FROM evidence WHERE source=?",
                 (source,),
             ).fetchall()
         pools[source] = sorted(
             pools[source],
             key=lambda row: hashlib.sha256(f"{seed}:{row['id']}".encode()).hexdigest(),
         )
+    strata = {}
+    for source in sources:
+        for row in pools[source]:
+            key = (source, row["language"] or "unknown", str(row["rating"] or "unknown"))
+            strata.setdefault(key, []).append(row)
     selected = []
     cursor = 0
     while len(selected) < count:
         added = False
-        for source in sources:
-            if cursor < len(pools[source]) and len(selected) < count:
-                selected.append(pools[source][cursor])
+        for key in sorted(strata):
+            if cursor < len(strata[key]) and len(selected) < count:
+                selected.append(strata[key][cursor])
                 added = True
         if not added:
             break
@@ -127,7 +149,7 @@ def sample_golden(
     conn.close()
     EXPORT_DIR.mkdir(parents=True, exist_ok=True)
     path = EXPORT_DIR / "golden_set_candidates.csv"
-    fields = ["split","annotation_id","source","source_type","source_url","published_at","rating",
+    fields = ["split","annotation_id","source","source_type","source_url","published_at","rating","language",
               "title","excerpt","annotator_code","relevance","first_hand","brand_context",
               "category","city","journey_stage","friction_theme","repeat_evidence",
               "planned_reactive_or_avoided","decision_factors","need_or_trigger",
@@ -138,7 +160,7 @@ def sample_golden(
         writer = csv.DictWriter(handle,fieldnames=fields)
         writer.writeheader()
         for index,row in enumerate(selected):
-            record = {key: row[key] for key in ("source","source_type","source_url","published_at","rating")}
+            record = {key: row[key] for key in ("source","source_type","source_url","published_at","rating","language")}
             record["annotation_id"] = hashlib.sha256(row["id"].encode()).hexdigest()[:20]
             record["title"] = redact_pii(row["title"] or "")
             safe_text = redact_pii(row["text"] or "")
@@ -359,7 +381,7 @@ def import_ai_cache(path: Path = typer.Option(Path("public_data/ai_label_cache.j
 
 @app.command("export-public")
 def export_public():
-    """Export aggregate-only, privacy-conscious dashboard data."""
+    """Export aggregate-only public evidence for the dashboard."""
     from collections import Counter
     from datetime import datetime, timezone
     conn = connect()
@@ -380,17 +402,39 @@ def export_public():
         coverage.append({"source":source,"records":dates["records"],
                          "first_published":dates["first_published"],"last_published":dates["last_published"],
                          "records_with_rating":dates["rated"],"source_types":source_types,"languages":languages})
-    ai_rows = conn.execute(
+    detailed_rows = conn.execute(
         """SELECT a.labels_json,e.source,e.language FROM ai_labels a
            JOIN evidence e ON e.id=a.evidence_id
            WHERE COALESCE(a.error,'')='' AND a.labels_json!='{}'""").fetchall()
+    ai_rows = []
+    excluded_label_records = 0
+    quote_valid = quote_total = 0
+    schema_issue_records = 0
+    for row in detailed_rows:
+        try:
+            labels = json.loads(row["labels_json"])
+        except (TypeError, json.JSONDecodeError):
+            excluded_label_records += 1
+            continue
+        if not isinstance(labels, dict):
+            excluded_label_records += 1
+            continue
+        if "evidence_quote_valid" in labels:
+            quote_total += 1
+            quote_valid += bool(labels["evidence_quote_valid"])
+        schema_issue_records += bool(labels.get("schema_issues"))
+        if _usable_public_labels(labels):
+            ai_rows.append(row)
+        else:
+            excluded_label_records += 1
     screened_success = 0
     screened_candidates = 0
     screened_failed = 0
     screening_by_stratum = {}
     for screen_row in conn.execute(
         """SELECT s.labels_json,s.error,e.source,e.language
-           FROM screening_labels s JOIN evidence e ON e.id=s.evidence_id"""
+           FROM screening_labels s JOIN evidence e ON e.id=s.evidence_id
+           """
     ):
         stratum = str(screen_row["source"]) + "|" + str(screen_row["language"] or "unknown")
         bucket = screening_by_stratum.setdefault(stratum, {"screened":0,"candidates":0,"failed":0})
@@ -409,26 +453,20 @@ def export_public():
                 screened_candidates += 1
                 bucket["candidates"] += 1
     ai_by_stratum = {}
-    schema_issue_records = 0
     counters = {key: Counter() for key in (
         "category","journey_stage","friction_theme","brand_context",
         "first_hand","relevance","repeat_evidence","planned_reactive_or_avoided",
         "recommendation_source","household_context","acquisition_channel")}
-    quote_valid = quote_total = 0
     for row in ai_rows:
         try:
             labels = json.loads(row["labels_json"])
             stratum = str(row["source"]) + "|" + str(row["language"] or "unknown")
             ai_by_stratum[stratum] = ai_by_stratum.get(stratum,0) + 1
-            schema_issue_records += bool(labels.get("schema_issues"))
         except (TypeError, json.JSONDecodeError):
             continue
         for key,counter in counters.items():
             value = str(labels.get(key,"unknown") or "unknown").strip()
             counter[value if value else "unknown"] += 1
-        if "evidence_quote_valid" in labels:
-            quote_total += 1
-            quote_valid += bool(labels["evidence_quote_valid"])
     human_rows = conn.execute("SELECT labels_json FROM human_labels").fetchall()
     human_by_split = {}
     for human_row in human_rows:
@@ -459,7 +497,9 @@ def export_public():
                 "screened": screened_success,
                 "candidates": screened_candidates,
                 "screening_failures": screened_failed,
-                "detailed_labels": len(ai_rows),
+                "detailed_labels": len(detailed_rows),
+                "usable_detailed_labels": len(ai_rows),
+                "excluded_detailed_labels": excluded_label_records,
                 "schema_issue_records": schema_issue_records,
                 "exact_quote_checks": {"checked": quote_total, "valid": quote_valid},
             })
@@ -503,6 +543,8 @@ def export_public():
                 "by_source_language": screening_by_stratum,
             },
             "successfully_labelled": len(ai_rows),
+            "detailed_outputs_returned": len(detailed_rows),
+            "excluded_from_analysis": excluded_label_records,
             "labelled_by_source_language": ai_by_stratum,
             "records_with_schema_issues": schema_issue_records,
             "prompt_version": PROMPT_VERSION,
@@ -529,7 +571,7 @@ def export_public():
 
 @app.command("export-review-dataset")
 def export_review_dataset():
-    """Publish a reviewable, privacy-filtered public-source evidence CSV.
+    """Publish a reviewable, privacy-filtered public evidence CSV.
 
     Excerpts are capped at 25 words per source item. Raw full-text evidence
     remains in the short-lived private workflow artifact, not the repository.
@@ -559,6 +601,7 @@ def export_review_dataset():
             except (TypeError,json.JSONDecodeError):
                 metadata = {}
             labels = ""
+            label_usable = False
             if row["labels_json"] and row["labels_json"] != "{}" and not row["ai_error"]:
                 try:
                     parsed_labels = json.loads(row["labels_json"])
@@ -567,7 +610,15 @@ def export_review_dataset():
                     if original_quote and parsed_labels.get("evidence_quote", "") != original_quote:
                         parsed_labels["evidence_quote"] = ""
                         parsed_labels["evidence_quote_valid"] = False
-                    labels = json.dumps(parsed_labels, ensure_ascii=False)
+                    label_usable = _usable_public_labels(parsed_labels)
+                    if label_usable:
+                        labels = json.dumps(parsed_labels, ensure_ascii=False)
+                    else:
+                        labels = json.dumps({
+                            "evidence_quote_valid": bool(parsed_labels.get("evidence_quote_valid")),
+                            "schema_issues": parsed_labels.get("schema_issues", []),
+                            "excluded_from_analysis": True,
+                        }, ensure_ascii=False)
                 except (TypeError, json.JSONDecodeError):
                     labels = ""
             writer.writerow({
@@ -578,15 +629,18 @@ def export_review_dataset():
                 "excerpt":excerpt,"excerpt_word_count":len(words[:25]),
                 "app_version":metadata.get("app_version",""),
                 "thumbs_up":metadata.get("thumbs_up",""),
-                "ai_provider":row["provider"] if labels else "",
-                "ai_model":row["model"] if labels else "",
-                "ai_prompt_version":row["prompt_version"] if labels else "",
+                "ai_provider":row["provider"] if label_usable else "",
+                "ai_model":row["model"] if label_usable else "",
+                "ai_prompt_version":row["prompt_version"] if label_usable else "",
                 "ai_labels_json":labels,
-                "ai_status":"labelled" if labels else ("failed" if row["ai_error"] else "not_labelled"),
+                "ai_status":"labelled" if label_usable else ("failed" if labels or row["ai_error"] else "not_labelled"),
             })
     print({"public_rows":len(rows),"path":str(path),
            "excerpt_limit_words":25,"raw_full_text_published":False,
-           "ai_labelled_rows":sum(bool(r["labels_json"] and r["labels_json"] != "{}" and not r["ai_error"]) for r in rows)})
+           "ai_labelled_rows":sum(
+               bool(r["labels_json"] and r["labels_json"] != "{}" and not r["ai_error"]
+                    and _usable_public_labels(json.loads(r["labels_json"])))
+               for r in rows)})
 
 
 if __name__ == "__main__":

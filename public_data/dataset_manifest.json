@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T09:36:16.402250+00:00",
+  "generated_at": "2026-12-09T11:06:08.730444+00:00",
   "csv_file": "review_evidence.csv",
   "row_count": 952,
   "unique_record_ids": 952,
@@ -10,7 +10,8 @@
     "reddit": 16
   },
   "ai_status_counts": {
-    "labelled": 46,
+    "failed": 2,
+    "labelled": 44,
     "not_labelled": 906
   },
   "exact_quote_checks": {
@@ -19,11 +20,12 @@
     "invalid": 2
   },
   "excerpt_word_limit": 25,
-  "sha256": "bfeec80f3ef23f6ea9b0f6101d3c1ec778854c7ea46a784fa2c25f56551c3149",
+  "sha256": "abccf60a78ae8a96ce6276e09d5738268d438f22533fa36d28006626263b8818",
   "aggregate_snapshot_matches_csv": true,
   "limitations": [
-    "Rows are public-source records, not unique customers or bookings.",
+    "Rows are public app reviews and a small Reddit sample, not unique customers or verified bookings.",
     "AI labels are not human-validated unless a separate holdout evaluation says so.",
+    "This self-selected, uneven multi-source sample does not represent all Urban Company customers.",
     "A source URL does not prove continued visibility of the individual item."
   ]
 }
