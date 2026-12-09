@@ -111,6 +111,23 @@ jobs:
           name: uc-golden-annotation-sample
           path: exports/golden_set_candidates.csv
           retention-days: 1
+      - name: Export inspectable, excerpt-only review dataset
+        run: python -m uc_discovery.cli export-review-dataset
+      - name: Publish inspectable review dataset to repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          CONTENT="$(base64 -w 0 exports/review_evidence.csv)"
+          SHA="$(gh api "repos/$GITHUB_REPOSITORY/contents/public_data/review_evidence.csv" --jq .sha 2>/dev/null || true)"
+          if [ -n "$SHA" ]; then
+            gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/public_data/review_evidence.csv" \
+              -f message="Publish source-linked, excerpt-only review evidence" \
+              -f content="$CONTENT" -f sha="$SHA"
+          else
+            gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/public_data/review_evidence.csv" \
+              -f message="Publish source-linked, excerpt-only review evidence" \
+              -f content="$CONTENT"
+          fi
       - name: Export aggregate-only public dashboard data
         run: |
           python -m uc_discovery.cli stats
