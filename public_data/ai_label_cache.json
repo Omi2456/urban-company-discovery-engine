@@ -194,22 +194,6 @@
       "labelled_at": "2026-12-09T08:13:42.895593+00:00"
     },
     {
-      "annotation_id": "5a3f82fef90ecae75b93",
-      "source": "apple_app_store",
-      "language": "unknown",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "prompt_version": "uc-screen-v1",
-      "labels": {
-        "relevance": "relevant",
-        "first_hand": "yes",
-        "brand_context": "urban_company",
-        "candidate": true,
-        "reason": "User reports receiving an untrained maid, indicating a service quality issue with Urban Company's home services."
-      },
-      "labelled_at": "2026-12-09T08:14:00.697942+00:00"
-    },
-    {
       "annotation_id": "1de8d5d1a34f52651134",
       "source": "google_play",
       "language": "en",
@@ -306,22 +290,6 @@
       "labelled_at": "2026-12-09T08:15:46.407665+00:00"
     },
     {
-      "annotation_id": "218bfd1246559874f226",
-      "source": "apple_app_store",
-      "language": "unknown",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "prompt_version": "uc-screen-v1",
-      "labels": {
-        "relevance": "relevant",
-        "first_hand": "unclear",
-        "brand_context": "unclear",
-        "candidate": true,
-        "reason": "Mentions high service charges and advises against use, indicating a home-service pricing complaint."
-      },
-      "labelled_at": "2026-12-09T08:16:04.648633+00:00"
-    },
-    {
       "annotation_id": "2796ce7da7ef39aa6a5f",
       "source": "google_play",
       "language": "en",
@@ -386,22 +354,6 @@
       "labelled_at": "2026-12-09T08:17:17.101555+00:00"
     },
     {
-      "annotation_id": "4a23c617f09f68596cb3",
-      "source": "apple_app_store",
-      "language": "unknown",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "prompt_version": "uc-screen-v1",
-      "labels": {
-        "relevance": "relevant",
-        "first_hand": "yes",
-        "brand_context": "competitor",
-        "candidate": false,
-        "reason": "User describes pricing and availability dynamics with Instahelp partners, providing a competitor comparison for home ser"
-      },
-      "labelled_at": "2026-12-09T08:26:14.310300+00:00"
-    },
-    {
       "annotation_id": "83ce98928239fec7aa0a",
       "source": "google_play",
       "language": "en",
@@ -448,22 +400,6 @@
         "reason": "First-hand account of Urban Company AC repair service delivery and technician interaction."
       },
       "labelled_at": "2026-12-09T08:26:47.538390+00:00"
-    },
-    {
-      "annotation_id": "5eeeb9e6adec73894eb2",
-      "source": "apple_app_store",
-      "language": "unknown",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "prompt_version": "uc-screen-v1",
-      "labels": {
-        "relevance": "uncertain",
-        "first_hand": "unclear",
-        "brand_context": "unclear",
-        "candidate": false,
-        "reason": "Generic positive statement without specific service, brand, or context details."
-      },
-      "labelled_at": "2026-12-09T08:27:04.927178+00:00"
     },
     {
       "annotation_id": "fe95a430c891eddbaaaf",
@@ -514,22 +450,6 @@
       "labelled_at": "2026-12-09T08:27:38.192736+00:00"
     },
     {
-      "annotation_id": "8b543f1900984f2830f5",
-      "source": "apple_app_store",
-      "language": "unknown",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "prompt_version": "uc-screen-v1",
-      "labels": {
-        "relevance": "relevant",
-        "first_hand": "yes",
-        "brand_context": "urban_company",
-        "candidate": true,
-        "reason": "User reports 5 years of AC service usage, noting improved professionalism and quality compared to local competitors."
-      },
-      "labelled_at": "2026-12-09T08:27:54.992800+00:00"
-    },
-    {
       "annotation_id": "83fc488fd52b8e816ba9",
       "source": "google_play",
       "language": "en",
@@ -576,22 +496,6 @@
         "reason": "User asks for opinions on Urban Company home cleaning value and pricing, seeking validation or correction."
       },
       "labelled_at": "2026-12-09T08:28:28.986582+00:00"
-    },
-    {
-      "annotation_id": "df814487065ac47b42be",
-      "source": "apple_app_store",
-      "language": "unknown",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "prompt_version": "uc-screen-v1",
-      "labels": {
-        "relevance": "relevant",
-        "first_hand": "yes",
-        "brand_context": "urban_company",
-        "candidate": true,
-        "reason": "Positive first-hand review of Urban Company service delivery and professionalism."
-      },
-      "labelled_at": "2026-12-09T08:28:45.751480+00:00"
     },
     {
       "annotation_id": "5cf1df6f331edc41ac8c",
@@ -642,22 +546,6 @@
       "labelled_at": "2026-12-09T08:29:27.789361+00:00"
     },
     {
-      "annotation_id": "dce74354898947d754a1",
-      "source": "apple_app_store",
-      "language": "unknown",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "prompt_version": "uc-screen-v1",
-      "labels": {
-        "relevance": "relevant",
-        "first_hand": "yes",
-        "brand_context": "urban_company",
-        "candidate": true,
-        "reason": "Reports tile damage by UC cleaner and a dispute over promised cashback being moved to an expired wallet."
-      },
-      "labelled_at": "2026-12-09T08:29:44.593017+00:00"
-    },
-    {
       "annotation_id": "310c184bf8d953d5af8d",
       "source": "google_play",
       "language": "en",
@@ -704,22 +592,6 @@
         "reason": "Expresses intent to hire professional deep cleaning for an apartment, indicating a home service need."
       },
       "labelled_at": "2026-12-09T08:30:18.173170+00:00"
-    },
-    {
-      "annotation_id": "668e4da171de441b4603",
-      "source": "apple_app_store",
-      "language": "unknown",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "prompt_version": "uc-screen-v1",
-      "labels": {
-        "relevance": "relevant",
-        "first_hand": "yes",
-        "brand_context": "unclear",
-        "candidate": true,
-        "reason": "Reports payment taken and service not delivered, indicating a home-service failure and lack of follow-up."
-      },
-      "labelled_at": "2026-12-09T08:30:35.345001+00:00"
     },
     {
       "annotation_id": "f5ce0a96a925f9d85e38",
@@ -770,22 +642,6 @@
       "labelled_at": "2026-12-09T08:31:17.502286+00:00"
     },
     {
-      "annotation_id": "2cc1e9c8bf8e457250f6",
-      "source": "apple_app_store",
-      "language": "unknown",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "prompt_version": "uc-screen-v1",
-      "labels": {
-        "relevance": "irrelevant",
-        "first_hand": "unclear",
-        "brand_context": "unclear",
-        "candidate": false,
-        "reason": "Generic positive statement lacking specific home-service context, brand, or actionable evidence."
-      },
-      "labelled_at": "2026-12-09T08:31:34.506346+00:00"
-    },
-    {
       "annotation_id": "26bc50e253502e5f5b16",
       "source": "google_play",
       "language": "en",
@@ -834,22 +690,6 @@
       "labelled_at": "2026-12-09T08:31:59.129503+00:00"
     },
     {
-      "annotation_id": "885777b6b23b3f7d1541",
-      "source": "apple_app_store",
-      "language": "unknown",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "prompt_version": "uc-screen-v1",
-      "labels": {
-        "relevance": "uncertain",
-        "first_hand": "unclear",
-        "brand_context": "unclear",
-        "candidate": false,
-        "reason": "Mentions AI and sending a person but lacks specific home-service context or brand identification."
-      },
-      "labelled_at": "2026-12-09T08:32:15.973042+00:00"
-    },
-    {
       "annotation_id": "044fce52bc41ea4185e9",
       "source": "google_play",
       "language": "en",
@@ -864,6 +704,646 @@
         "reason": "Mentions water filter delivery delay and dissatisfaction but lacks brand or specific home-service context."
       },
       "labelled_at": "2026-12-09T08:32:24.195902+00:00"
+    },
+    {
+      "annotation_id": "0190da728be5239c7d96",
+      "source": "apple_app_store",
+      "language": "unknown",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "labels": {
+        "relevance": "relevant",
+        "first_hand": "yes",
+        "brand_context": "urban_company",
+        "candidate": true,
+        "reason": "User reports payment loss, unprofessional service, and inaccessible customer support via phone/chatbot."
+      },
+      "labelled_at": "2026-12-09T09:27:21.851240+00:00"
+    },
+    {
+      "annotation_id": "e69b7d3d763a35cee909",
+      "source": "google_play",
+      "language": "en",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "labels": {
+        "relevance": "relevant",
+        "first_hand": "yes",
+        "brand_context": "urban_company",
+        "candidate": true,
+        "reason": "User reports direct dissatisfaction with Urban Company product quality (Elysian Wine Facial) during service delivery."
+      },
+      "labelled_at": "2026-12-09T09:27:40.035729+00:00"
+    },
+    {
+      "annotation_id": "806bf4f7bbd6c46d9556",
+      "source": "google_play",
+      "language": "hi",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "labels": {
+        "relevance": "relevant",
+        "first_hand": "yes",
+        "brand_context": "unclear",
+        "candidate": true,
+        "reason": "User reports positive service quality but cites high price for men's massage, indicating a budget constraint in home ser"
+      },
+      "labelled_at": "2026-12-09T09:27:58.480778+00:00"
+    },
+    {
+      "annotation_id": "26d58f66dbb863c9326b",
+      "source": "reddit",
+      "language": "en",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "labels": {
+        "relevance": "relevant",
+        "first_hand": "unclear",
+        "brand_context": "unclear",
+        "candidate": true,
+        "reason": "Asks about AC servicing booking constraints and extra fees, a specific home-service delivery issue."
+      },
+      "labelled_at": "2026-12-09T09:28:16.798241+00:00"
+    },
+    {
+      "annotation_id": "0cc00d89dae89a5655f7",
+      "source": "apple_app_store",
+      "language": "unknown",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "labels": {
+        "relevance": "relevant",
+        "first_hand": "unclear",
+        "brand_context": "urban_company",
+        "candidate": true,
+        "reason": "Positive feedback on Urban Company service consistency and professional training."
+      },
+      "labelled_at": "2026-12-09T09:28:34.022666+00:00"
+    },
+    {
+      "annotation_id": "6241a683dd887e0f1f70",
+      "source": "google_play",
+      "language": "en",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "labels": {
+        "relevance": "uncertain",
+        "first_hand": "yes",
+        "brand_context": "unclear",
+        "candidate": false,
+        "reason": "Mentions booking, payment, and surcharges but lacks specific brand or home-service context to confirm relevance."
+      },
+      "labelled_at": "2026-12-09T09:28:51.704374+00:00"
+    },
+    {
+      "annotation_id": "e3060f209ef26c269554",
+      "source": "google_play",
+      "language": "hi",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "labels": {
+        "relevance": "irrelevant",
+        "first_hand": "no",
+        "brand_context": "unclear",
+        "candidate": false,
+        "reason": "Statement of professional experience by a service provider, not consumer evidence of home service usage or needs."
+      },
+      "labelled_at": "2026-12-09T09:29:00.559173+00:00"
+    },
+    {
+      "annotation_id": "365ad7ef4cfd1835712e",
+      "source": "reddit",
+      "language": "en",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "labels": {
+        "relevance": "relevant",
+        "first_hand": "unclear",
+        "brand_context": "unclear",
+        "candidate": true,
+        "reason": "Mentions app specification clarity and lack of customer support, indicating a home-service platform issue."
+      },
+      "labelled_at": "2026-12-09T09:29:08.855471+00:00"
+    },
+    {
+      "annotation_id": "2d17f2617c5d16a522fd",
+      "source": "apple_app_store",
+      "language": "unknown",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "labels": {
+        "relevance": "uncertain",
+        "first_hand": "unclear",
+        "brand_context": "unclear",
+        "candidate": false,
+        "reason": "Vague praise without service type, brand, or context to confirm home-service relevance."
+      },
+      "labelled_at": "2026-12-09T09:29:26.985352+00:00"
+    },
+    {
+      "annotation_id": "de62fe752e293297ddc2",
+      "source": "google_play",
+      "language": "en",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "labels": {
+        "relevance": "relevant",
+        "first_hand": "yes",
+        "brand_context": "competitor",
+        "candidate": true,
+        "reason": "User reports specific service delivery failures (latency, no-shows) in the InstaHelp section of a home services app."
+      },
+      "labelled_at": "2026-12-09T09:29:35.472791+00:00"
+    },
+    {
+      "annotation_id": "e560e4c3d736aff7481f",
+      "source": "google_play",
+      "language": "hi",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "labels": {
+        "relevance": "uncertain",
+        "first_hand": "unclear",
+        "brand_context": "unclear",
+        "candidate": false,
+        "reason": "Vague complaint without specifying the service, brand, or context."
+      },
+      "labelled_at": "2026-12-09T09:29:53.039320+00:00"
+    },
+    {
+      "annotation_id": "cafecab3961e12a20709",
+      "source": "apple_app_store",
+      "language": "unknown",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "labels": {
+        "relevance": "uncertain",
+        "first_hand": "unclear",
+        "brand_context": "unclear",
+        "candidate": false,
+        "reason": "Generic satisfaction statement lacks specific service, brand, or context to determine relevance."
+      },
+      "labelled_at": "2026-12-09T09:30:01.756860+00:00"
+    },
+    {
+      "annotation_id": "46fdbfa265bdff77aad8",
+      "source": "google_play",
+      "language": "en",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "labels": {
+        "relevance": "relevant",
+        "first_hand": "yes",
+        "brand_context": "unclear",
+        "candidate": true,
+        "reason": "User reports mismatch between expected and delivered home cleaning scope, citing poor value for money."
+      },
+      "labelled_at": "2026-12-09T09:30:11.202982+00:00"
+    },
+    {
+      "annotation_id": "2df82436b2b8a04dad75",
+      "source": "google_play",
+      "language": "hi",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "labels": {
+        "relevance": "irrelevant",
+        "first_hand": "unclear",
+        "brand_context": "unclear",
+        "candidate": false,
+        "reason": "The text is a nonsensical or unrelated query about job timing, lacking any home-service context."
+      },
+      "labelled_at": "2026-12-09T09:30:28.307032+00:00"
+    },
+    {
+      "annotation_id": "10282b44e51d78858e33",
+      "source": "apple_app_store",
+      "language": "unknown",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "labels": {
+        "relevance": "relevant",
+        "first_hand": "unclear",
+        "brand_context": "unclear",
+        "candidate": true,
+        "reason": "Mentions hidden convenience and service charges, a common home-service payment pain point, but lacks specific brand or c"
+      },
+      "labelled_at": "2026-12-09T09:30:37.311611+00:00"
+    },
+    {
+      "annotation_id": "86ec7848d4a5a3f38a11",
+      "source": "google_play",
+      "language": "en",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "labels": {
+        "relevance": "irrelevant",
+        "first_hand": "no",
+        "brand_context": "unclear",
+        "candidate": false,
+        "reason": "Discusses water purifier filter monitoring, not Urban Company or home service booking/delivery."
+      },
+      "labelled_at": "2026-12-09T09:30:54.557748+00:00"
+    },
+    {
+      "annotation_id": "da1b598935611f3ddcbc",
+      "source": "google_play",
+      "language": "hi",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "labels": {
+        "relevance": "irrelevant",
+        "first_hand": "unclear",
+        "brand_context": "unclear",
+        "candidate": false,
+        "reason": "Mentions 'Army Club' which is not a home service provider; lacks context for Urban Company or comparable services."
+      },
+      "labelled_at": "2026-12-09T09:31:05.378368+00:00"
+    },
+    {
+      "annotation_id": "5b5b59f31e2b2df6e602",
+      "source": "apple_app_store",
+      "language": "unknown",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "labels": {
+        "relevance": "relevant",
+        "first_hand": "yes",
+        "brand_context": "urban_company",
+        "candidate": true,
+        "reason": "Direct negative review citing poor service quality and value for money with Urban Company."
+      },
+      "labelled_at": "2026-12-09T09:31:13.702638+00:00"
+    },
+    {
+      "annotation_id": "b6b6104f09ddad95c77c",
+      "source": "google_play",
+      "language": "en",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "labels": {
+        "relevance": "relevant",
+        "first_hand": "yes",
+        "brand_context": "urban_company",
+        "candidate": true,
+        "reason": "User reports failed issue resolution, lack of solution, and financial loss with Urban Company."
+      },
+      "labelled_at": "2026-12-09T09:31:32.064265+00:00"
+    },
+    {
+      "annotation_id": "021fbf6b61f74b76b4bf",
+      "source": "google_play",
+      "language": "hi",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "labels": {
+        "relevance": "irrelevant",
+        "first_hand": "unclear",
+        "brand_context": "urban_company",
+        "candidate": false,
+        "reason": "Generic mention without substantive home-service context."
+      },
+      "labelled_at": "2026-12-09T09:31:50.805328+00:00"
+    },
+    {
+      "annotation_id": "9bb6b011ec20e7535c13",
+      "source": "apple_app_store",
+      "language": "unknown",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "labels": {
+        "relevance": "uncertain",
+        "first_hand": "unclear",
+        "brand_context": "unclear",
+        "candidate": false,
+        "reason": "Mentions AI assistant location issue but lacks explicit Urban Company or home-service context."
+      },
+      "labelled_at": "2026-12-09T09:31:59.210730+00:00"
+    },
+    {
+      "annotation_id": "bfabc3d49a28dcc6a683",
+      "source": "google_play",
+      "language": "en",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "labels": {
+        "relevance": "irrelevant",
+        "first_hand": "unclear",
+        "brand_context": "unclear",
+        "candidate": false,
+        "reason": "Generic praise without specific service, brand, or context."
+      },
+      "labelled_at": "2026-12-09T09:32:07.549222+00:00"
+    },
+    {
+      "annotation_id": "a3969042fad86d0f8af3",
+      "source": "google_play",
+      "language": "hi",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "labels": {
+        "relevance": "uncertain",
+        "first_hand": "unclear",
+        "brand_context": "unclear",
+        "candidate": false,
+        "reason": "Generic positive statement without specific service, brand, or problem details."
+      },
+      "labelled_at": "2026-12-09T09:32:15.843558+00:00"
+    },
+    {
+      "annotation_id": "e221cc8175ffb1e63b3e",
+      "source": "apple_app_store",
+      "language": "unknown",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "labels": {
+        "relevance": "uncertain",
+        "first_hand": "unclear",
+        "brand_context": "unclear",
+        "candidate": false,
+        "reason": "Generic positive review of home dry cleaning without brand, city, or specific service details."
+      },
+      "labelled_at": "2026-12-09T09:32:24.496049+00:00"
+    },
+    {
+      "annotation_id": "50a329990efd3852c925",
+      "source": "google_play",
+      "language": "en",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "labels": {
+        "relevance": "uncertain",
+        "first_hand": "unclear",
+        "brand_context": "unclear",
+        "candidate": false,
+        "reason": "Generic positive feedback lacks specific service, brand, or context to determine relevance."
+      },
+      "labelled_at": "2026-12-09T09:32:32.803658+00:00"
+    },
+    {
+      "annotation_id": "bbf1636b48a6c58f2228",
+      "source": "google_play",
+      "language": "hi",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "labels": {
+        "relevance": "irrelevant",
+        "first_hand": "unclear",
+        "brand_context": "unclear",
+        "candidate": false,
+        "reason": "The text is incoherent and lacks substantive context regarding home services or Urban Company."
+      },
+      "labelled_at": "2026-12-09T09:32:41.183657+00:00"
+    },
+    {
+      "annotation_id": "11c80ff6794e26a19468",
+      "source": "apple_app_store",
+      "language": "unknown",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "labels": {
+        "relevance": "relevant",
+        "first_hand": "unclear",
+        "brand_context": "competitor",
+        "candidate": true,
+        "reason": "Mentions 'narket' as a better option than a 'fraud company', implying a home-service comparison but lacking specific bra"
+      },
+      "labelled_at": "2026-12-09T09:32:49.483357+00:00"
+    },
+    {
+      "annotation_id": "9c8b0122621b092541c2",
+      "source": "google_play",
+      "language": "en",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "labels": {
+        "relevance": "relevant",
+        "first_hand": "yes",
+        "brand_context": "urban_company",
+        "candidate": true,
+        "reason": "First-hand complaint about Urban Company plumber damaging property and ineffective chatbot support."
+      },
+      "labelled_at": "2026-12-09T09:33:06.807872+00:00"
+    },
+    {
+      "annotation_id": "acad1bdc0a02a89b5ba6",
+      "source": "google_play",
+      "language": "hi",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "labels": {
+        "relevance": "relevant",
+        "first_hand": "unclear",
+        "brand_context": "urban_company",
+        "candidate": true,
+        "reason": "Direct negative sentiment labeling Urban Company as a 'thief company', implying service or payment issues."
+      },
+      "labelled_at": "2026-12-09T09:33:25.005896+00:00"
+    },
+    {
+      "annotation_id": "051a05e3b24b26d53bde",
+      "source": "apple_app_store",
+      "language": "unknown",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "labels": {
+        "relevance": "relevant",
+        "first_hand": "yes",
+        "brand_context": "unclear",
+        "candidate": true,
+        "reason": "Mentions specific home services (gas stove, exhaust fan) and a recommendation, indicating a service delivery context."
+      },
+      "labelled_at": "2026-12-09T09:33:43.358767+00:00"
+    },
+    {
+      "annotation_id": "c8f3eb8fbb6963606362",
+      "source": "google_play",
+      "language": "en",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "labels": {
+        "relevance": "relevant",
+        "first_hand": "unclear",
+        "brand_context": "urban_company",
+        "candidate": true,
+        "reason": "Mentions UC app utility for housewives, indicating positive sentiment and home-service context."
+      },
+      "labelled_at": "2026-12-09T09:34:00.624173+00:00"
+    },
+    {
+      "annotation_id": "baa1108519067c60fbaf",
+      "source": "google_play",
+      "language": "hi",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "labels": {
+        "relevance": "irrelevant",
+        "first_hand": "unclear",
+        "brand_context": "urban_company",
+        "candidate": false,
+        "reason": "The text is a fragmentary search query or typo without substantive evidence of a home-service need or experience."
+      },
+      "labelled_at": "2026-12-09T09:34:18.072364+00:00"
+    },
+    {
+      "annotation_id": "b0036e0db4cd781b02cf",
+      "source": "apple_app_store",
+      "language": "unknown",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "labels": {
+        "relevance": "relevant",
+        "first_hand": "yes",
+        "brand_context": "urban_company",
+        "candidate": true,
+        "reason": "Direct complaint about Urban Company service delay and cancellations for an M1X purifier installation."
+      },
+      "labelled_at": "2026-12-09T09:34:26.352901+00:00"
+    },
+    {
+      "annotation_id": "b535f9a35ca17afa9787",
+      "source": "google_play",
+      "language": "en",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "labels": {
+        "relevance": "uncertain",
+        "first_hand": "unclear",
+        "brand_context": "unclear",
+        "candidate": false,
+        "reason": "Vague complaint about AI uncooperativeness lacks specific home-service context or brand identification."
+      },
+      "labelled_at": "2026-12-09T09:34:43.302958+00:00"
+    },
+    {
+      "annotation_id": "6e393bdc84a2dda44fda",
+      "source": "google_play",
+      "language": "hi",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "labels": {
+        "relevance": "irrelevant",
+        "first_hand": "unclear",
+        "brand_context": "unclear",
+        "candidate": false,
+        "reason": "Generic positive statement without specific home-service context or brand identification."
+      },
+      "labelled_at": "2026-12-09T09:34:51.841631+00:00"
+    },
+    {
+      "annotation_id": "da85eb5aa12fce60b784",
+      "source": "apple_app_store",
+      "language": "unknown",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "labels": {
+        "relevance": "relevant",
+        "first_hand": "yes",
+        "brand_context": "unclear",
+        "candidate": true,
+        "reason": "Reports service non-arrival and lack of communication after rescheduling, indicating a delivery failure."
+      },
+      "labelled_at": "2026-12-09T09:35:00.137606+00:00"
+    },
+    {
+      "annotation_id": "dec1e8d7c95b6bc5f6ba",
+      "source": "google_play",
+      "language": "en",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "labels": {
+        "relevance": "relevant",
+        "first_hand": "yes",
+        "brand_context": "urban_company",
+        "candidate": true,
+        "reason": "First-hand complaint about Urban Company AC repair no-show and maid service reliability issues."
+      },
+      "labelled_at": "2026-12-09T09:35:19.202928+00:00"
+    },
+    {
+      "annotation_id": "2660c555a1a969cc249b",
+      "source": "google_play",
+      "language": "hi",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "labels": {
+        "relevance": "relevant",
+        "first_hand": "yes",
+        "brand_context": "unclear",
+        "candidate": true,
+        "reason": "Describes a negative home service experience involving advance payment and hidden charges for TV pickup/drop."
+      },
+      "labelled_at": "2026-12-09T09:35:36.425030+00:00"
+    },
+    {
+      "annotation_id": "141ec05f58644e239ad0",
+      "source": "apple_app_store",
+      "language": "unknown",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "labels": {
+        "relevance": "uncertain",
+        "first_hand": "unclear",
+        "brand_context": "unclear",
+        "candidate": false,
+        "reason": "Generic positive review of a worker named Sangeeta without specifying the service type, platform, or brand context."
+      },
+      "labelled_at": "2026-12-09T09:35:54.415085+00:00"
+    },
+    {
+      "annotation_id": "3ac554a0535f6dfd9f4d",
+      "source": "google_play",
+      "language": "en",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "labels": {
+        "relevance": "irrelevant",
+        "first_hand": "yes",
+        "brand_context": "unclear",
+        "candidate": false,
+        "reason": "Issue concerns a water purifier app connectivity, not Urban Company or home service delivery."
+      },
+      "labelled_at": "2026-12-09T09:36:02.846393+00:00"
     }
   ],
   "detailed": [
@@ -1279,46 +1759,6 @@
       "labelled_at": "2026-12-09T08:13:52.446672+00:00"
     },
     {
-      "annotation_id": "5a3f82fef90ecae75b93",
-      "source": "apple_app_store",
-      "language": "unknown",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "prompt_version": "uc-discovery-v6-token-capped",
-      "labels": {
-        "relevance": "relevant",
-        "first_hand": "yes",
-        "brand_context": "unclear",
-        "category": "cleaning",
-        "city": "unknown",
-        "journey_stage": "service_delivery",
-        "need_or_trigger": "Maid service quality concern",
-        "planned_reactive_or_avoided": "unknown",
-        "decision_factors": [],
-        "expectation": "Trained maid",
-        "outcome": "Service quality issue reported",
-        "friction_theme": "professional_quality",
-        "alternative_or_workaround": "unknown",
-        "recommendation_source": "unknown",
-        "household_context": "unknown",
-        "acquisition_channel": "unknown",
-        "repeat_evidence": "none",
-        "evidence_quote": "Some time you are not sending trained maid. Please take care.",
-        "confidence": "medium",
-        "uncertainty_note": "Brand context is ambiguous as no specific company is named.",
-        "evidence_quote_valid": true,
-        "schema_issues": [],
-        "screening": {
-          "relevance": "relevant",
-          "first_hand": "yes",
-          "brand_context": "urban_company",
-          "candidate": true,
-          "reason": "User reports receiving an untrained maid, indicating a service quality issue with Urban Company's home services."
-        }
-      },
-      "labelled_at": "2026-12-09T08:14:09.848582+00:00"
-    },
-    {
       "annotation_id": "1de8d5d1a34f52651134",
       "source": "google_play",
       "language": "en",
@@ -1477,48 +1917,6 @@
         }
       },
       "labelled_at": "2026-12-09T08:15:55.930539+00:00"
-    },
-    {
-      "annotation_id": "218bfd1246559874f226",
-      "source": "apple_app_store",
-      "language": "unknown",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "prompt_version": "uc-discovery-v6-token-capped",
-      "labels": {
-        "relevance": "relevant",
-        "first_hand": "unclear",
-        "brand_context": "unclear",
-        "category": "unknown",
-        "city": "unknown",
-        "journey_stage": "unknown",
-        "need_or_trigger": "unknown",
-        "planned_reactive_or_avoided": "unknown",
-        "decision_factors": [
-          "high charges"
-        ],
-        "expectation": "unknown",
-        "outcome": "unknown",
-        "friction_theme": "price_transparency",
-        "alternative_or_workaround": "unknown",
-        "recommendation_source": "unknown",
-        "household_context": "unknown",
-        "acquisition_channel": "unknown",
-        "repeat_evidence": "none",
-        "evidence_quote": "High charges on each service. Better not to use this",
-        "confidence": "low",
-        "uncertainty_note": "No specific brand, service, or personal experience details provided.",
-        "evidence_quote_valid": true,
-        "schema_issues": [],
-        "screening": {
-          "relevance": "relevant",
-          "first_hand": "unclear",
-          "brand_context": "unclear",
-          "candidate": true,
-          "reason": "Mentions high service charges and advises against use, indicating a home-service pricing complaint."
-        }
-      },
-      "labelled_at": "2026-12-09T08:16:13.583922+00:00"
     },
     {
       "annotation_id": "2796ce7da7ef39aa6a5f",
@@ -1730,49 +2128,6 @@
       "labelled_at": "2026-12-09T08:27:46.794419+00:00"
     },
     {
-      "annotation_id": "8b543f1900984f2830f5",
-      "source": "apple_app_store",
-      "language": "unknown",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "prompt_version": "uc-discovery-v6-token-capped",
-      "labels": {
-        "relevance": "relevant",
-        "first_hand": "yes",
-        "brand_context": "urban_company",
-        "category": "AC repair and servicing",
-        "city": "unknown",
-        "journey_stage": "post_service",
-        "need_or_trigger": "AC services",
-        "planned_reactive_or_avoided": "unknown",
-        "decision_factors": [
-          "professionalism",
-          "service quality"
-        ],
-        "expectation": "unknown",
-        "outcome": "services are improving year after year",
-        "friction_theme": "professional_quality",
-        "alternative_or_workaround": "incompetent AC company technicians",
-        "recommendation_source": "unknown",
-        "household_context": "unknown",
-        "acquisition_channel": "direct_brand",
-        "repeat_evidence": "explicit_repeat",
-        "evidence_quote": "using urban company for AC services since last 5 year",
-        "confidence": "high",
-        "uncertainty_note": "unknown",
-        "evidence_quote_valid": true,
-        "schema_issues": [],
-        "screening": {
-          "relevance": "relevant",
-          "first_hand": "yes",
-          "brand_context": "urban_company",
-          "candidate": true,
-          "reason": "User reports 5 years of AC service usage, noting improved professionalism and quality compared to local competitors."
-        }
-      },
-      "labelled_at": "2026-12-09T08:28:03.618718+00:00"
-    },
-    {
       "annotation_id": "3996a6c9aaf2276afb09",
       "source": "reddit",
       "language": "en",
@@ -1814,49 +2169,6 @@
         }
       },
       "labelled_at": "2026-12-09T08:28:37.553571+00:00"
-    },
-    {
-      "annotation_id": "df814487065ac47b42be",
-      "source": "apple_app_store",
-      "language": "unknown",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "prompt_version": "uc-discovery-v6-token-capped",
-      "labels": {
-        "relevance": "relevant",
-        "first_hand": "yes",
-        "brand_context": "urban_company",
-        "category": "unknown",
-        "city": "unknown",
-        "journey_stage": "post_service",
-        "need_or_trigger": "solving everyday challenges",
-        "planned_reactive_or_avoided": "unknown",
-        "decision_factors": [
-          "polite experts",
-          "professional experts"
-        ],
-        "expectation": "unknown",
-        "outcome": "excellent service",
-        "friction_theme": "professional_quality",
-        "alternative_or_workaround": "unknown",
-        "recommendation_source": "unknown",
-        "household_context": "unknown",
-        "acquisition_channel": "unknown",
-        "repeat_evidence": "none",
-        "evidence_quote": "Excellent service! Extremely grateful for polite and professional experts at doorstep.",
-        "confidence": "medium",
-        "uncertainty_note": "Specific service category not mentioned in text.",
-        "evidence_quote_valid": true,
-        "schema_issues": [],
-        "screening": {
-          "relevance": "relevant",
-          "first_hand": "yes",
-          "brand_context": "urban_company",
-          "candidate": true,
-          "reason": "Positive first-hand review of Urban Company service delivery and professionalism."
-        }
-      },
-      "labelled_at": "2026-12-09T08:28:54.439386+00:00"
     },
     {
       "annotation_id": "5cf1df6f331edc41ac8c",
@@ -1943,46 +2255,6 @@
       "labelled_at": "2026-12-09T08:29:36.376394+00:00"
     },
     {
-      "annotation_id": "dce74354898947d754a1",
-      "source": "apple_app_store",
-      "language": "unknown",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "prompt_version": "uc-discovery-v6-token-capped",
-      "labels": {
-        "relevance": "relevant",
-        "first_hand": "yes",
-        "brand_context": "urban_company",
-        "category": "cleaning",
-        "city": "unknown",
-        "journey_stage": "issue_resolution",
-        "need_or_trigger": "Damaged bathroom tiles due to excess cleaning acid spill",
-        "planned_reactive_or_avoided": "reactive",
-        "decision_factors": [],
-        "expectation": "Cashback to card",
-        "outcome": "Money transferred to expired wallet",
-        "friction_theme": "customer_support_and_recovery",
-        "alternative_or_workaround": "unknown",
-        "recommendation_source": "unknown",
-        "household_context": "unknown",
-        "acquisition_channel": "unknown",
-        "repeat_evidence": "none",
-        "evidence_quote": "UC promised to provide Cashback of money paid for the service to my Card, but silently transferred to wallet",
-        "confidence": "high",
-        "uncertainty_note": "unknown",
-        "evidence_quote_valid": true,
-        "schema_issues": [],
-        "screening": {
-          "relevance": "relevant",
-          "first_hand": "yes",
-          "brand_context": "urban_company",
-          "candidate": true,
-          "reason": "Reports tile damage by UC cleaner and a dispute over promised cashback being moved to an expired wallet."
-        }
-      },
-      "labelled_at": "2026-12-09T08:29:53.104489+00:00"
-    },
-    {
       "annotation_id": "d2ed6f462ffb47c19b9f",
       "source": "reddit",
       "language": "en",
@@ -2021,46 +2293,6 @@
         }
       },
       "labelled_at": "2026-12-09T08:30:27.011822+00:00"
-    },
-    {
-      "annotation_id": "668e4da171de441b4603",
-      "source": "apple_app_store",
-      "language": "unknown",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "prompt_version": "uc-discovery-v6-token-capped",
-      "labels": {
-        "relevance": "relevant",
-        "first_hand": "yes",
-        "brand_context": "unclear",
-        "category": "unknown",
-        "city": "unknown",
-        "journey_stage": "service_delivery",
-        "need_or_trigger": "Booked service did not arrive",
-        "planned_reactive_or_avoided": "unknown",
-        "decision_factors": [],
-        "expectation": "Service provider arrival",
-        "outcome": "Service provider did not arrive",
-        "friction_theme": "reliability_and_punctuality",
-        "alternative_or_workaround": "unknown",
-        "recommendation_source": "unknown",
-        "household_context": "unknown",
-        "acquisition_channel": "unknown",
-        "repeat_evidence": "none",
-        "evidence_quote": "Payments are taken and the assigned help never arrives.",
-        "confidence": "medium",
-        "uncertainty_note": "Brand and specific service category not explicitly named.",
-        "evidence_quote_valid": true,
-        "schema_issues": [],
-        "screening": {
-          "relevance": "relevant",
-          "first_hand": "yes",
-          "brand_context": "unclear",
-          "candidate": true,
-          "reason": "Reports payment taken and service not delivered, indicating a home-service failure and lack of follow-up."
-        }
-      },
-      "labelled_at": "2026-12-09T08:30:43.913825+00:00"
     },
     {
       "annotation_id": "f5ce0a96a925f9d85e38",
@@ -2184,6 +2416,840 @@
         }
       },
       "labelled_at": "2026-12-09T08:32:07.724305+00:00"
+    },
+    {
+      "annotation_id": "0190da728be5239c7d96",
+      "source": "apple_app_store",
+      "language": "unknown",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-discovery-v6-token-capped",
+      "labels": {
+        "relevance": "relevant",
+        "first_hand": "no",
+        "brand_context": "general_market",
+        "category": "other",
+        "city": "unknown",
+        "journey_stage": "issue_resolution",
+        "need_or_trigger": "complaint about scam and unprofessional workers",
+        "planned_reactive_or_avoided": "reactive",
+        "decision_factors": [
+          "customer service accessibility",
+          "worker professionalism"
+        ],
+        "expectation": "good customer service reachable over phone",
+        "outcome": "money lost and service had to be arranged elsewhere",
+        "friction_theme": "customer_support_and_recovery",
+        "alternative_or_workaround": "arrange the service by someone else",
+        "recommendation_source": "unknown",
+        "household_context": "unknown",
+        "acquisition_channel": "unknown",
+        "repeat_evidence": "none",
+        "evidence_quote": "these guys scam money by hiring some unprofessional gig workers",
+        "confidence": "medium",
+        "uncertainty_note": "Author uses general 'these guys' without naming a specific brand; first-hand status unclear due to lack of specific personal narrative details.",
+        "evidence_quote_valid": true,
+        "schema_issues": [],
+        "screening": {
+          "relevance": "relevant",
+          "first_hand": "yes",
+          "brand_context": "urban_company",
+          "candidate": true,
+          "reason": "User reports payment loss, unprofessional service, and inaccessible customer support via phone/chatbot."
+        }
+      },
+      "labelled_at": "2026-12-09T09:27:31.570659+00:00"
+    },
+    {
+      "annotation_id": "e69b7d3d763a35cee909",
+      "source": "google_play",
+      "language": "en",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-discovery-v6-token-capped",
+      "labels": {
+        "relevance": "relevant",
+        "first_hand": "yes",
+        "brand_context": "urban_company",
+        "category": "beauty and grooming",
+        "city": "unknown",
+        "journey_stage": "post_service",
+        "need_or_trigger": "Deterioration in product quality during facial service",
+        "planned_reactive_or_avoided": "planned",
+        "decision_factors": [
+          "product quality",
+          "professional service"
+        ],
+        "expectation": "Consistent product quality and fragrance",
+        "outcome": "Product lost original fragrance and was disappointing",
+        "friction_theme": "professional_quality",
+        "alternative_or_workaround": "unknown",
+        "recommendation_source": "unknown",
+        "household_context": "unknown",
+        "acquisition_channel": "unknown",
+        "repeat_evidence": "explicit_repeat",
+        "evidence_quote": "",
+        "confidence": "high",
+        "uncertainty_note": "unknown",
+        "evidence_quote_valid": false,
+        "schema_issues": [],
+        "screening": {
+          "relevance": "relevant",
+          "first_hand": "yes",
+          "brand_context": "urban_company",
+          "candidate": true,
+          "reason": "User reports direct dissatisfaction with Urban Company product quality (Elysian Wine Facial) during service delivery."
+        }
+      },
+      "labelled_at": "2026-12-09T09:27:50.164820+00:00"
+    },
+    {
+      "annotation_id": "806bf4f7bbd6c46d9556",
+      "source": "google_play",
+      "language": "hi",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-discovery-v6-token-capped",
+      "labels": {
+        "relevance": "relevant",
+        "first_hand": "yes",
+        "brand_context": "unclear",
+        "category": "beauty and grooming",
+        "city": "unknown",
+        "journey_stage": "post_service",
+        "need_or_trigger": "Massage for men",
+        "planned_reactive_or_avoided": "planned",
+        "decision_factors": [
+          "price"
+        ],
+        "expectation": "unknown",
+        "outcome": "Service received but price considered high",
+        "friction_theme": "price_transparency",
+        "alternative_or_workaround": "unknown",
+        "recommendation_source": "unknown",
+        "household_context": "unknown",
+        "acquisition_channel": "unknown",
+        "repeat_evidence": "none",
+        "evidence_quote": "VERY NICE SERVICE BUT THE PRICE IS NOT IN BUDGET IN MASSAGE FOR MEN",
+        "confidence": "medium",
+        "uncertainty_note": "Brand context is not explicitly named in the source text.",
+        "evidence_quote_valid": true,
+        "schema_issues": [],
+        "screening": {
+          "relevance": "relevant",
+          "first_hand": "yes",
+          "brand_context": "unclear",
+          "candidate": true,
+          "reason": "User reports positive service quality but cites high price for men's massage, indicating a budget constraint in home ser"
+        }
+      },
+      "labelled_at": "2026-12-09T09:28:08.004218+00:00"
+    },
+    {
+      "annotation_id": "26d58f66dbb863c9326b",
+      "source": "reddit",
+      "language": "en",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-discovery-v6-token-capped",
+      "labels": {
+        "relevance": "relevant",
+        "first_hand": "unclear",
+        "brand_context": "unclear",
+        "category": "AC repair and servicing",
+        "city": "unknown",
+        "journey_stage": "booking_decision",
+        "need_or_trigger": "AC servicing booking",
+        "planned_reactive_or_avoided": "planned",
+        "decision_factors": [
+          "slot availability",
+          "extra fee"
+        ],
+        "expectation": "unknown",
+        "outcome": "unknown",
+        "friction_theme": "availability_and_matching",
+        "alternative_or_workaround": "unknown",
+        "recommendation_source": "unknown",
+        "household_context": "unknown",
+        "acquisition_channel": "unknown",
+        "repeat_evidence": "none",
+        "evidence_quote": "open slots only for the next three days to book AC servicing and ask you to pay ₹100 extra",
+        "confidence": "medium",
+        "uncertainty_note": "Brand not explicitly named; first-hand status unclear as it is a question.",
+        "evidence_quote_valid": true,
+        "schema_issues": [],
+        "screening": {
+          "relevance": "relevant",
+          "first_hand": "unclear",
+          "brand_context": "unclear",
+          "candidate": true,
+          "reason": "Asks about AC servicing booking constraints and extra fees, a specific home-service delivery issue."
+        }
+      },
+      "labelled_at": "2026-12-09T09:28:25.587895+00:00"
+    },
+    {
+      "annotation_id": "0cc00d89dae89a5655f7",
+      "source": "apple_app_store",
+      "language": "unknown",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-discovery-v6-token-capped",
+      "labels": {
+        "relevance": "relevant",
+        "first_hand": "unclear",
+        "brand_context": "urban_company",
+        "category": "unknown",
+        "city": "unknown",
+        "journey_stage": "post_service",
+        "need_or_trigger": "unknown",
+        "planned_reactive_or_avoided": "unknown",
+        "decision_factors": [
+          "professional training",
+          "service consistency"
+        ],
+        "expectation": "unknown",
+        "outcome": "service is pretty good and consistent",
+        "friction_theme": "professional_quality",
+        "alternative-or-workaround": "unknown",
+        "recommendation-source": "unknown",
+        "acquisition-channel": "unknown",
+        "household-context": "unknown",
+        "repeat-evidence": "none",
+        "evidence-quote": "They’re training the professionals well and the service is pretty good and consistent almost every single time.",
+        "confidence": "medium",
+        "uncertainty_note": "First-hand status unclear due to lack of explicit personal experience markers.",
+        "repeat_evidence": "none",
+        "recommendation_source": "unknown",
+        "household_context": "unknown",
+        "acquisition_channel": "unknown",
+        "alternative_or_workaround": "unknown",
+        "evidence_quote": "",
+        "evidence_quote_valid": false,
+        "schema_issues": [
+          "repeat_evidence",
+          "recommendation_source",
+          "household_context",
+          "acquisition_channel",
+          "evidence_quote"
+        ],
+        "screening": {
+          "relevance": "relevant",
+          "first_hand": "unclear",
+          "brand_context": "urban_company",
+          "candidate": true,
+          "reason": "Positive feedback on Urban Company service consistency and professional training."
+        }
+      },
+      "labelled_at": "2026-12-09T09:28:43.019762+00:00"
+    },
+    {
+      "annotation_id": "365ad7ef4cfd1835712e",
+      "source": "reddit",
+      "language": "en",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-discovery-v6-token-capped",
+      "labels": {
+        "relevance": "relevant",
+        "first_hand": "yes",
+        "brand_context": "unclear",
+        "category": "unknown",
+        "city": "unknown",
+        "journey_stage": "information_search",
+        "need_or_trigger": "unclear specifications and lack of support access",
+        "planned_reactive_or_avoided": "unknown",
+        "decision_factors": [
+          "specification clarity",
+          "customer support availability"
+        ],
+        "expectation": "unknown",
+        "outcome": "unknown",
+        "friction_theme": "platform_usability",
+        "alternative_or_workaround": "unknown",
+        "recommendation_source": "unknown",
+        "household_context": "unknown",
+        "acquisition_channel": "unknown",
+        "repeat_evidence": "none",
+        "evidence_quote": "Their specifications are not very clear on the app. Plus, no way to talk to their customer support.",
+        "confidence": "medium",
+        "uncertainty_note": "Brand and specific service category are not explicitly named.",
+        "evidence_quote_valid": true,
+        "schema_issues": [],
+        "screening": {
+          "relevance": "relevant",
+          "first_hand": "unclear",
+          "brand_context": "unclear",
+          "candidate": true,
+          "reason": "Mentions app specification clarity and lack of customer support, indicating a home-service platform issue."
+        }
+      },
+      "labelled_at": "2026-12-09T09:29:18.338352+00:00"
+    },
+    {
+      "annotation_id": "de62fe752e293297ddc2",
+      "source": "google_play",
+      "language": "en",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-discovery-v6-token-capped",
+      "labels": {
+        "relevance": "relevant",
+        "first_hand": "yes",
+        "brand_context": "competitor",
+        "category": "other",
+        "city": "unknown",
+        "journey_stage": "service_delivery",
+        "need_or_trigger": "Partner late or no-show with no updates",
+        "planned_reactive_or_avoided": "unknown",
+        "decision_factors": [],
+        "expectation": "Partner arrival at scheduled time",
+        "outcome": "Partner late or did not arrive",
+        "friction_theme": "reliability_and_punctuality",
+        "alternative_or_workaround": "unknown",
+        "recommendation_source": "unknown",
+        "household_context": "unknown",
+        "acquisition_channel": "unknown",
+        "repeat_evidence": "none",
+        "evidence_quote": "partners are very late or dont come altogether and with no updates",
+        "confidence": "high",
+        "uncertainty_note": "unknown",
+        "evidence_quote_valid": true,
+        "schema_issues": [],
+        "screening": {
+          "relevance": "relevant",
+          "first_hand": "yes",
+          "brand_context": "competitor",
+          "candidate": true,
+          "reason": "User reports specific service delivery failures (latency, no-shows) in the InstaHelp section of a home services app."
+        }
+      },
+      "labelled_at": "2026-12-09T09:29:44.483216+00:00"
+    },
+    {
+      "annotation_id": "46fdbfa265bdff77aad8",
+      "source": "google_play",
+      "language": "en",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-discovery-v6-token-capped",
+      "labels": {
+        "relevance": "relevant",
+        "first_hand": "yes",
+        "brand_context": "unclear",
+        "category": "cleaning",
+        "city": "unknown",
+        "journey_stage": "service_delivery",
+        "need_or_trigger": "Booked hall and 2-bedroom cleaning",
+        "planned_reactive_or_avoided": "planned",
+        "decision_factors": [
+          "price",
+          "scope of work"
+        ],
+        "expectation": "Full cleaning including floors",
+        "outcome": "Only doors, glass, and windows cleaned",
+        "friction_theme": "scope_and_expectation_mismatch",
+        "alternative_or_workaround": "unknown",
+        "recommendation_source": "unknown",
+        "household_context": "unknown",
+        "acquisition_channel": "unknown",
+        "repeat_evidence": "none",
+        "evidence_quote": "tecnician told only doors, glass and window is included, no floor cleaning",
+        "confidence": "high",
+        "uncertainty_note": "Brand not explicitly named in text",
+        "evidence_quote_valid": true,
+        "schema_issues": [],
+        "screening": {
+          "relevance": "relevant",
+          "first_hand": "yes",
+          "brand_context": "unclear",
+          "candidate": true,
+          "reason": "User reports mismatch between expected and delivered home cleaning scope, citing poor value for money."
+        }
+      },
+      "labelled_at": "2026-12-09T09:30:19.979748+00:00"
+    },
+    {
+      "annotation_id": "10282b44e51d78858e33",
+      "source": "apple_app_store",
+      "language": "unknown",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-discovery-v6-token-capped",
+      "labels": {
+        "relevance": "relevant",
+        "first_hand": "unclear",
+        "brand_context": "general_market",
+        "category": "unknown",
+        "city": "unknown",
+        "journey_stage": "payment",
+        "need_or_trigger": "Complaint about hidden charges",
+        "planned_reactive_or_avoided": "unknown",
+        "decision_factors": [
+          "price transparency"
+        ],
+        "expectation": "No extra convenience or service charges",
+        "outcome": "unknown",
+        "friction_theme": "price_transparency",
+        "alternative_or_workaround": "unknown",
+        "recommendation_source": "unknown",
+        "household_context": "unknown",
+        "acquisition_channel": "unknown",
+        "repeat_evidence": "none",
+        "evidence_quote": "All charges are remain hidden. Convenience charges service charge should not extra",
+        "confidence": "medium",
+        "uncertainty_note": "No specific brand, service, or personal experience details provided.",
+        "evidence_quote_valid": true,
+        "schema_issues": [],
+        "screening": {
+          "relevance": "relevant",
+          "first_hand": "unclear",
+          "brand_context": "unclear",
+          "candidate": true,
+          "reason": "Mentions hidden convenience and service charges, a common home-service payment pain point, but lacks specific brand or c"
+        }
+      },
+      "labelled_at": "2026-12-09T09:30:46.076275+00:00"
+    },
+    {
+      "annotation_id": "5b5b59f31e2b2df6e602",
+      "source": "apple_app_store",
+      "language": "unknown",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-discovery-v6-token-capped",
+      "labels": {
+        "relevance": "relevant",
+        "first_hand": "yes",
+        "brand_context": "urban_company",
+        "category": "unknown",
+        "city": "unknown",
+        "journey_stage": "post_service",
+        "need_or_trigger": "unknown",
+        "planned_reactive_or_avoided": "unknown",
+        "decision_factors": [],
+        "expectation": "unknown",
+        "outcome": "disappointing experience, terrible service, poor quality",
+        "friction_theme": "professional_quality",
+        "alternative_or_workaround": "unknown",
+        "recommendation_source": "unknown",
+        "household_context": "unknown",
+        "acquisition_channel": "unknown",
+        "repeat_evidence": "none",
+        "evidence_quote": "Very disappointing experience with Urban Company. The service was terrible, and the quality of work was not worth the money spent.",
+        "confidence": "high",
+        "uncertainty_note": "Specific service category not mentioned in text.",
+        "evidence_quote_valid": true,
+        "schema_issues": [],
+        "screening": {
+          "relevance": "relevant",
+          "first_hand": "yes",
+          "brand_context": "urban_company",
+          "candidate": true,
+          "reason": "Direct negative review citing poor service quality and value for money with Urban Company."
+        }
+      },
+      "labelled_at": "2026-12-09T09:31:23.302912+00:00"
+    },
+    {
+      "annotation_id": "b6b6104f09ddad95c77c",
+      "source": "google_play",
+      "language": "en",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-discovery-v6-token-capped",
+      "labels": {
+        "relevance": "relevant",
+        "first_hand": "yes",
+        "brand_context": "urban_company",
+        "category": "unknown",
+        "city": "unknown",
+        "journey_stage": "issue_resolution",
+        "need_or_trigger": "Unresolved service issue",
+        "planned_reactive_or_avoided": "reactive",
+        "decision_factors": [],
+        "expectation": "Resolution of described issue",
+        "outcome": "No solution provided, money lost",
+        "friction_theme": "customer_support_and_recovery",
+        "alternative_or_workaround": "unknown",
+        "recommendation_source": "unknown",
+        "household_context": "unknown",
+        "acquisition_channel": "unknown",
+        "repeat_evidence": "explicit_non_repeat",
+        "evidence_quote": "Never ever opting for urban company again.",
+        "confidence": "high",
+        "uncertainty_note": "Specific service category not mentioned in text.",
+        "evidence_quote_valid": true,
+        "schema_issues": [],
+        "screening": {
+          "relevance": "relevant",
+          "first_hand": "yes",
+          "brand_context": "urban_company",
+          "candidate": true,
+          "reason": "User reports failed issue resolution, lack of solution, and financial loss with Urban Company."
+        }
+      },
+      "labelled_at": "2026-12-09T09:31:41.243953+00:00"
+    },
+    {
+      "annotation_id": "11c80ff6794e26a19468",
+      "source": "apple_app_store",
+      "language": "unknown",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-discovery-v6-token-capped",
+      "labels": {
+        "relevance": "relevant",
+        "first_hand": "unclear",
+        "brand_context": "competitor",
+        "category": "unknown",
+        "city": "unknown",
+        "journey_stage": "unknown",
+        "need_or_trigger": "unknown",
+        "planned_reactive_or_avoided": "unknown",
+        "decision_factors": [],
+        "expectation": "unknown",
+        "outcome": "unknown",
+        "friction_theme": "trust_and_safety",
+        "alternative_or_workaround": "narket",
+        "recommendation_source": "unknown",
+        "household_context": "unknown",
+        "acquisition_channel": "unknown",
+        "repeat_evidence": "none",
+        "evidence_quote": "Better options available in narket than this fraud company",
+        "confidence": "low",
+        "uncertainty_note": "No specific service, city, or personal experience details provided.",
+        "evidence_quote_valid": true,
+        "schema_issues": [],
+        "screening": {
+          "relevance": "relevant",
+          "first_hand": "unclear",
+          "brand_context": "competitor",
+          "candidate": true,
+          "reason": "Mentions 'narket' as a better option than a 'fraud company', implying a home-service comparison but lacking specific bra"
+        }
+      },
+      "labelled_at": "2026-12-09T09:32:58.432917+00:00"
+    },
+    {
+      "annotation_id": "9c8b0122621b092541c2",
+      "source": "google_play",
+      "language": "en",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-discovery-v6-token-capped",
+      "labels": {
+        "relevance": "relevant",
+        "first_hand": "yes",
+        "brand_context": "urban_company",
+        "category": "plumbing",
+        "city": "unknown",
+        "journey_stage": "issue_resolution",
+        "need_or_trigger": "Plumber broke water pump during warranty repair",
+        "planned_reactive_or_avoided": "reactive",
+        "decision_factors": [],
+        "expectation": "unknown",
+        "outcome": "Water pump broken, customer paid for replacement",
+        "friction_theme": "customer_support_and_recovery",
+        "alternative_or_workaround": "unknown",
+        "recommendation_source": "unknown",
+        "household_context": "unknown",
+        "acquisition_channel": "unknown",
+        "repeat_evidence": "none",
+        "evidence_quote": "Urban Company's plumber first did a sloppy job, when I called the guy again after 20 days",
+        "confidence": "high",
+        "uncertainty_note": "unknown",
+        "evidence_quote_valid": true,
+        "schema_issues": [],
+        "screening": {
+          "relevance": "relevant",
+          "first_hand": "yes",
+          "brand_context": "urban_company",
+          "candidate": true,
+          "reason": "First-hand complaint about Urban Company plumber damaging property and ineffective chatbot support."
+        }
+      },
+      "labelled_at": "2026-12-09T09:33:16.154227+00:00"
+    },
+    {
+      "annotation_id": "acad1bdc0a02a89b5ba6",
+      "source": "google_play",
+      "language": "hi",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-discovery-v6-token-capped",
+      "labels": {
+        "relevance": "relevant",
+        "first_hand": "unclear",
+        "brand_context": "urban_company",
+        "category": "unknown",
+        "city": "unknown",
+        "journey_stage": "unknown",
+        "need_or_trigger": "unknown",
+        "planned_reactive_or_avoided": "unknown",
+        "decision_factors": [],
+        "expectation": "unknown",
+        "outcome": "unknown",
+        "friction_theme": "trust_and_safety",
+        "alternative_or_workaround": "unknown",
+        "recommendation_source": "unknown",
+        "household_context": "unknown",
+        "acquisition_channel": "unknown",
+        "repeat_evidence": "none",
+        "evidence_quote": "चोर कंपनी है ये अर्बन कंपनी",
+        "confidence": "low",
+        "uncertainty_note": "Source is a single accusatory statement without context, specific service, or personal experience details.",
+        "evidence_quote_valid": true,
+        "schema_issues": [],
+        "screening": {
+          "relevance": "relevant",
+          "first_hand": "unclear",
+          "brand_context": "urban_company",
+          "candidate": true,
+          "reason": "Direct negative sentiment labeling Urban Company as a 'thief company', implying service or payment issues."
+        }
+      },
+      "labelled_at": "2026-12-09T09:33:34.947652+00:00"
+    },
+    {
+      "annotation_id": "051a05e3b24b26d53bde",
+      "source": "apple_app_store",
+      "language": "unknown",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-discovery-v6-token-capped",
+      "labels": {
+        "relevance": "relevant",
+        "first_hand": "yes",
+        "brand_context": "unclear",
+        "category": "cleaning",
+        "city": "unknown",
+        "journey_stage": "post_service",
+        "need_or_trigger": "Gas stove cleaning and exhaust fan service",
+        "planned_reactive_or_avoided": "unknown",
+        "decision_factors": [],
+        "expectation": "unknown",
+        "outcome": "Best cleaning gas stove done exhaust fan service",
+        "friction_theme": "unknown",
+        "alternative_or_workaround": "unknown",
+        "recommendation_source": "unknown",
+        "household_context": "unknown",
+        "acquisition_channel": "unknown",
+        "repeat_evidence": "none",
+        "evidence_quote": "Best cleaning gas stove done exhaust fan service",
+        "confidence": "medium",
+        "uncertainty_note": "Brand context and specific service details are ambiguous",
+        "evidence_quote_valid": true,
+        "schema_issues": [],
+        "screening": {
+          "relevance": "relevant",
+          "first_hand": "yes",
+          "brand_context": "unclear",
+          "candidate": true,
+          "reason": "Mentions specific home services (gas stove, exhaust fan) and a recommendation, indicating a service delivery context."
+        }
+      },
+      "labelled_at": "2026-12-09T09:33:51.996266+00:00"
+    },
+    {
+      "annotation_id": "c8f3eb8fbb6963606362",
+      "source": "google_play",
+      "language": "en",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-discovery-v6-token-capped",
+      "labels": {
+        "relevance": "relevant",
+        "first_hand": "no",
+        "brand_context": "urban_company",
+        "category": "other",
+        "city": "unknown",
+        "journey_stage": "unknown",
+        "need_or_trigger": "unknown",
+        "planned_reactive_or_avoided": "unknown",
+        "decision_factors": [],
+        "expectation": "unknown",
+        "outcome": "unknown",
+        "friction_theme": "unknown",
+        "alternative_or_workaround": "unknown",
+        "recommendation_source": "unknown",
+        "household_context": "unknown",
+        "acquisition_channel": "unknown",
+        "repeat_evidence": "none",
+        "evidence_quote": "It is such an helpful thought to create an app like UC.",
+        "confidence": "high",
+        "uncertainty_note": "General praise without specific service details or personal experience.",
+        "evidence_quote_valid": true,
+        "schema_issues": [],
+        "screening": {
+          "relevance": "relevant",
+          "first_hand": "unclear",
+          "brand_context": "urban_company",
+          "candidate": true,
+          "reason": "Mentions UC app utility for housewives, indicating positive sentiment and home-service context."
+        }
+      },
+      "labelled_at": "2026-12-09T09:34:09.549916+00:00"
+    },
+    {
+      "annotation_id": "b0036e0db4cd781b02cf",
+      "source": "apple_app_store",
+      "language": "unknown",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-discovery-v6-token-capped",
+      "labels": {
+        "relevance": "relevant",
+        "first_hand": "yes",
+        "brand_context": "urban_company",
+        "category": "other",
+        "city": "unknown",
+        "journey_stage": "service_delivery",
+        "need_or_trigger": "M1X Purifier installation",
+        "planned_reactive_or_avoided": "planned",
+        "decision_factors": [],
+        "expectation": "unknown",
+        "outcome": "Installed on 23rd after cancellations",
+        "friction_theme": "reliability_and_punctuality",
+        "alternative_or_workaround": "unknown",
+        "recommendation_source": "unknown",
+        "household_context": "unknown",
+        "acquisition_channel": "unknown",
+        "repeat_evidence": "none",
+        "evidence_quote": "M1X Purifier Still Not Installed Since 9th October 2026, installed on 23rd after several request",
+        "confidence": "high",
+        "uncertainty_note": "unknown",
+        "evidence_quote_valid": true,
+        "schema_issues": [],
+        "screening": {
+          "relevance": "relevant",
+          "first_hand": "yes",
+          "brand_context": "urban_company",
+          "candidate": true,
+          "reason": "Direct complaint about Urban Company service delay and cancellations for an M1X purifier installation."
+        }
+      },
+      "labelled_at": "2026-12-09T09:34:34.943761+00:00"
+    },
+    {
+      "annotation_id": "da85eb5aa12fce60b784",
+      "source": "apple_app_store",
+      "language": "unknown",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-discovery-v6-token-capped",
+      "labels": {
+        "relevance": "relevant",
+        "first_hand": "yes",
+        "brand_context": "unclear",
+        "category": "unknown",
+        "city": "unknown",
+        "journey_stage": "service_delivery",
+        "need_or_trigger": "Helper did not arrive after two reschedules",
+        "planned_reactive_or_avoided": "unknown",
+        "decision_factors": [],
+        "expectation": "Helper arrival and communication",
+        "outcome": "No helper arrival, no update or call",
+        "friction_theme": "reliability_and_punctuality",
+        "alternative_or_workaround": "unknown",
+        "recommendation_source": "unknown",
+        "household_context": "unknown",
+        "acquisition_channel": "unknown",
+        "repeat_evidence": "none",
+        "evidence_quote": "Helper has not come even after rescheduling service twice. No update no call",
+        "confidence": "high",
+        "uncertainty_note": "Brand and specific service category not explicitly named",
+        "evidence_quote_valid": true,
+        "schema_issues": [],
+        "screening": {
+          "relevance": "relevant",
+          "first_hand": "yes",
+          "brand_context": "unclear",
+          "candidate": true,
+          "reason": "Reports service non-arrival and lack of communication after rescheduling, indicating a delivery failure."
+        }
+      },
+      "labelled_at": "2026-12-09T09:35:10.891795+00:00"
+    },
+    {
+      "annotation_id": "dec1e8d7c95b6bc5f6ba",
+      "source": "google_play",
+      "language": "en",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-discovery-v6-token-capped",
+      "labels": {
+        "relevance": "relevant",
+        "first_hand": "yes",
+        "brand_context": "urban_company",
+        "category": "AC repair and servicing",
+        "city": "unknown",
+        "journey_stage": "service_delivery",
+        "need_or_trigger": "AC repair and maid service",
+        "planned_reactive_or_avoided": "reactive",
+        "decision_factors": [],
+        "expectation": "Technician arrival and service delivery",
+        "outcome": "Technician no-show and false status update",
+        "friction_theme": "reliability_and_punctuality",
+        "alternative_or_workaround": "unknown",
+        "recommendation_source": "unknown",
+        "household_context": "unknown",
+        "acquisition_channel": "unknown",
+        "repeat_evidence": "none",
+        "evidence_quote": "Booked AC repair, but the technician never showed up and falsely marked me unavailable",
+        "confidence": "high",
+        "uncertainty_note": "unknown",
+        "evidence_quote_valid": true,
+        "schema_issues": [],
+        "screening": {
+          "relevance": "relevant",
+          "first_hand": "yes",
+          "brand_context": "urban_company",
+          "candidate": true,
+          "reason": "First-hand complaint about Urban Company AC repair no-show and maid service reliability issues."
+        }
+      },
+      "labelled_at": "2026-12-09T09:35:28.107724+00:00"
+    },
+    {
+      "annotation_id": "2660c555a1a969cc249b",
+      "source": "google_play",
+      "language": "hi",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-discovery-v6-token-capped",
+      "labels": {
+        "relevance": "relevant",
+        "first_hand": "yes",
+        "brand_context": "unclear",
+        "category": "appliance repair",
+        "city": "unknown",
+        "journey_stage": "issue_resolution",
+        "need_or_trigger": "TV problem not resolved by engineer",
+        "planned_reactive_or_avoided": "reactive",
+        "decision_factors": [],
+        "expectation": "unknown",
+        "outcome": "Problem unresolved, extra payment demanded",
+        "friction_theme": "price_transparency",
+        "alternative_or_workaround": "unknown",
+        "recommendation_source": "unknown",
+        "household_context": "unknown",
+        "acquisition_channel": "unknown",
+        "repeat_evidence": "none",
+        "evidence_quote": "engr didn't resolve the problem and demanded separate money for pickup and drop of tv",
+        "confidence": "medium",
+        "uncertainty_note": "Brand not explicitly named in text",
+        "evidence_quote_valid": true,
+        "schema_issues": [],
+        "screening": {
+          "relevance": "relevant",
+          "first_hand": "yes",
+          "brand_context": "unclear",
+          "candidate": true,
+          "reason": "Describes a negative home service experience involving advance payment and hidden charges for TV pickup/drop."
+        }
+      },
+      "labelled_at": "2026-12-09T09:35:46.115875+00:00"
     }
   ],
   "attempts": [
@@ -2408,26 +3474,6 @@
       "created_at": "2026-12-09T08:13:52.446740+00:00"
     },
     {
-      "annotation_id": "5a3f82fef90ecae75b93",
-      "pass_name": "screen",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "prompt_version": "uc-screen-v1",
-      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"urban_company\", \"candidate\": true, \"reason\": \"User reports receiving an untrained maid, indicating a service quality issue with Urban Company's home services.\"}",
-      "error": "",
-      "created_at": "2026-12-09T08:14:00.698031+00:00"
-    },
-    {
-      "annotation_id": "5a3f82fef90ecae75b93",
-      "pass_name": "detailed",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "prompt_version": "uc-discovery-v6-token-capped",
-      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"unclear\", \"category\": \"cleaning\", \"city\": \"unknown\", \"journey_stage\": \"service_delivery\", \"need_or_trigger\": \"Maid service quality concern\", \"planned_reactive_or_avoided\": \"unknown\", \"decision_factors\": [], \"expectation\": \"Trained maid\", \"outcome\": \"Service quality issue reported\", \"friction_theme\": \"professional_quality\", \"alternative_or_workaround\": \"unknown\", \"recommendation_source\": \"unknown\", \"household_context\": \"unknown\", \"acquisition_channel\": \"unknown\", \"repeat_evidence\": \"none\", \"evidence_quote\": \"Some time you are not sending trained maid. Please take care.\", \"confidence\": \"medium\", \"uncertainty_note\": \"Brand context is ambiguous as no specific company is named.\", \"evidence_quote_valid\": true, \"schema_issues\": [], \"screening\": {\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"urban_company\", \"candidate\": true, \"reason\": \"User reports receiving an untrained maid, indicating a service quality issue with Urban Company's home services.\"}}",
-      "error": "",
-      "created_at": "2026-12-09T08:14:09.848648+00:00"
-    },
-    {
       "annotation_id": "1de8d5d1a34f52651134",
       "pass_name": "screen",
       "provider": "groq",
@@ -2528,26 +3574,6 @@
       "created_at": "2026-12-09T08:15:55.930611+00:00"
     },
     {
-      "annotation_id": "218bfd1246559874f226",
-      "pass_name": "screen",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "prompt_version": "uc-screen-v1",
-      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"unclear\", \"brand_context\": \"unclear\", \"candidate\": true, \"reason\": \"Mentions high service charges and advises against use, indicating a home-service pricing complaint.\"}",
-      "error": "",
-      "created_at": "2026-12-09T08:16:04.648722+00:00"
-    },
-    {
-      "annotation_id": "218bfd1246559874f226",
-      "pass_name": "detailed",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "prompt_version": "uc-discovery-v6-token-capped",
-      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"unclear\", \"brand_context\": \"unclear\", \"category\": \"unknown\", \"city\": \"unknown\", \"journey_stage\": \"unknown\", \"need_or_trigger\": \"unknown\", \"planned_reactive_or_avoided\": \"unknown\", \"decision_factors\": [\"high charges\"], \"expectation\": \"unknown\", \"outcome\": \"unknown\", \"friction_theme\": \"price_transparency\", \"alternative_or_workaround\": \"unknown\", \"recommendation_source\": \"unknown\", \"household_context\": \"unknown\", \"acquisition_channel\": \"unknown\", \"repeat_evidence\": \"none\", \"evidence_quote\": \"High charges on each service. Better not to use this\", \"confidence\": \"low\", \"uncertainty_note\": \"No specific brand, service, or personal experience details provided.\", \"evidence_quote_valid\": true, \"schema_issues\": [], \"screening\": {\"relevance\": \"relevant\", \"first_hand\": \"unclear\", \"brand_context\": \"unclear\", \"candidate\": true, \"reason\": \"Mentions high service charges and advises against use, indicating a home-service pricing complaint.\"}}",
-      "error": "",
-      "created_at": "2026-12-09T08:16:13.583987+00:00"
-    },
-    {
       "annotation_id": "2796ce7da7ef39aa6a5f",
       "pass_name": "screen",
       "provider": "groq",
@@ -2596,16 +3622,6 @@
       "normalized_output": "{\"relevance\": \"uncertain\", \"first_hand\": \"unclear\", \"brand_context\": \"unclear\", \"candidate\": false, \"reason\": \"Too vague to determine if it refers to Urban Company or a specific home service context.\"}",
       "error": "",
       "created_at": "2026-12-09T08:17:17.101648+00:00"
-    },
-    {
-      "annotation_id": "4a23c617f09f68596cb3",
-      "pass_name": "screen",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "prompt_version": "uc-screen-v1",
-      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"competitor\", \"candidate\": false, \"reason\": \"User describes pricing and availability dynamics with Instahelp partners, providing a competitor comparison for home ser\"}",
-      "error": "",
-      "created_at": "2026-12-09T08:26:14.310446+00:00"
     },
     {
       "annotation_id": "83ce98928239fec7aa0a",
@@ -2658,16 +3674,6 @@
       "created_at": "2026-12-09T08:26:56.143970+00:00"
     },
     {
-      "annotation_id": "5eeeb9e6adec73894eb2",
-      "pass_name": "screen",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "prompt_version": "uc-screen-v1",
-      "normalized_output": "{\"relevance\": \"uncertain\", \"first_hand\": \"unclear\", \"brand_context\": \"unclear\", \"candidate\": false, \"reason\": \"Generic positive statement without specific service, brand, or context details.\"}",
-      "error": "",
-      "created_at": "2026-12-09T08:27:04.927279+00:00"
-    },
-    {
       "annotation_id": "fe95a430c891eddbaaaf",
       "pass_name": "screen",
       "provider": "groq",
@@ -2718,26 +3724,6 @@
       "created_at": "2026-12-09T08:27:46.794497+00:00"
     },
     {
-      "annotation_id": "8b543f1900984f2830f5",
-      "pass_name": "screen",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "prompt_version": "uc-screen-v1",
-      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"urban_company\", \"candidate\": true, \"reason\": \"User reports 5 years of AC service usage, noting improved professionalism and quality compared to local competitors.\"}",
-      "error": "",
-      "created_at": "2026-12-09T08:27:54.992915+00:00"
-    },
-    {
-      "annotation_id": "8b543f1900984f2830f5",
-      "pass_name": "detailed",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "prompt_version": "uc-discovery-v6-token-capped",
-      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"urban_company\", \"category\": \"AC repair and servicing\", \"city\": \"unknown\", \"journey_stage\": \"post_service\", \"need_or_trigger\": \"AC services\", \"planned_reactive_or_avoided\": \"unknown\", \"decision_factors\": [\"professionalism\", \"service quality\"], \"expectation\": \"unknown\", \"outcome\": \"services are improving year after year\", \"friction_theme\": \"professional_quality\", \"alternative_or_workaround\": \"incompetent AC company technicians\", \"recommendation_source\": \"unknown\", \"household_context\": \"unknown\", \"acquisition_channel\": \"direct_brand\", \"repeat_evidence\": \"explicit_repeat\", \"evidence_quote\": \"using urban company for AC services since last 5 year\", \"confidence\": \"high\", \"uncertainty_note\": \"unknown\", \"evidence_quote_valid\": true, \"schema_issues\": [], \"screening\": {\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"urban_company\", \"candidate\": true, \"reason\": \"User reports 5 years of AC service usage, noting improved professionalism and quality compared to local competitors.\"}}",
-      "error": "",
-      "created_at": "2026-12-09T08:28:03.618784+00:00"
-    },
-    {
       "annotation_id": "83fc488fd52b8e816ba9",
       "pass_name": "screen",
       "provider": "groq",
@@ -2776,26 +3762,6 @@
       "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"no\", \"brand_context\": \"urban_company\", \"category\": \"cleaning\", \"city\": \"unknown\", \"journey_stage\": \"information_search\", \"need_or_trigger\": \"seeking opinions on value and pricing\", \"planned_reactive_or_avoided\": \"unknown\", \"decision_factors\": [\"price\", \"value\"], \"expectation\": \"unknown\", \"outcome\": \"unknown\", \"friction_theme\": \"price_transparency\", \"alternative_or_workaround\": \"unknown\", \"recommendation_source\": \"unknown\", \"household_context\": \"unknown\", \"acquisition_channel\": \"unknown\", \"repeat_evidence\": \"none\", \"evidence_quote\": \"is it really worth it or overpriced which I think it is\", \"confidence\": \"high\", \"uncertainty_note\": \"unknown\", \"evidence_quote_valid\": true, \"schema_issues\": [], \"screening\": {\"relevance\": \"relevant\", \"first_hand\": \"unclear\", \"brand_context\": \"urban_company\", \"candidate\": true, \"reason\": \"User asks for opinions on Urban Company home cleaning value and pricing, seeking validation or correction.\"}}",
       "error": "",
       "created_at": "2026-12-09T08:28:37.553639+00:00"
-    },
-    {
-      "annotation_id": "df814487065ac47b42be",
-      "pass_name": "screen",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "prompt_version": "uc-screen-v1",
-      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"urban_company\", \"candidate\": true, \"reason\": \"Positive first-hand review of Urban Company service delivery and professionalism.\"}",
-      "error": "",
-      "created_at": "2026-12-09T08:28:45.751579+00:00"
-    },
-    {
-      "annotation_id": "df814487065ac47b42be",
-      "pass_name": "detailed",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "prompt_version": "uc-discovery-v6-token-capped",
-      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"urban_company\", \"category\": \"unknown\", \"city\": \"unknown\", \"journey_stage\": \"post_service\", \"need_or_trigger\": \"solving everyday challenges\", \"planned_reactive_or_avoided\": \"unknown\", \"decision_factors\": [\"polite experts\", \"professional experts\"], \"expectation\": \"unknown\", \"outcome\": \"excellent service\", \"friction_theme\": \"professional_quality\", \"alternative_or_workaround\": \"unknown\", \"recommendation_source\": \"unknown\", \"household_context\": \"unknown\", \"acquisition_channel\": \"unknown\", \"repeat_evidence\": \"none\", \"evidence_quote\": \"Excellent service! Extremely grateful for polite and professional experts at doorstep.\", \"confidence\": \"medium\", \"uncertainty_note\": \"Specific service category not mentioned in text.\", \"evidence_quote_valid\": true, \"schema_issues\": [], \"screening\": {\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"urban_company\", \"candidate\": true, \"reason\": \"Positive first-hand review of Urban Company service delivery and professionalism.\"}}",
-      "error": "",
-      "created_at": "2026-12-09T08:28:54.439458+00:00"
     },
     {
       "annotation_id": "5cf1df6f331edc41ac8c",
@@ -2848,26 +3814,6 @@
       "created_at": "2026-12-09T08:29:36.376479+00:00"
     },
     {
-      "annotation_id": "dce74354898947d754a1",
-      "pass_name": "screen",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "prompt_version": "uc-screen-v1",
-      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"urban_company\", \"candidate\": true, \"reason\": \"Reports tile damage by UC cleaner and a dispute over promised cashback being moved to an expired wallet.\"}",
-      "error": "",
-      "created_at": "2026-12-09T08:29:44.593114+00:00"
-    },
-    {
-      "annotation_id": "dce74354898947d754a1",
-      "pass_name": "detailed",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "prompt_version": "uc-discovery-v6-token-capped",
-      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"urban_company\", \"category\": \"cleaning\", \"city\": \"unknown\", \"journey_stage\": \"issue_resolution\", \"need_or_trigger\": \"Damaged bathroom tiles due to excess cleaning acid spill\", \"planned_reactive_or_avoided\": \"reactive\", \"decision_factors\": [], \"expectation\": \"Cashback to card\", \"outcome\": \"Money transferred to expired wallet\", \"friction_theme\": \"customer_support_and_recovery\", \"alternative_or_workaround\": \"unknown\", \"recommendation_source\": \"unknown\", \"household_context\": \"unknown\", \"acquisition_channel\": \"unknown\", \"repeat_evidence\": \"none\", \"evidence_quote\": \"UC promised to provide Cashback of money paid for the service to my Card, but silently transferred to wallet\", \"confidence\": \"high\", \"uncertainty_note\": \"unknown\", \"evidence_quote_valid\": true, \"schema_issues\": [], \"screening\": {\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"urban_company\", \"candidate\": true, \"reason\": \"Reports tile damage by UC cleaner and a dispute over promised cashback being moved to an expired wallet.\"}}",
-      "error": "",
-      "created_at": "2026-12-09T08:29:53.104556+00:00"
-    },
-    {
       "annotation_id": "310c184bf8d953d5af8d",
       "pass_name": "screen",
       "provider": "groq",
@@ -2906,26 +3852,6 @@
       "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"general_market\", \"category\": \"cleaning\", \"city\": \"unknown\", \"journey_stage\": \"need_recognition\", \"need_or_trigger\": \"Family members visiting next month\", \"planned_reactive_or_avoided\": \"planned\", \"decision_factors\": [], \"expectation\": \"unknown\", \"outcome\": \"unknown\", \"friction_theme\": \"unknown\", \"alternative_or_workaround\": \"unknown\", \"recommendation_source\": \"unknown\", \"household_context\": \"family_household\", \"acquisition_channel\": \"unknown\", \"repeat_evidence\": \"none\", \"evidence_quote\": \"considering hiring a professional deep cleaning service for our apartment before some family members visit\", \"confidence\": \"high\", \"uncertainty_note\": \"unknown\", \"evidence_quote_valid\": true, \"schema_issues\": [], \"screening\": {\"relevance\": \"relevant\", \"first_hand\": \"no\", \"brand_context\": \"general_market\", \"candidate\": true, \"reason\": \"Expresses intent to hire professional deep cleaning for an apartment, indicating a home service need.\"}}",
       "error": "",
       "created_at": "2026-12-09T08:30:27.011907+00:00"
-    },
-    {
-      "annotation_id": "668e4da171de441b4603",
-      "pass_name": "screen",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "prompt_version": "uc-screen-v1",
-      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"unclear\", \"candidate\": true, \"reason\": \"Reports payment taken and service not delivered, indicating a home-service failure and lack of follow-up.\"}",
-      "error": "",
-      "created_at": "2026-12-09T08:30:35.345099+00:00"
-    },
-    {
-      "annotation_id": "668e4da171de441b4603",
-      "pass_name": "detailed",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "prompt_version": "uc-discovery-v6-token-capped",
-      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"unclear\", \"category\": \"unknown\", \"city\": \"unknown\", \"journey_stage\": \"service_delivery\", \"need_or_trigger\": \"Booked service did not arrive\", \"planned_reactive_or_avoided\": \"unknown\", \"decision_factors\": [], \"expectation\": \"Service provider arrival\", \"outcome\": \"Service provider did not arrive\", \"friction_theme\": \"reliability_and_punctuality\", \"alternative_or_workaround\": \"unknown\", \"recommendation_source\": \"unknown\", \"household_context\": \"unknown\", \"acquisition_channel\": \"unknown\", \"repeat_evidence\": \"none\", \"evidence_quote\": \"Payments are taken and the assigned help never arrives.\", \"confidence\": \"medium\", \"uncertainty_note\": \"Brand and specific service category not explicitly named.\", \"evidence_quote_valid\": true, \"schema_issues\": [], \"screening\": {\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"unclear\", \"candidate\": true, \"reason\": \"Reports payment taken and service not delivered, indicating a home-service failure and lack of follow-up.\"}}",
-      "error": "",
-      "created_at": "2026-12-09T08:30:43.913908+00:00"
     },
     {
       "annotation_id": "f5ce0a96a925f9d85e38",
@@ -2978,16 +3904,6 @@
       "created_at": "2026-12-09T08:31:26.095793+00:00"
     },
     {
-      "annotation_id": "2cc1e9c8bf8e457250f6",
-      "pass_name": "screen",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "prompt_version": "uc-screen-v1",
-      "normalized_output": "{\"relevance\": \"irrelevant\", \"first_hand\": \"unclear\", \"brand_context\": \"unclear\", \"candidate\": false, \"reason\": \"Generic positive statement lacking specific home-service context, brand, or actionable evidence.\"}",
-      "error": "",
-      "created_at": "2026-12-09T08:31:34.506473+00:00"
-    },
-    {
       "annotation_id": "26bc50e253502e5f5b16",
       "pass_name": "screen",
       "provider": "groq",
@@ -3028,16 +3944,6 @@
       "created_at": "2026-12-09T08:32:07.724374+00:00"
     },
     {
-      "annotation_id": "885777b6b23b3f7d1541",
-      "pass_name": "screen",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "prompt_version": "uc-screen-v1",
-      "normalized_output": "{\"relevance\": \"uncertain\", \"first_hand\": \"unclear\", \"brand_context\": \"unclear\", \"candidate\": false, \"reason\": \"Mentions AI and sending a person but lacks specific home-service context or brand identification.\"}",
-      "error": "",
-      "created_at": "2026-12-09T08:32:15.973136+00:00"
-    },
-    {
       "annotation_id": "044fce52bc41ea4185e9",
       "pass_name": "screen",
       "provider": "groq",
@@ -3046,6 +3952,606 @@
       "normalized_output": "{\"relevance\": \"uncertain\", \"first_hand\": \"unclear\", \"brand_context\": \"unclear\", \"candidate\": false, \"reason\": \"Mentions water filter delivery delay and dissatisfaction but lacks brand or specific home-service context.\"}",
       "error": "",
       "created_at": "2026-12-09T08:32:24.195997+00:00"
+    },
+    {
+      "annotation_id": "0190da728be5239c7d96",
+      "pass_name": "screen",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"urban_company\", \"candidate\": true, \"reason\": \"User reports payment loss, unprofessional service, and inaccessible customer support via phone/chatbot.\"}",
+      "error": "",
+      "created_at": "2026-12-09T09:27:21.851423+00:00"
+    },
+    {
+      "annotation_id": "0190da728be5239c7d96",
+      "pass_name": "detailed",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-discovery-v6-token-capped",
+      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"no\", \"brand_context\": \"general_market\", \"category\": \"other\", \"city\": \"unknown\", \"journey_stage\": \"issue_resolution\", \"need_or_trigger\": \"complaint about scam and unprofessional workers\", \"planned_reactive_or_avoided\": \"reactive\", \"decision_factors\": [\"customer service accessibility\", \"worker professionalism\"], \"expectation\": \"good customer service reachable over phone\", \"outcome\": \"money lost and service had to be arranged elsewhere\", \"friction_theme\": \"customer_support_and_recovery\", \"alternative_or_workaround\": \"arrange the service by someone else\", \"recommendation_source\": \"unknown\", \"household_context\": \"unknown\", \"acquisition_channel\": \"unknown\", \"repeat_evidence\": \"none\", \"evidence_quote\": \"these guys scam money by hiring some unprofessional gig workers\", \"confidence\": \"medium\", \"uncertainty_note\": \"Author uses general 'these guys' without naming a specific brand; first-hand status unclear due to lack of specific personal narrative details.\", \"evidence_quote_valid\": true, \"schema_issues\": [], \"screening\": {\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"urban_company\", \"candidate\": true, \"reason\": \"User reports payment loss, unprofessional service, and inaccessible customer support via phone/chatbot.\"}}",
+      "error": "",
+      "created_at": "2026-12-09T09:27:31.570759+00:00"
+    },
+    {
+      "annotation_id": "e69b7d3d763a35cee909",
+      "pass_name": "screen",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"urban_company\", \"candidate\": true, \"reason\": \"User reports direct dissatisfaction with Urban Company product quality (Elysian Wine Facial) during service delivery.\"}",
+      "error": "",
+      "created_at": "2026-12-09T09:27:40.035830+00:00"
+    },
+    {
+      "annotation_id": "e69b7d3d763a35cee909",
+      "pass_name": "detailed",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-discovery-v6-token-capped",
+      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"urban_company\", \"category\": \"beauty and grooming\", \"city\": \"unknown\", \"journey_stage\": \"post_service\", \"need_or_trigger\": \"Deterioration in product quality during facial service\", \"planned_reactive_or_avoided\": \"planned\", \"decision_factors\": [\"product quality\", \"professional service\"], \"expectation\": \"Consistent product quality and fragrance\", \"outcome\": \"Product lost original fragrance and was disappointing\", \"friction_theme\": \"professional_quality\", \"alternative_or_workaround\": \"unknown\", \"recommendation_source\": \"unknown\", \"household_context\": \"unknown\", \"acquisition_channel\": \"unknown\", \"repeat_evidence\": \"explicit_repeat\", \"evidence_quote\": \"\", \"confidence\": \"high\", \"uncertainty_note\": \"unknown\", \"evidence_quote_valid\": false, \"schema_issues\": [], \"screening\": {\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"urban_company\", \"candidate\": true, \"reason\": \"User reports direct dissatisfaction with Urban Company product quality (Elysian Wine Facial) during service delivery.\"}}",
+      "error": "",
+      "created_at": "2026-12-09T09:27:50.164886+00:00"
+    },
+    {
+      "annotation_id": "806bf4f7bbd6c46d9556",
+      "pass_name": "screen",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"unclear\", \"candidate\": true, \"reason\": \"User reports positive service quality but cites high price for men's massage, indicating a budget constraint in home ser\"}",
+      "error": "",
+      "created_at": "2026-12-09T09:27:58.480895+00:00"
+    },
+    {
+      "annotation_id": "806bf4f7bbd6c46d9556",
+      "pass_name": "detailed",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-discovery-v6-token-capped",
+      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"unclear\", \"category\": \"beauty and grooming\", \"city\": \"unknown\", \"journey_stage\": \"post_service\", \"need_or_trigger\": \"Massage for men\", \"planned_reactive_or_avoided\": \"planned\", \"decision_factors\": [\"price\"], \"expectation\": \"unknown\", \"outcome\": \"Service received but price considered high\", \"friction_theme\": \"price_transparency\", \"alternative_or_workaround\": \"unknown\", \"recommendation_source\": \"unknown\", \"household_context\": \"unknown\", \"acquisition_channel\": \"unknown\", \"repeat_evidence\": \"none\", \"evidence_quote\": \"VERY NICE SERVICE BUT THE PRICE IS NOT IN BUDGET IN MASSAGE FOR MEN\", \"confidence\": \"medium\", \"uncertainty_note\": \"Brand context is not explicitly named in the source text.\", \"evidence_quote_valid\": true, \"schema_issues\": [], \"screening\": {\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"unclear\", \"candidate\": true, \"reason\": \"User reports positive service quality but cites high price for men's massage, indicating a budget constraint in home ser\"}}",
+      "error": "",
+      "created_at": "2026-12-09T09:28:08.004287+00:00"
+    },
+    {
+      "annotation_id": "26d58f66dbb863c9326b",
+      "pass_name": "screen",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"unclear\", \"brand_context\": \"unclear\", \"candidate\": true, \"reason\": \"Asks about AC servicing booking constraints and extra fees, a specific home-service delivery issue.\"}",
+      "error": "",
+      "created_at": "2026-12-09T09:28:16.798334+00:00"
+    },
+    {
+      "annotation_id": "26d58f66dbb863c9326b",
+      "pass_name": "detailed",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-discovery-v6-token-capped",
+      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"unclear\", \"brand_context\": \"unclear\", \"category\": \"AC repair and servicing\", \"city\": \"unknown\", \"journey_stage\": \"booking_decision\", \"need_or_trigger\": \"AC servicing booking\", \"planned_reactive_or_avoided\": \"planned\", \"decision_factors\": [\"slot availability\", \"extra fee\"], \"expectation\": \"unknown\", \"outcome\": \"unknown\", \"friction_theme\": \"availability_and_matching\", \"alternative_or_workaround\": \"unknown\", \"recommendation_source\": \"unknown\", \"household_context\": \"unknown\", \"acquisition_channel\": \"unknown\", \"repeat_evidence\": \"none\", \"evidence_quote\": \"open slots only for the next three days to book AC servicing and ask you to pay ₹100 extra\", \"confidence\": \"medium\", \"uncertainty_note\": \"Brand not explicitly named; first-hand status unclear as it is a question.\", \"evidence_quote_valid\": true, \"schema_issues\": [], \"screening\": {\"relevance\": \"relevant\", \"first_hand\": \"unclear\", \"brand_context\": \"unclear\", \"candidate\": true, \"reason\": \"Asks about AC servicing booking constraints and extra fees, a specific home-service delivery issue.\"}}",
+      "error": "",
+      "created_at": "2026-12-09T09:28:25.587987+00:00"
+    },
+    {
+      "annotation_id": "0cc00d89dae89a5655f7",
+      "pass_name": "screen",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"unclear\", \"brand_context\": \"urban_company\", \"candidate\": true, \"reason\": \"Positive feedback on Urban Company service consistency and professional training.\"}",
+      "error": "",
+      "created_at": "2026-12-09T09:28:34.022778+00:00"
+    },
+    {
+      "annotation_id": "0cc00d89dae89a5655f7",
+      "pass_name": "detailed",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-discovery-v6-token-capped",
+      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"unclear\", \"brand_context\": \"urban_company\", \"category\": \"unknown\", \"city\": \"unknown\", \"journey_stage\": \"post_service\", \"need_or_trigger\": \"unknown\", \"planned_reactive_or_avoided\": \"unknown\", \"decision_factors\": [\"professional training\", \"service consistency\"], \"expectation\": \"unknown\", \"outcome\": \"service is pretty good and consistent\", \"friction_theme\": \"professional_quality\", \"alternative-or-workaround\": \"unknown\", \"recommendation-source\": \"unknown\", \"acquisition-channel\": \"unknown\", \"household-context\": \"unknown\", \"repeat-evidence\": \"none\", \"evidence-quote\": \"They’re training the professionals well and the service is pretty good and consistent almost every single time.\", \"confidence\": \"medium\", \"uncertainty_note\": \"First-hand status unclear due to lack of explicit personal experience markers.\", \"repeat_evidence\": \"none\", \"recommendation_source\": \"unknown\", \"household_context\": \"unknown\", \"acquisition_channel\": \"unknown\", \"alternative_or_workaround\": \"unknown\", \"evidence_quote\": \"\", \"evidence_quote_valid\": false, \"schema_issues\": [\"repeat_evidence\", \"recommendation_source\", \"household_context\", \"acquisition_channel\", \"evidence_quote\"], \"screening\": {\"relevance\": \"relevant\", \"first_hand\": \"unclear\", \"brand_context\": \"urban_company\", \"candidate\": true, \"reason\": \"Positive feedback on Urban Company service consistency and professional training.\"}}",
+      "error": "",
+      "created_at": "2026-12-09T09:28:43.019835+00:00"
+    },
+    {
+      "annotation_id": "6241a683dd887e0f1f70",
+      "pass_name": "screen",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "normalized_output": "{\"relevance\": \"uncertain\", \"first_hand\": \"yes\", \"brand_context\": \"unclear\", \"candidate\": false, \"reason\": \"Mentions booking, payment, and surcharges but lacks specific brand or home-service context to confirm relevance.\"}",
+      "error": "",
+      "created_at": "2026-12-09T09:28:51.704471+00:00"
+    },
+    {
+      "annotation_id": "e3060f209ef26c269554",
+      "pass_name": "screen",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "normalized_output": "{\"relevance\": \"irrelevant\", \"first_hand\": \"no\", \"brand_context\": \"unclear\", \"candidate\": false, \"reason\": \"Statement of professional experience by a service provider, not consumer evidence of home service usage or needs.\"}",
+      "error": "",
+      "created_at": "2026-12-09T09:29:00.559266+00:00"
+    },
+    {
+      "annotation_id": "365ad7ef4cfd1835712e",
+      "pass_name": "screen",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"unclear\", \"brand_context\": \"unclear\", \"candidate\": true, \"reason\": \"Mentions app specification clarity and lack of customer support, indicating a home-service platform issue.\"}",
+      "error": "",
+      "created_at": "2026-12-09T09:29:08.855585+00:00"
+    },
+    {
+      "annotation_id": "365ad7ef4cfd1835712e",
+      "pass_name": "detailed",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-discovery-v6-token-capped",
+      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"unclear\", \"category\": \"unknown\", \"city\": \"unknown\", \"journey_stage\": \"information_search\", \"need_or_trigger\": \"unclear specifications and lack of support access\", \"planned_reactive_or_avoided\": \"unknown\", \"decision_factors\": [\"specification clarity\", \"customer support availability\"], \"expectation\": \"unknown\", \"outcome\": \"unknown\", \"friction_theme\": \"platform_usability\", \"alternative_or_workaround\": \"unknown\", \"recommendation_source\": \"unknown\", \"household_context\": \"unknown\", \"acquisition_channel\": \"unknown\", \"repeat_evidence\": \"none\", \"evidence_quote\": \"Their specifications are not very clear on the app. Plus, no way to talk to their customer support.\", \"confidence\": \"medium\", \"uncertainty_note\": \"Brand and specific service category are not explicitly named.\", \"evidence_quote_valid\": true, \"schema_issues\": [], \"screening\": {\"relevance\": \"relevant\", \"first_hand\": \"unclear\", \"brand_context\": \"unclear\", \"candidate\": true, \"reason\": \"Mentions app specification clarity and lack of customer support, indicating a home-service platform issue.\"}}",
+      "error": "",
+      "created_at": "2026-12-09T09:29:18.338419+00:00"
+    },
+    {
+      "annotation_id": "2d17f2617c5d16a522fd",
+      "pass_name": "screen",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "normalized_output": "{\"relevance\": \"uncertain\", \"first_hand\": \"unclear\", \"brand_context\": \"unclear\", \"candidate\": false, \"reason\": \"Vague praise without service type, brand, or context to confirm home-service relevance.\"}",
+      "error": "",
+      "created_at": "2026-12-09T09:29:26.985449+00:00"
+    },
+    {
+      "annotation_id": "de62fe752e293297ddc2",
+      "pass_name": "screen",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"competitor\", \"candidate\": true, \"reason\": \"User reports specific service delivery failures (latency, no-shows) in the InstaHelp section of a home services app.\"}",
+      "error": "",
+      "created_at": "2026-12-09T09:29:35.472883+00:00"
+    },
+    {
+      "annotation_id": "de62fe752e293297ddc2",
+      "pass_name": "detailed",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-discovery-v6-token-capped",
+      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"competitor\", \"category\": \"other\", \"city\": \"unknown\", \"journey_stage\": \"service_delivery\", \"need_or_trigger\": \"Partner late or no-show with no updates\", \"planned_reactive_or_avoided\": \"unknown\", \"decision_factors\": [], \"expectation\": \"Partner arrival at scheduled time\", \"outcome\": \"Partner late or did not arrive\", \"friction_theme\": \"reliability_and_punctuality\", \"alternative_or_workaround\": \"unknown\", \"recommendation_source\": \"unknown\", \"household_context\": \"unknown\", \"acquisition_channel\": \"unknown\", \"repeat_evidence\": \"none\", \"evidence_quote\": \"partners are very late or dont come altogether and with no updates\", \"confidence\": \"high\", \"uncertainty_note\": \"unknown\", \"evidence_quote_valid\": true, \"schema_issues\": [], \"screening\": {\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"competitor\", \"candidate\": true, \"reason\": \"User reports specific service delivery failures (latency, no-shows) in the InstaHelp section of a home services app.\"}}",
+      "error": "",
+      "created_at": "2026-12-09T09:29:44.483282+00:00"
+    },
+    {
+      "annotation_id": "e560e4c3d736aff7481f",
+      "pass_name": "screen",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "normalized_output": "{\"relevance\": \"uncertain\", \"first_hand\": \"unclear\", \"brand_context\": \"unclear\", \"candidate\": false, \"reason\": \"Vague complaint without specifying the service, brand, or context.\"}",
+      "error": "",
+      "created_at": "2026-12-09T09:29:53.039412+00:00"
+    },
+    {
+      "annotation_id": "cafecab3961e12a20709",
+      "pass_name": "screen",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "normalized_output": "{\"relevance\": \"uncertain\", \"first_hand\": \"unclear\", \"brand_context\": \"unclear\", \"candidate\": false, \"reason\": \"Generic satisfaction statement lacks specific service, brand, or context to determine relevance.\"}",
+      "error": "",
+      "created_at": "2026-12-09T09:30:01.756996+00:00"
+    },
+    {
+      "annotation_id": "46fdbfa265bdff77aad8",
+      "pass_name": "screen",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"unclear\", \"candidate\": true, \"reason\": \"User reports mismatch between expected and delivered home cleaning scope, citing poor value for money.\"}",
+      "error": "",
+      "created_at": "2026-12-09T09:30:11.203076+00:00"
+    },
+    {
+      "annotation_id": "46fdbfa265bdff77aad8",
+      "pass_name": "detailed",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-discovery-v6-token-capped",
+      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"unclear\", \"category\": \"cleaning\", \"city\": \"unknown\", \"journey_stage\": \"service_delivery\", \"need_or_trigger\": \"Booked hall and 2-bedroom cleaning\", \"planned_reactive_or_avoided\": \"planned\", \"decision_factors\": [\"price\", \"scope of work\"], \"expectation\": \"Full cleaning including floors\", \"outcome\": \"Only doors, glass, and windows cleaned\", \"friction_theme\": \"scope_and_expectation_mismatch\", \"alternative_or_workaround\": \"unknown\", \"recommendation_source\": \"unknown\", \"household_context\": \"unknown\", \"acquisition_channel\": \"unknown\", \"repeat_evidence\": \"none\", \"evidence_quote\": \"tecnician told only doors, glass and window is included, no floor cleaning\", \"confidence\": \"high\", \"uncertainty_note\": \"Brand not explicitly named in text\", \"evidence_quote_valid\": true, \"schema_issues\": [], \"screening\": {\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"unclear\", \"candidate\": true, \"reason\": \"User reports mismatch between expected and delivered home cleaning scope, citing poor value for money.\"}}",
+      "error": "",
+      "created_at": "2026-12-09T09:30:19.979815+00:00"
+    },
+    {
+      "annotation_id": "2df82436b2b8a04dad75",
+      "pass_name": "screen",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "normalized_output": "{\"relevance\": \"irrelevant\", \"first_hand\": \"unclear\", \"brand_context\": \"unclear\", \"candidate\": false, \"reason\": \"The text is a nonsensical or unrelated query about job timing, lacking any home-service context.\"}",
+      "error": "",
+      "created_at": "2026-12-09T09:30:28.307126+00:00"
+    },
+    {
+      "annotation_id": "10282b44e51d78858e33",
+      "pass_name": "screen",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"unclear\", \"brand_context\": \"unclear\", \"candidate\": true, \"reason\": \"Mentions hidden convenience and service charges, a common home-service payment pain point, but lacks specific brand or c\"}",
+      "error": "",
+      "created_at": "2026-12-09T09:30:37.311708+00:00"
+    },
+    {
+      "annotation_id": "10282b44e51d78858e33",
+      "pass_name": "detailed",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-discovery-v6-token-capped",
+      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"unclear\", \"brand_context\": \"general_market\", \"category\": \"unknown\", \"city\": \"unknown\", \"journey_stage\": \"payment\", \"need_or_trigger\": \"Complaint about hidden charges\", \"planned_reactive_or_avoided\": \"unknown\", \"decision_factors\": [\"price transparency\"], \"expectation\": \"No extra convenience or service charges\", \"outcome\": \"unknown\", \"friction_theme\": \"price_transparency\", \"alternative_or_workaround\": \"unknown\", \"recommendation_source\": \"unknown\", \"household_context\": \"unknown\", \"acquisition_channel\": \"unknown\", \"repeat_evidence\": \"none\", \"evidence_quote\": \"All charges are remain hidden. Convenience charges service charge should not extra\", \"confidence\": \"medium\", \"uncertainty_note\": \"No specific brand, service, or personal experience details provided.\", \"evidence_quote_valid\": true, \"schema_issues\": [], \"screening\": {\"relevance\": \"relevant\", \"first_hand\": \"unclear\", \"brand_context\": \"unclear\", \"candidate\": true, \"reason\": \"Mentions hidden convenience and service charges, a common home-service payment pain point, but lacks specific brand or c\"}}",
+      "error": "",
+      "created_at": "2026-12-09T09:30:46.076344+00:00"
+    },
+    {
+      "annotation_id": "86ec7848d4a5a3f38a11",
+      "pass_name": "screen",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "normalized_output": "{\"relevance\": \"irrelevant\", \"first_hand\": \"no\", \"brand_context\": \"unclear\", \"candidate\": false, \"reason\": \"Discusses water purifier filter monitoring, not Urban Company or home service booking/delivery.\"}",
+      "error": "",
+      "created_at": "2026-12-09T09:30:54.557862+00:00"
+    },
+    {
+      "annotation_id": "da1b598935611f3ddcbc",
+      "pass_name": "screen",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "normalized_output": "{\"relevance\": \"irrelevant\", \"first_hand\": \"unclear\", \"brand_context\": \"unclear\", \"candidate\": false, \"reason\": \"Mentions 'Army Club' which is not a home service provider; lacks context for Urban Company or comparable services.\"}",
+      "error": "",
+      "created_at": "2026-12-09T09:31:05.378463+00:00"
+    },
+    {
+      "annotation_id": "5b5b59f31e2b2df6e602",
+      "pass_name": "screen",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"urban_company\", \"candidate\": true, \"reason\": \"Direct negative review citing poor service quality and value for money with Urban Company.\"}",
+      "error": "",
+      "created_at": "2026-12-09T09:31:13.702730+00:00"
+    },
+    {
+      "annotation_id": "5b5b59f31e2b2df6e602",
+      "pass_name": "detailed",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-discovery-v6-token-capped",
+      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"urban_company\", \"category\": \"unknown\", \"city\": \"unknown\", \"journey_stage\": \"post_service\", \"need_or_trigger\": \"unknown\", \"planned_reactive_or_avoided\": \"unknown\", \"decision_factors\": [], \"expectation\": \"unknown\", \"outcome\": \"disappointing experience, terrible service, poor quality\", \"friction_theme\": \"professional_quality\", \"alternative_or_workaround\": \"unknown\", \"recommendation_source\": \"unknown\", \"household_context\": \"unknown\", \"acquisition_channel\": \"unknown\", \"repeat_evidence\": \"none\", \"evidence_quote\": \"Very disappointing experience with Urban Company. The service was terrible, and the quality of work was not worth the money spent.\", \"confidence\": \"high\", \"uncertainty_note\": \"Specific service category not mentioned in text.\", \"evidence_quote_valid\": true, \"schema_issues\": [], \"screening\": {\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"urban_company\", \"candidate\": true, \"reason\": \"Direct negative review citing poor service quality and value for money with Urban Company.\"}}",
+      "error": "",
+      "created_at": "2026-12-09T09:31:23.302997+00:00"
+    },
+    {
+      "annotation_id": "b6b6104f09ddad95c77c",
+      "pass_name": "screen",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"urban_company\", \"candidate\": true, \"reason\": \"User reports failed issue resolution, lack of solution, and financial loss with Urban Company.\"}",
+      "error": "",
+      "created_at": "2026-12-09T09:31:32.064384+00:00"
+    },
+    {
+      "annotation_id": "b6b6104f09ddad95c77c",
+      "pass_name": "detailed",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-discovery-v6-token-capped",
+      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"urban_company\", \"category\": \"unknown\", \"city\": \"unknown\", \"journey_stage\": \"issue_resolution\", \"need_or_trigger\": \"Unresolved service issue\", \"planned_reactive_or_avoided\": \"reactive\", \"decision_factors\": [], \"expectation\": \"Resolution of described issue\", \"outcome\": \"No solution provided, money lost\", \"friction_theme\": \"customer_support_and_recovery\", \"alternative_or_workaround\": \"unknown\", \"recommendation_source\": \"unknown\", \"household_context\": \"unknown\", \"acquisition_channel\": \"unknown\", \"repeat_evidence\": \"explicit_non_repeat\", \"evidence_quote\": \"Never ever opting for urban company again.\", \"confidence\": \"high\", \"uncertainty_note\": \"Specific service category not mentioned in text.\", \"evidence_quote_valid\": true, \"schema_issues\": [], \"screening\": {\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"urban_company\", \"candidate\": true, \"reason\": \"User reports failed issue resolution, lack of solution, and financial loss with Urban Company.\"}}",
+      "error": "",
+      "created_at": "2026-12-09T09:31:41.244021+00:00"
+    },
+    {
+      "annotation_id": "021fbf6b61f74b76b4bf",
+      "pass_name": "screen",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "normalized_output": "{\"relevance\": \"irrelevant\", \"first_hand\": \"unclear\", \"brand_context\": \"urban_company\", \"candidate\": false, \"reason\": \"Generic mention without substantive home-service context.\"}",
+      "error": "",
+      "created_at": "2026-12-09T09:31:50.805423+00:00"
+    },
+    {
+      "annotation_id": "9bb6b011ec20e7535c13",
+      "pass_name": "screen",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "normalized_output": "{\"relevance\": \"uncertain\", \"first_hand\": \"unclear\", \"brand_context\": \"unclear\", \"candidate\": false, \"reason\": \"Mentions AI assistant location issue but lacks explicit Urban Company or home-service context.\"}",
+      "error": "",
+      "created_at": "2026-12-09T09:31:59.210834+00:00"
+    },
+    {
+      "annotation_id": "bfabc3d49a28dcc6a683",
+      "pass_name": "screen",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "normalized_output": "{\"relevance\": \"irrelevant\", \"first_hand\": \"unclear\", \"brand_context\": \"unclear\", \"candidate\": false, \"reason\": \"Generic praise without specific service, brand, or context.\"}",
+      "error": "",
+      "created_at": "2026-12-09T09:32:07.549337+00:00"
+    },
+    {
+      "annotation_id": "a3969042fad86d0f8af3",
+      "pass_name": "screen",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "normalized_output": "{\"relevance\": \"uncertain\", \"first_hand\": \"unclear\", \"brand_context\": \"unclear\", \"candidate\": false, \"reason\": \"Generic positive statement without specific service, brand, or problem details.\"}",
+      "error": "",
+      "created_at": "2026-12-09T09:32:15.843652+00:00"
+    },
+    {
+      "annotation_id": "e221cc8175ffb1e63b3e",
+      "pass_name": "screen",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "normalized_output": "{\"relevance\": \"uncertain\", \"first_hand\": \"unclear\", \"brand_context\": \"unclear\", \"candidate\": false, \"reason\": \"Generic positive review of home dry cleaning without brand, city, or specific service details.\"}",
+      "error": "",
+      "created_at": "2026-12-09T09:32:24.496143+00:00"
+    },
+    {
+      "annotation_id": "50a329990efd3852c925",
+      "pass_name": "screen",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "normalized_output": "{\"relevance\": \"uncertain\", \"first_hand\": \"unclear\", \"brand_context\": \"unclear\", \"candidate\": false, \"reason\": \"Generic positive feedback lacks specific service, brand, or context to determine relevance.\"}",
+      "error": "",
+      "created_at": "2026-12-09T09:32:32.803751+00:00"
+    },
+    {
+      "annotation_id": "bbf1636b48a6c58f2228",
+      "pass_name": "screen",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "normalized_output": "{\"relevance\": \"irrelevant\", \"first_hand\": \"unclear\", \"brand_context\": \"unclear\", \"candidate\": false, \"reason\": \"The text is incoherent and lacks substantive context regarding home services or Urban Company.\"}",
+      "error": "",
+      "created_at": "2026-12-09T09:32:41.183781+00:00"
+    },
+    {
+      "annotation_id": "11c80ff6794e26a19468",
+      "pass_name": "screen",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"unclear\", \"brand_context\": \"competitor\", \"candidate\": true, \"reason\": \"Mentions 'narket' as a better option than a 'fraud company', implying a home-service comparison but lacking specific bra\"}",
+      "error": "",
+      "created_at": "2026-12-09T09:32:49.483454+00:00"
+    },
+    {
+      "annotation_id": "11c80ff6794e26a19468",
+      "pass_name": "detailed",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-discovery-v6-token-capped",
+      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"unclear\", \"brand_context\": \"competitor\", \"category\": \"unknown\", \"city\": \"unknown\", \"journey_stage\": \"unknown\", \"need_or_trigger\": \"unknown\", \"planned_reactive_or_avoided\": \"unknown\", \"decision_factors\": [], \"expectation\": \"unknown\", \"outcome\": \"unknown\", \"friction_theme\": \"trust_and_safety\", \"alternative_or_workaround\": \"narket\", \"recommendation_source\": \"unknown\", \"household_context\": \"unknown\", \"acquisition_channel\": \"unknown\", \"repeat_evidence\": \"none\", \"evidence_quote\": \"Better options available in narket than this fraud company\", \"confidence\": \"low\", \"uncertainty_note\": \"No specific service, city, or personal experience details provided.\", \"evidence_quote_valid\": true, \"schema_issues\": [], \"screening\": {\"relevance\": \"relevant\", \"first_hand\": \"unclear\", \"brand_context\": \"competitor\", \"candidate\": true, \"reason\": \"Mentions 'narket' as a better option than a 'fraud company', implying a home-service comparison but lacking specific bra\"}}",
+      "error": "",
+      "created_at": "2026-12-09T09:32:58.433015+00:00"
+    },
+    {
+      "annotation_id": "9c8b0122621b092541c2",
+      "pass_name": "screen",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"urban_company\", \"candidate\": true, \"reason\": \"First-hand complaint about Urban Company plumber damaging property and ineffective chatbot support.\"}",
+      "error": "",
+      "created_at": "2026-12-09T09:33:06.807994+00:00"
+    },
+    {
+      "annotation_id": "9c8b0122621b092541c2",
+      "pass_name": "detailed",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-discovery-v6-token-capped",
+      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"urban_company\", \"category\": \"plumbing\", \"city\": \"unknown\", \"journey_stage\": \"issue_resolution\", \"need_or_trigger\": \"Plumber broke water pump during warranty repair\", \"planned_reactive_or_avoided\": \"reactive\", \"decision_factors\": [], \"expectation\": \"unknown\", \"outcome\": \"Water pump broken, customer paid for replacement\", \"friction_theme\": \"customer_support_and_recovery\", \"alternative_or_workaround\": \"unknown\", \"recommendation_source\": \"unknown\", \"household_context\": \"unknown\", \"acquisition_channel\": \"unknown\", \"repeat_evidence\": \"none\", \"evidence_quote\": \"Urban Company's plumber first did a sloppy job, when I called the guy again after 20 days\", \"confidence\": \"high\", \"uncertainty_note\": \"unknown\", \"evidence_quote_valid\": true, \"schema_issues\": [], \"screening\": {\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"urban_company\", \"candidate\": true, \"reason\": \"First-hand complaint about Urban Company plumber damaging property and ineffective chatbot support.\"}}",
+      "error": "",
+      "created_at": "2026-12-09T09:33:16.154295+00:00"
+    },
+    {
+      "annotation_id": "acad1bdc0a02a89b5ba6",
+      "pass_name": "screen",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"unclear\", \"brand_context\": \"urban_company\", \"candidate\": true, \"reason\": \"Direct negative sentiment labeling Urban Company as a 'thief company', implying service or payment issues.\"}",
+      "error": "",
+      "created_at": "2026-12-09T09:33:25.006006+00:00"
+    },
+    {
+      "annotation_id": "acad1bdc0a02a89b5ba6",
+      "pass_name": "detailed",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-discovery-v6-token-capped",
+      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"unclear\", \"brand_context\": \"urban_company\", \"category\": \"unknown\", \"city\": \"unknown\", \"journey_stage\": \"unknown\", \"need_or_trigger\": \"unknown\", \"planned_reactive_or_avoided\": \"unknown\", \"decision_factors\": [], \"expectation\": \"unknown\", \"outcome\": \"unknown\", \"friction_theme\": \"trust_and_safety\", \"alternative_or_workaround\": \"unknown\", \"recommendation_source\": \"unknown\", \"household_context\": \"unknown\", \"acquisition_channel\": \"unknown\", \"repeat_evidence\": \"none\", \"evidence_quote\": \"चोर कंपनी है ये अर्बन कंपनी\", \"confidence\": \"low\", \"uncertainty_note\": \"Source is a single accusatory statement without context, specific service, or personal experience details.\", \"evidence_quote_valid\": true, \"schema_issues\": [], \"screening\": {\"relevance\": \"relevant\", \"first_hand\": \"unclear\", \"brand_context\": \"urban_company\", \"candidate\": true, \"reason\": \"Direct negative sentiment labeling Urban Company as a 'thief company', implying service or payment issues.\"}}",
+      "error": "",
+      "created_at": "2026-12-09T09:33:34.947725+00:00"
+    },
+    {
+      "annotation_id": "051a05e3b24b26d53bde",
+      "pass_name": "screen",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"unclear\", \"candidate\": true, \"reason\": \"Mentions specific home services (gas stove, exhaust fan) and a recommendation, indicating a service delivery context.\"}",
+      "error": "",
+      "created_at": "2026-12-09T09:33:43.358860+00:00"
+    },
+    {
+      "annotation_id": "051a05e3b24b26d53bde",
+      "pass_name": "detailed",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-discovery-v6-token-capped",
+      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"unclear\", \"category\": \"cleaning\", \"city\": \"unknown\", \"journey_stage\": \"post_service\", \"need_or_trigger\": \"Gas stove cleaning and exhaust fan service\", \"planned_reactive_or_avoided\": \"unknown\", \"decision_factors\": [], \"expectation\": \"unknown\", \"outcome\": \"Best cleaning gas stove done exhaust fan service\", \"friction_theme\": \"unknown\", \"alternative_or_workaround\": \"unknown\", \"recommendation_source\": \"unknown\", \"household_context\": \"unknown\", \"acquisition_channel\": \"unknown\", \"repeat_evidence\": \"none\", \"evidence_quote\": \"Best cleaning gas stove done exhaust fan service\", \"confidence\": \"medium\", \"uncertainty_note\": \"Brand context and specific service details are ambiguous\", \"evidence_quote_valid\": true, \"schema_issues\": [], \"screening\": {\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"unclear\", \"candidate\": true, \"reason\": \"Mentions specific home services (gas stove, exhaust fan) and a recommendation, indicating a service delivery context.\"}}",
+      "error": "",
+      "created_at": "2026-12-09T09:33:51.996331+00:00"
+    },
+    {
+      "annotation_id": "c8f3eb8fbb6963606362",
+      "pass_name": "screen",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"unclear\", \"brand_context\": \"urban_company\", \"candidate\": true, \"reason\": \"Mentions UC app utility for housewives, indicating positive sentiment and home-service context.\"}",
+      "error": "",
+      "created_at": "2026-12-09T09:34:00.624265+00:00"
+    },
+    {
+      "annotation_id": "c8f3eb8fbb6963606362",
+      "pass_name": "detailed",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-discovery-v6-token-capped",
+      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"no\", \"brand_context\": \"urban_company\", \"category\": \"other\", \"city\": \"unknown\", \"journey_stage\": \"unknown\", \"need_or_trigger\": \"unknown\", \"planned_reactive_or_avoided\": \"unknown\", \"decision_factors\": [], \"expectation\": \"unknown\", \"outcome\": \"unknown\", \"friction_theme\": \"unknown\", \"alternative_or_workaround\": \"unknown\", \"recommendation_source\": \"unknown\", \"household_context\": \"unknown\", \"acquisition_channel\": \"unknown\", \"repeat_evidence\": \"none\", \"evidence_quote\": \"It is such an helpful thought to create an app like UC.\", \"confidence\": \"high\", \"uncertainty_note\": \"General praise without specific service details or personal experience.\", \"evidence_quote_valid\": true, \"schema_issues\": [], \"screening\": {\"relevance\": \"relevant\", \"first_hand\": \"unclear\", \"brand_context\": \"urban_company\", \"candidate\": true, \"reason\": \"Mentions UC app utility for housewives, indicating positive sentiment and home-service context.\"}}",
+      "error": "",
+      "created_at": "2026-12-09T09:34:09.550001+00:00"
+    },
+    {
+      "annotation_id": "baa1108519067c60fbaf",
+      "pass_name": "screen",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "normalized_output": "{\"relevance\": \"irrelevant\", \"first_hand\": \"unclear\", \"brand_context\": \"urban_company\", \"candidate\": false, \"reason\": \"The text is a fragmentary search query or typo without substantive evidence of a home-service need or experience.\"}",
+      "error": "",
+      "created_at": "2026-12-09T09:34:18.072458+00:00"
+    },
+    {
+      "annotation_id": "b0036e0db4cd781b02cf",
+      "pass_name": "screen",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"urban_company\", \"candidate\": true, \"reason\": \"Direct complaint about Urban Company service delay and cancellations for an M1X purifier installation.\"}",
+      "error": "",
+      "created_at": "2026-12-09T09:34:26.353039+00:00"
+    },
+    {
+      "annotation_id": "b0036e0db4cd781b02cf",
+      "pass_name": "detailed",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-discovery-v6-token-capped",
+      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"urban_company\", \"category\": \"other\", \"city\": \"unknown\", \"journey_stage\": \"service_delivery\", \"need_or_trigger\": \"M1X Purifier installation\", \"planned_reactive_or_avoided\": \"planned\", \"decision_factors\": [], \"expectation\": \"unknown\", \"outcome\": \"Installed on 23rd after cancellations\", \"friction_theme\": \"reliability_and_punctuality\", \"alternative_or_workaround\": \"unknown\", \"recommendation_source\": \"unknown\", \"household_context\": \"unknown\", \"acquisition_channel\": \"unknown\", \"repeat_evidence\": \"none\", \"evidence_quote\": \"M1X Purifier Still Not Installed Since 9th October 2026, installed on 23rd after several request\", \"confidence\": \"high\", \"uncertainty_note\": \"unknown\", \"evidence_quote_valid\": true, \"schema_issues\": [], \"screening\": {\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"urban_company\", \"candidate\": true, \"reason\": \"Direct complaint about Urban Company service delay and cancellations for an M1X purifier installation.\"}}",
+      "error": "",
+      "created_at": "2026-12-09T09:34:34.943825+00:00"
+    },
+    {
+      "annotation_id": "b535f9a35ca17afa9787",
+      "pass_name": "screen",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "normalized_output": "{\"relevance\": \"uncertain\", \"first_hand\": \"unclear\", \"brand_context\": \"unclear\", \"candidate\": false, \"reason\": \"Vague complaint about AI uncooperativeness lacks specific home-service context or brand identification.\"}",
+      "error": "",
+      "created_at": "2026-12-09T09:34:43.303063+00:00"
+    },
+    {
+      "annotation_id": "6e393bdc84a2dda44fda",
+      "pass_name": "screen",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "normalized_output": "{\"relevance\": \"irrelevant\", \"first_hand\": \"unclear\", \"brand_context\": \"unclear\", \"candidate\": false, \"reason\": \"Generic positive statement without specific home-service context or brand identification.\"}",
+      "error": "",
+      "created_at": "2026-12-09T09:34:51.841721+00:00"
+    },
+    {
+      "annotation_id": "da85eb5aa12fce60b784",
+      "pass_name": "screen",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"unclear\", \"candidate\": true, \"reason\": \"Reports service non-arrival and lack of communication after rescheduling, indicating a delivery failure.\"}",
+      "error": "",
+      "created_at": "2026-12-09T09:35:00.137720+00:00"
+    },
+    {
+      "annotation_id": "da85eb5aa12fce60b784",
+      "pass_name": "detailed",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-discovery-v6-token-capped",
+      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"unclear\", \"category\": \"unknown\", \"city\": \"unknown\", \"journey_stage\": \"service_delivery\", \"need_or_trigger\": \"Helper did not arrive after two reschedules\", \"planned_reactive_or_avoided\": \"unknown\", \"decision_factors\": [], \"expectation\": \"Helper arrival and communication\", \"outcome\": \"No helper arrival, no update or call\", \"friction_theme\": \"reliability_and_punctuality\", \"alternative_or_workaround\": \"unknown\", \"recommendation_source\": \"unknown\", \"household_context\": \"unknown\", \"acquisition_channel\": \"unknown\", \"repeat_evidence\": \"none\", \"evidence_quote\": \"Helper has not come even after rescheduling service twice. No update no call\", \"confidence\": \"high\", \"uncertainty_note\": \"Brand and specific service category not explicitly named\", \"evidence_quote_valid\": true, \"schema_issues\": [], \"screening\": {\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"unclear\", \"candidate\": true, \"reason\": \"Reports service non-arrival and lack of communication after rescheduling, indicating a delivery failure.\"}}",
+      "error": "",
+      "created_at": "2026-12-09T09:35:10.891862+00:00"
+    },
+    {
+      "annotation_id": "dec1e8d7c95b6bc5f6ba",
+      "pass_name": "screen",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"urban_company\", \"candidate\": true, \"reason\": \"First-hand complaint about Urban Company AC repair no-show and maid service reliability issues.\"}",
+      "error": "",
+      "created_at": "2026-12-09T09:35:19.203037+00:00"
+    },
+    {
+      "annotation_id": "dec1e8d7c95b6bc5f6ba",
+      "pass_name": "detailed",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-discovery-v6-token-capped",
+      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"urban_company\", \"category\": \"AC repair and servicing\", \"city\": \"unknown\", \"journey_stage\": \"service_delivery\", \"need_or_trigger\": \"AC repair and maid service\", \"planned_reactive_or_avoided\": \"reactive\", \"decision_factors\": [], \"expectation\": \"Technician arrival and service delivery\", \"outcome\": \"Technician no-show and false status update\", \"friction_theme\": \"reliability_and_punctuality\", \"alternative_or_workaround\": \"unknown\", \"recommendation_source\": \"unknown\", \"household_context\": \"unknown\", \"acquisition_channel\": \"unknown\", \"repeat_evidence\": \"none\", \"evidence_quote\": \"Booked AC repair, but the technician never showed up and falsely marked me unavailable\", \"confidence\": \"high\", \"uncertainty_note\": \"unknown\", \"evidence_quote_valid\": true, \"schema_issues\": [], \"screening\": {\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"urban_company\", \"candidate\": true, \"reason\": \"First-hand complaint about Urban Company AC repair no-show and maid service reliability issues.\"}}",
+      "error": "",
+      "created_at": "2026-12-09T09:35:28.107788+00:00"
+    },
+    {
+      "annotation_id": "2660c555a1a969cc249b",
+      "pass_name": "screen",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"unclear\", \"candidate\": true, \"reason\": \"Describes a negative home service experience involving advance payment and hidden charges for TV pickup/drop.\"}",
+      "error": "",
+      "created_at": "2026-12-09T09:35:36.425145+00:00"
+    },
+    {
+      "annotation_id": "2660c555a1a969cc249b",
+      "pass_name": "detailed",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-discovery-v6-token-capped",
+      "normalized_output": "{\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"unclear\", \"category\": \"appliance repair\", \"city\": \"unknown\", \"journey_stage\": \"issue_resolution\", \"need_or_trigger\": \"TV problem not resolved by engineer\", \"planned_reactive_or_avoided\": \"reactive\", \"decision_factors\": [], \"expectation\": \"unknown\", \"outcome\": \"Problem unresolved, extra payment demanded\", \"friction_theme\": \"price_transparency\", \"alternative_or_workaround\": \"unknown\", \"recommendation_source\": \"unknown\", \"household_context\": \"unknown\", \"acquisition_channel\": \"unknown\", \"repeat_evidence\": \"none\", \"evidence_quote\": \"engr didn't resolve the problem and demanded separate money for pickup and drop of tv\", \"confidence\": \"medium\", \"uncertainty_note\": \"Brand not explicitly named in text\", \"evidence_quote_valid\": true, \"schema_issues\": [], \"screening\": {\"relevance\": \"relevant\", \"first_hand\": \"yes\", \"brand_context\": \"unclear\", \"candidate\": true, \"reason\": \"Describes a negative home service experience involving advance payment and hidden charges for TV pickup/drop.\"}}",
+      "error": "",
+      "created_at": "2026-12-09T09:35:46.115958+00:00"
+    },
+    {
+      "annotation_id": "141ec05f58644e239ad0",
+      "pass_name": "screen",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "normalized_output": "{\"relevance\": \"uncertain\", \"first_hand\": \"unclear\", \"brand_context\": \"unclear\", \"candidate\": false, \"reason\": \"Generic positive review of a worker named Sangeeta without specifying the service type, platform, or brand context.\"}",
+      "error": "",
+      "created_at": "2026-12-09T09:35:54.415179+00:00"
+    },
+    {
+      "annotation_id": "3ac554a0535f6dfd9f4d",
+      "pass_name": "screen",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": "uc-screen-v1",
+      "normalized_output": "{\"relevance\": \"irrelevant\", \"first_hand\": \"yes\", \"brand_context\": \"unclear\", \"candidate\": false, \"reason\": \"Issue concerns a water purifier app connectivity, not Urban Company or home service delivery.\"}",
+      "error": "",
+      "created_at": "2026-12-09T09:36:02.846493+00:00"
     }
   ]
 }
