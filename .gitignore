@@ -1,4 +1,9 @@
 .env
+.next/
+node_modules/
+out/
+.vercel/
+.turbo/
 .venv/
 __pycache__/
 .pytest_cache/
