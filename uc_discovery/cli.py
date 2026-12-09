@@ -468,7 +468,7 @@ def export_review_dataset():
         writer.writeheader()
         for row in rows:
             safe_text = redact_pii(row["text"] or "")
-            words = re.findall(r"\\S+", safe_text)
+            words = re.findall(r"\S+", safe_text)
             excerpt = " ".join(words[:25])
             try:
                 metadata = json.loads(row["metadata_json"] or "{}")
