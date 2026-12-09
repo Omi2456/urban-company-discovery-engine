@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T11:06:08.730444+00:00",
+  "generated_at": "2026-12-09T11:09:10.690935+00:00",
   "csv_file": "review_evidence.csv",
-  "row_count": 952,
-  "unique_record_ids": 952,
+  "row_count": 1966,
+  "unique_record_ids": 1966,
   "source_counts": {
-    "apple_app_store": 124,
-    "google_play": 812,
+    "apple_app_store": 417,
+    "google_play": 1533,
     "reddit": 16
   },
   "ai_status_counts": {
     "failed": 2,
     "labelled": 44,
-    "not_labelled": 906
+    "not_labelled": 1920
   },
   "exact_quote_checks": {
     "checked": 46,
@@ -20,7 +20,7 @@
     "invalid": 2
   },
   "excerpt_word_limit": 25,
-  "sha256": "abccf60a78ae8a96ce6276e09d5738268d438f22533fa36d28006626263b8818",
+  "sha256": "fc2781234814eb94403b7fd43ad53590f7b3c111ce55487a8c6589fa1687ac00",
   "aggregate_snapshot_matches_csv": true,
   "limitations": [
     "Rows are public app reviews and a small Reddit sample, not unique customers or verified bookings.",
