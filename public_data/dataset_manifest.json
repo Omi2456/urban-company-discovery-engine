@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-09T08:02:22.204144+00:00",
+  "csv_file": "review_evidence.csv",
+  "row_count": 914,
+  "unique_record_ids": 914,
+  "source_counts": {
+    "apple_app_store": 86,
+    "google_play": 812,
+    "reddit": 16
+  },
+  "ai_status_counts": {
+    "not_labelled": 914
+  },
+  "exact_quote_checks": {
+    "checked": 0,
+    "valid": 0,
+    "invalid": 0
+  },
+  "excerpt_word_limit": 25,
+  "sha256": "8ba8ea5bf2806a0d096352d58312222ffa0b4eb8abb2f015379c03078c8ed09c",
+  "aggregate_snapshot_matches_csv": true,
+  "limitations": [
+    "Rows are public-source records, not unique customers or bookings.",
+    "AI labels are not human-validated unless a separate holdout evaluation says so.",
+    "A source URL does not prove continued visibility of the individual item."
+  ]
+}
