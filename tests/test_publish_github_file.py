@@ -21,12 +21,14 @@ def test_publish_file_sends_content_in_request_body(tmp_path, monkeypatch):
         return {"commit": {"sha": "published-commit"}}
 
     monkeypatch.setattr("scripts.publish_github_file.request", fake_request)
-    result = publish_file("owner/repo", source, "publish evidence", "test-token")
+    result = publish_file("owner/repo", source, "publish evidence", "test-token", "public_data/review_evidence.csv")
     assert calls[0][1] == "GET"
+    assert calls[0][0].endswith("/contents/public_data/review_evidence.csv")
     assert calls[1][1] == "PUT"
     assert calls[1][2]["sha"] == "existing-blob-sha"
     assert base64.b64decode(calls[1][2]["content"]) == raw
     assert result["bytes"] == len(raw)
+    assert result["path"] == "public_data/review_evidence.csv"
     assert result["commit"] == "published-commit"
 
 
