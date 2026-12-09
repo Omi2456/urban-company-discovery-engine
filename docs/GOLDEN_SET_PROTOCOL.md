@@ -24,7 +24,8 @@ The command writes `exports/golden_set_candidates.csv`. When successful AI label
 ## Split use
 - Development rows: use to refine the taxonomy and prompt. Record every prompt change.
 - Holdout rows: use once for final diagnostic evaluation after the prompt is frozen.
-- Report field-level n, exact agreement, macro precision/recall/F1, and confusion matrices. Do not collapse fields into a single accuracy score.
+- Report field-level n, exact agreement, macro precision/recall/F1, and confusion matrices for categorical fields. Do not collapse fields into a single accuracy score.
+- Count free-text and multi-label fields (need/trigger, expectations, outcomes, alternatives/workarounds and decision factors) for qualitative review; do not score them with exact-match F1.
 - Report unknown-label exclusions and exact-quote validity separately.
 - With 20 holdout rows, results are directional diagnostics, not a robust estimate of production accuracy.
 
