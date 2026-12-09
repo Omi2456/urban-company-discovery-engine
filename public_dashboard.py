@@ -148,6 +148,10 @@ with tabs[0]:
     y.metric("Pass 1 candidates", f"{screen.get('candidate_records',0):,}")
     z.metric("Pass 2 labelled", f"{pilot.get('successfully_labelled',0):,}")
     st.caption(f"Prompt versions: {screen.get('prompt_version','unknown')} / {pilot.get('prompt_version','unknown')}. A valid exact evidence quote is required; AI outputs remain exploratory until blind human holdout evaluation.")
+    pass2_relevance = pilot.get("counts", {}).get("relevance", {})
+    pass2_irrelevant = int(pass2_relevance.get("irrelevant", 0))
+    if pass2_irrelevant:
+        st.warning(f"Pass 2 marked {pass2_irrelevant} records irrelevant after Pass 1 had selected them as candidates. This cross-pass disagreement is preserved for human review; it is not silently removed.")
     attempts = data.get("ai_attempt_history", {})
     if attempts.get("failed_attempts", 0) and not pilot.get("successfully_labelled", 0):
         st.warning("No detailed AI labels are currently published. The latest provider request was rate-limited; no AI-derived research findings should be treated as validated.")
