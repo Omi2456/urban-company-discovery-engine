@@ -15,7 +15,7 @@
 
 The 854 app-store records represent 98.2% of the corpus. Reddit's 16 records are manually curated public search-index excerpts, not a complete automated discussion corpus. The published source-type breakdown is 854 app reviews and 16 manual Reddit excerpts.
 
-Date coverage is uneven: Google Play spans 26 Aug 2017–8 Dec 2026; Apple records span 19–25 Nov 2026; Reddit excerpts span 2 Apr 2024–8 Dec 2026. The published language counts are 741 English, 86 Hindi and 43 unknown (all Apple rows currently have unknown language).
+Date coverage is uneven: Google Play spans 26 Aug 2017–8 Dec 2026; Apple records span 19–25 Nov 2026; Reddit excerpts span 2 Apr 2024–8 Dec 2026. The published language counts are 741 English, 86 Hindi and 43 unknown (all Apple rows currently have unknown language). Among the 854 rated app reviews, 487 are 1-star, 43 are 2-star, 54 are 3-star, 41 are 4-star and 229 are 5-star; the 16 Reddit excerpts have no rating. This is a strongly self-selected, polarized review sample—not a satisfaction distribution for all customers.
 
 The URL audit checked 30 links: 10/10 Google Play and 10/10 Apple links were reachable from the runner; 10/10 Reddit links were access-restricted (HTTP 403). A URL audit is not a content-validity or representativeness check.
 
