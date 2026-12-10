@@ -7,7 +7,7 @@ alternate URL ordering. No author names are retained.
 import json
 import time
 import xml.etree.ElementTree as ET
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlparse
 
 import requests
 
@@ -39,6 +39,29 @@ def _label(entry, key):
     return ""
 
 
+def _review_source_url(entry, fallback: str) -> str:
+    """Preserve Apple's supplied review URL when the feed provides one.
+
+    Do not synthesize a review permalink from the numeric identifier: older
+    feed variants sometimes expose an ID without an item URL.
+    """
+    links = entry.get("link", [])
+    if isinstance(links, dict):
+        links = [links]
+    link_urls = [
+        str(item.get("attributes", {}).get("href", ""))
+        for item in links if isinstance(item, dict)
+    ]
+    candidates = [*link_urls, _label(entry, "id")]
+    for candidate in candidates:
+        if not candidate:
+            continue
+        parsed = urlparse(candidate)
+        if parsed.scheme == "https" and parsed.hostname in {"itunes.apple.com", "apps.apple.com"}:
+            return candidate
+    return fallback
+
+
 def _parse_json(payload, app_id, page):
     out = []
     for entry in _json_entries(payload):
@@ -50,11 +73,12 @@ def _parse_json(payload, app_id, page):
         if not content.strip() or not rating.isdigit() or not review_id:
             continue
         rid = review_id.rstrip("/").split("/")[-1]
+        listing_url = f"https://apps.apple.com/app/id{app_id}"
         out.append({
             "id": "appstore-" + rid,
             "source": "apple_app_store",
             "source_type": "app_review",
-            "source_url": f"https://apps.apple.com/app/id{app_id}",
+            "source_url": _review_source_url(entry, listing_url),
             "published_at": updated or None,
             "title": title[:500],
             "text": content[:12000],
@@ -76,11 +100,19 @@ def _parse_xml(text, app_id, page):
         if rating is None or not (rating.text or "").isdigit() or not content.strip() or not review_id:
             continue
         rid = review_id.rstrip("/").split("/")[-1]
+        link = entry.find("link")
+        candidates = [link.get("href", "") if link is not None else "", review_id]
+        source_url = f"https://apps.apple.com/app/id{app_id}"
+        for candidate in candidates:
+            parsed = urlparse(candidate)
+            if parsed.scheme == "https" and parsed.hostname in {"itunes.apple.com", "apps.apple.com"}:
+                source_url = candidate
+                break
         out.append({
             "id": "appstore-" + rid,
             "source": "apple_app_store",
             "source_type": "app_review",
-            "source_url": f"https://apps.apple.com/{app_id}",
+            "source_url": source_url,
             "published_at": entry.findtext("updated", "") or None,
             "title": (entry.findtext("title", "") or "")[:500],
             "text": content[:12000],

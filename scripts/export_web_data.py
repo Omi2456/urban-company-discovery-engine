@@ -3,9 +3,12 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
+import re
 from collections import Counter
 from pathlib import Path
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public_data"
@@ -16,6 +19,27 @@ with (PUBLIC / "review_evidence.csv").open(encoding="utf-8-sig", newline="") as 
     source_rows = list(csv.DictReader(handle))
 insights = json.loads((PUBLIC / "public_insights.json").read_text(encoding="utf-8"))
 manifest = json.loads((PUBLIC / "dataset_manifest.json").read_text(encoding="utf-8"))
+
+# A static dashboard is only as trustworthy as the three published inputs.
+# Refuse to build a new site snapshot if its CSV, manifest and aggregates drift.
+csv_bytes = (PUBLIC / "review_evidence.csv").read_bytes()
+record_ids = [row.get("record_id", "") for row in source_rows]
+source_counts = Counter(row.get("source", "") for row in source_rows)
+labelled_count = sum(row.get("ai_status") == "labelled" for row in source_rows)
+if len(record_ids) != int(manifest.get("row_count", -1)):
+    raise SystemExit("Dataset manifest row_count does not match review_evidence.csv")
+if len(set(record_ids)) != int(manifest.get("unique_record_ids", -1)):
+    raise SystemExit("Dataset manifest unique_record_ids does not match review_evidence.csv")
+if hashlib.sha256(csv_bytes).hexdigest() != manifest.get("sha256"):
+    raise SystemExit("Dataset manifest SHA-256 does not match review_evidence.csv")
+if dict(source_counts) != manifest.get("source_counts"):
+    raise SystemExit("Dataset manifest source_counts do not match review_evidence.csv")
+if len(source_rows) != int(insights.get("corpus", {}).get("records", -1)):
+    raise SystemExit("public_insights record count does not match review_evidence.csv")
+if dict(source_counts) != insights.get("corpus", {}).get("by_source"):
+    raise SystemExit("public_insights source counts do not match review_evidence.csv")
+if labelled_count != int(insights.get("ai_pilot", {}).get("successfully_labelled", -1)):
+    raise SystemExit("public_insights AI-label count does not match review_evidence.csv")
 
 evidence = []
 for row in source_rows:
@@ -32,8 +56,13 @@ for row in source_rows:
         link_kind = "discussion"
         link_label = "Open source discussion"
     elif source == "apple_app_store":
-        link_kind = "listing"
-        link_label = "Open App Store listing · review is not individually linked"
+        path = urlparse(url).path.rstrip("/")
+        if re.fullmatch(r"/(?:[a-z]{2}/)?app/(?:[^/]+/)?id\d+", path):
+            link_kind = "listing"
+            link_label = "Open App Store listing · review is not individually linked"
+        else:
+            link_kind = "item"
+            link_label = "Open Apple-provided review link"
     else:
         link_kind = "source"
         link_label = "Open source"
@@ -43,6 +72,7 @@ for row in source_rows:
         "sourceUrl": url,
         "linkKind": link_kind,
         "linkLabel": link_label,
+        "itemLevelLink": link_kind in {"item", "discussion"},
         "date": row["published_at"],
         "rating": row["rating"],
         "language": row["language"],
