@@ -24,6 +24,7 @@ export default function DiscoveryChat({ compact = false }: { compact?: boolean }
   const [result, setResult] = useState<Result | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [focused, setFocused] = useState(false);
   const [showAllSuggestions, setShowAllSuggestions] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -31,6 +32,7 @@ export default function DiscoveryChat({ compact = false }: { compact?: boolean }
     const clean = value.trim();
     if (!clean || busy) return;
     setQuestion(clean);
+    setFocused(true);
     setBusy(true);
     setError("");
     setResult(null);
@@ -56,27 +58,53 @@ export default function DiscoveryChat({ compact = false }: { compact?: boolean }
     return () => window.removeEventListener("uc-discovery-question", handleSuggestedQuestion);
   }, [ask]);
 
+  useEffect(() => {
+    if (!focused) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = previousOverflow; };
+  }, [focused]);
+
+  useEffect(() => {
+    if (focused) inputRef.current?.focus();
+  }, [focused]);
+
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     void ask(question);
   }
 
+  function returnToDiscovery() {
+    setFocused(false);
+    setQuestion("");
+    setResult(null);
+    setError("");
+    setShowAllSuggestions(false);
+  }
+
   const Wrapper = compact ? "div" : "section";
   const visibleSuggestions = showAllSuggestions ? suggestions : suggestions.slice(0, compact ? 3 : suggestions.length);
+  const sourceNameFor = (source: string) => sourceName[source] ?? source;
+  const composer = <form className="ask-form" onSubmit={submit}>
+    {!compact ? <label htmlFor="discovery-question">Your research question</label> : null}
+    <div className="ask-input-row"><input ref={inputRef} id="discovery-question" value={question} onChange={(event) => setQuestion(event.target.value)} maxLength={400} placeholder={focused ? "Ask a follow-up question…" : "Ask anything about Urban Company home services…"} /><button type="submit" disabled={busy || !question.trim()} aria-label="Ask the discovery engine">{busy ? "Thinking…" : focused ? "Send" : "Ask"}<span>↗</span></button></div>
+  </form>;
+  const answer = result?.claims?.length ? <ul className="ask-claims">{result.claims.map((claim, index) => <li key={`${claim.text.slice(0, 32)}-${index}`}><p>{claim.text}</p><div className="claim-citations">{claim.sources.map((item, sourceIndex) => <div className="claim-citation" key={`${item.source}-${sourceIndex}`}><blockquote>“{item.quote}”</blockquote><a href={item.url} target="_blank" rel="noreferrer">{sourceNameFor(item.source)} ↗</a></div>)}</div></li>)}</ul> : result ? <p className="ask-answer">{result.answer}</p> : null;
 
   return <Wrapper className={compact ? "hero-chat" : "wrap section ask-section"} id="ask">
-    {!compact ? <div className="section-heading"><div><p className="eyebrow">ASK THE EVIDENCE</p><h2>Explore a question in your own words.</h2></div><p className="section-aside">Ask a question, then inspect the exact public excerpts and source platforms behind the response.</p></div> : null}
-    <div className="ask-panel">
-      <form className="ask-form" onSubmit={submit}>
-        {!compact ? <label htmlFor="discovery-question">Your research question</label> : null}
-        <div className="ask-input-row"><input ref={inputRef} id="discovery-question" value={question} onChange={(event) => setQuestion(event.target.value)} maxLength={400} placeholder="Ask anything about Urban Company home services…" /><button type="submit" disabled={busy || !question.trim()} aria-label="Ask the discovery engine">{busy ? "Thinking…" : "Ask"}<span>↗</span></button></div>
-      </form>
+    {focused ? <div className="chat-focus-shell">
+      <header className="chat-focus-header"><button type="button" onClick={returnToDiscovery}>← <span>Back to discovery</span></button><a href="#top" onClick={returnToDiscovery} className="chat-focus-brand"><span className="brand-mark"><i /><i /><i /><i /></span>UC <b>Discovery Engine</b></a><span className="chat-focus-label">SOURCE-LINKED CHAT</span></header>
+      <div className="chat-focus-messages" aria-live="polite"><div className="chat-user-turn"><div className="chat-user-bubble">{question}</div></div><section className="chat-answer-card"><div className="answer-kicker"><span className="answer-spark">✳</span>{result?.mode === "ai-grounded" ? "AI DISCOVERY RESPONSE" : "EXPLORING PUBLIC EVIDENCE"}</div>{busy ? <div className="chat-thinking"><span className="thinking-dot" />Finding relevant excerpts and preparing a source-linked answer…</div> : error ? <p className="ask-error" role="alert">{error}</p> : answer}
+        {!busy && !error && result?.evidence.length ? <details className="chat-sources"><summary>Explore {result.evidence.length} supporting excerpts</summary><div className="ask-evidence-list">{result.evidence.map((item, index) => <article key={`${item.source}-${index}`}><div><b>{sourceNameFor(item.source)}</b></div><p>“{item.excerpt}”</p><a href={item.url} target="_blank" rel="noreferrer" aria-label={`Open ${sourceNameFor(item.source)}`}>Open source ↗</a></article>)}</div></details> : null}
+      </section>
+      {!busy && !error ? <div className="chat-followups"><span>Explore another research question</span><div>{suggestions.filter((item) => item !== question).slice(0, 3).map((item) => <button key={item} type="button" onClick={() => void ask(item)}>{item}</button>)}</div></div> : null}</div>
+      <div className="chat-focus-composer">{composer}<p>Answers link back to the public excerpts behind each theme.</p></div>
+    </div> : <div className="ask-panel">
+      {!compact ? <div className="section-heading"><div><p className="eyebrow">ASK THE EVIDENCE</p><h2>Explore a question in your own words.</h2></div><p className="section-aside">Ask a question, then inspect the exact public excerpts and source platforms behind the response.</p></div> : null}
+      {composer}
       <div className="ask-suggestions" aria-label="Suggested research questions">{visibleSuggestions.map((item) => <button key={item} type="button" onClick={() => void ask(item)} disabled={busy}>{item}</button>)}{compact && !showAllSuggestions ? <button className="ask-more-prompts" type="button" onClick={() => setShowAllSuggestions(true)}>More research questions +</button> : null}</div>
       {error ? <p className="ask-error" role="alert">{error}</p> : null}
-      {result ? <div className="ask-result" aria-live="polite"><div className="answer-kicker"><span className="answer-spark">✳</span>{result.mode === "ai-grounded" ? "AI DISCOVERY RESPONSE · SOURCE-LINKED" : "PUBLIC EVIDENCE RESULTS"}</div>{result.claims?.length ? <ul className="ask-claims">{result.claims.map((claim, index) => <li key={`${claim.text.slice(0,32)}-${index}`}><p>{claim.text}</p><div className="claim-citations">{claim.sources.map((source, sourceIndex) => <div className="claim-citation" key={`${source.source}-${sourceIndex}`}><blockquote>“{source.quote}”</blockquote><a href={source.url} target="_blank" rel="noreferrer">{sourceName[source.source] ?? source.source} ↗</a></div>)}</div></li>)}</ul> : <p className="ask-answer">{result.answer}</p>}
-        {result.evidence.length ? <div className="ask-evidence"><h3>Related public excerpts ({result.evidence.length})</h3><div className="ask-evidence-list">{result.evidence.map((item, index) => <article key={`${item.source}-${index}`}><div><b>{sourceName[item.source] ?? item.source}</b></div><p>“{item.excerpt}”</p><a href={item.url} target="_blank" rel="noreferrer" aria-label={`Open ${sourceName[item.source] ?? item.source}`}>↗</a></article>)}</div></div> : null}
-      </div> : null}
       <p className="ask-foot">Ask natural-language questions and follow each answer to its public source excerpt.</p>
-    </div>
+    </div>}
   </Wrapper>;
 }
