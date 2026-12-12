@@ -46,7 +46,7 @@ Reviewers are self-selected. Ratings are not customer satisfaction rates. Neithe
 
 The workflow requests up to 2,500 Play reviews across English/Hindi and newest/relevant sorts, collects available Apple pages, and includes the existing curated Reddit sample. Actual yield is determined by pagination, deduplication and source availability. Reddit API collection needs an already-approved app and configured secrets; no access-control bypass is permitted.
 
-The latest project-owner-submitted worksheet contains 40 rows with 20 development and 20 holdout IDs. Its controlled categorical fields match the project schema, and all 40 evidence quotes match the supplied excerpts within the 25-word limit. These checks confirm the worksheet format and excerpt matching.
+The latest project-owner-submitted worksheet contains 40 rows with 20 development and 20 holdout IDs. Its controlled categorical fields match the project schema, and all 40 evidence quotes match the supplied excerpts within the 25-word limit. These checks confirm the worksheet format and excerpt matching. The supplied ZIP documents an earlier AI-assisted draft in this worksheet's history, so the final sheet is not represented as an independently created gold set.
 
 The worksheet's notes record source access as follows: 22 Google Play links could not be verified directly, 7 Apple rows use general listing URLs, and 11 Reddit links were inaccessible. Quote matching is against the supplied excerpt; it does not establish that every original source page was reviewed. No model comparison score has been calculated from this worksheet.
 
