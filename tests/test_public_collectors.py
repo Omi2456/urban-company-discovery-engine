@@ -45,6 +45,7 @@ def test_apple_json_feed_skips_app_metadata_and_extracts_reviews():
     assert rows[0]["id"] == "appstore-12345"
     assert rows[0]["rating"] == 5
     assert rows[0]["source"] == "apple_app_store"
+    assert rows[0]["source_url"] == "https://itunes.apple.com/review/12345"
     assert "author" not in rows[0]
 
 

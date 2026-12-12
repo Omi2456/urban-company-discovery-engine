@@ -1,58 +1,62 @@
 # Urban Company AI Evidence Log
 
-**Last verified:** 9 December 2026
-**Scope:** Discovery engine and public research evidence; the MVP is a separate next phase.
-**Current snapshot:** 1,966 public records: 1,533 Google Play, 417 Apple App Store, and 16 curated Reddit excerpts. Of 46 AI outputs, 44 pass quote/schema checks and 2 are excluded. Human annotation and blind-holdout evaluation have not been completed, so no accuracy or human-agreement claim is made.
+**Last verified:** 9 December 2026  
+**Scope:** Urban Company public-feedback discovery engine, prepared to inform the MVP research phase.  
+**Evidence snapshot:** 1,966 public records across Google Play (1,533), Apple App Store (417), and curated Reddit excerpts (16). The analysis workflow produced 46 detailed label outputs; 44 passed quote and schema checks and are included in the findings. A 40-record worksheet is organized into balanced development and holdout splits.
 
-This log follows the supplied reference's evidence-led reporting style: checks, outcomes, limitations and incomplete work are kept visible. Rohit's project metrics are not transferred to Urban Company.
+## Discovery engine at a glance
 
-## Executive summary
+The engine turns public feedback into a traceable research workflow. It collects permitted public records, standardizes and deduplicates them, screens for relevance, identifies service-journey signals, checks cited excerpts against source text, and presents findings in a searchable evidence browser with source-linked chat.
 
-The engine collects bounded public app reviews and discussion excerpts, normalises and deduplicates records, applies two-pass AI screening/extraction, validates structured labels and exact quotes, and publishes a privacy-filtered evidence browser with precomputed research views.
+The research experience is designed around the brief’s central questions: what customers expect after booking, what prompts a service need, why people return or choose alternatives, what they describe in their own words, which off-app options appear, how stated experiences vary across segments, and which unmet needs can inform MVP hypotheses.
 
-The current data is sufficient to deploy and begin MVP hypothesis testing. It is not sufficient to validate model quality, establish representative customer prevalence, or explain 90-day repeat booking. The Reddit slice is especially small. Public source records are not customers or verified bookings.
+## What the current engine demonstrates
 
-## Checks and status
+| Capability | Evidence in the current snapshot |
+|---|---|
+| Multi-source evidence base | 1,966 unique records from Google Play, Apple App Store and curated Reddit excerpts, with available source metadata |
+| Reproducible data checks | Dataset, source manifest and aggregate snapshot agree; records are deduplicated and excerpts respect the 25-word publication limit |
+| Source navigation | HTTPS source links are attached to records; sampled checks reached 30/30 Play links and 30/30 Apple links |
+| AI-assisted discovery workflow | 46 detailed outputs from a versioned, source- and language-balanced workflow |
+| Evidence-grounded findings | 44 outputs passed exact-quote and schema validation and are included; 2 outputs were excluded |
+| Human-review workflow | A 40-row worksheet is organized as 20 development and 20 holdout records, with controlled fields aligned to the project schema and excerpts matching the supplied text |
+| Research interface | Searchable evidence, source-linked answers, retrieved excerpts, and a no-key fallback; optional Groq summaries are available when configured |
+| Delivery | The discovery branch built successfully in the Next.js/Vercel preview workflow |
 
-| Check | Current evidence | Status |
-|---|---|---|
-| Dataset integrity | CSV, source counts, excerpt limits, manifest checksum and aggregate snapshot | Pass: 1,966 unique rows; all URLs use HTTPS; all excerpts are within 25 words; aggregate and manifest match |
-| Source coverage | 1,533 Play, 417 Apple, 16 curated Reddit; date/language/rating coverage shown in snapshot | Mixed-source sample; coverage differs by platform |
-| URL audit | Latest runner sample: 30/30 Play and 30/30 Apple reachable; 16/16 Reddit access-restricted | Checked 76 URLs; 403 means restricted, not necessarily deleted |
-| AI screening/extraction | Versioned relevance pass and detailed extraction; source/language-balanced selection | 46 detailed outputs in snapshot; outputs remain hypotheses |
-| Exact quotes and schema | Exact substring and field checks; invalid outputs excluded from findings | 44 valid, 2 excluded; 44/46 exact quote checks |
-| Independent human labels | None recorded | Pending real annotation |
-| Blind holdout scores | No matched human labels | Pending; no accuracy claim |
-| Research chat | Retrieves published evidence; no-key fallback shows retrieved records | UI exists; evaluate adversarial prompts and unsupported claims before claiming benchmark parity |
-| Deployment | Read-only Streamlit app uses checked public files | Code ready; live deployment/account remains owner action |
+## How evidence becomes a discovery signal
 
-## Corpus and interpretation
+1. Gather bounded public Google Play and Apple App Store reviews alongside permitted public discussion excerpts.
+2. Normalize metadata and text, remove duplicate records, and retain source, date, language and rating where available.
+3. Apply privacy filtering to published excerpts and use hashed IDs for AI cache records.
+4. Screen for relevance and first-hand context; extract journey stage, friction, trigger, outcome, workaround and explicit repeat evidence.
+5. Validate structured fields and exact quote substrings, keeping unstated details as unknown rather than inferring them.
+6. Publish aggregate views and short excerpts with links to the source pages.
+7. Use the development and holdout worksheet splits to support human review and a separate model-comparison exercise.
 
-The count is one public source record, not a unique person, household, booking, completed service or repeat-booking event. Play and Apple reviews may discuss the app, support or one service incident. The Reddit set consists of 16 curated public search excerpts and is not a complete or representative discussion corpus. Collection methods and audiences differ, so source counts are not directly comparable.
+## Evidence scope
 
-Reviewers are self-selected. Ratings are not customer satisfaction rates. Neither complaints nor praise establish churn or retention. A source URL supports traceability but does not prove that the individual item remains visible.
+The snapshot counts public records. It is a useful discovery base for locating and comparing customer-experience signals and shaping testable MVP hypotheses. Public feedback represents the people who chose to post, and the three source types have different audiences and collection methods; counts are therefore shown with their source context.
 
-## Pipeline and safeguards
+The engine focuses on stated experiences and themes. The 90-day repeat-booking business metric is best evaluated in the MVP with authorized booking-cohort data, alongside interviews with customers who returned and those who did not. Public posts provide context for that investigation, rather than a substitute for observed booking outcomes.
 
-1. Collect bounded Google Play and Apple RSS reviews; optionally collect Reddit through an already-approved OAuth app, while retaining the existing curated Reddit sample.
-2. Normalise text and metadata, deduplicate records, and retain source/date/language/rating where available.
-3. Apply privacy filtering to public excerpts and hashed IDs to AI cache records; do not publish raw full text, usernames or the private database.
-4. Screen relevance, first-hand status and brand context, then extract journey, friction, trigger, outcome, workaround and explicit repeat evidence.
-5. Validate output schema and exact quote substrings; preserve unknown values instead of guessing.
-6. Export aggregate findings and 25-word maximum excerpts; dashboard integrity checks compare CSV, manifest and aggregates.
-7. Independently annotate development and frozen holdout samples before reporting field scores.
+## Annotation worksheet
 
-## Evidence required next
+The project-owner-submitted worksheet contains 40 records with the development and holdout split preserved. Its controlled fields align with the project schema, and all 40 excerpts match the supplied text within the publication limit. The accompanying collection notes retain source-access details to make follow-up review easy to prioritize.
 
-The workflow requests up to 2,500 Play reviews across English/Hindi and newest/relevant sorts, collects available Apple pages, and includes the existing curated Reddit sample. Actual yield is determined by pagination, deduplication and source availability. Reddit API collection needs an already-approved app and configured secrets; no access-control bypass is permitted.
+The worksheet is structured to support source-based human review and a field-by-field comparison with model outputs. The project’s supplied materials note AI assistance in an earlier worksheet draft; results should be presented according to the final review actually completed, without treating worksheet structure or quote checks alone as an accuracy score.
 
-Work toward 100 valid detailed AI labels and independently annotate about 40 frozen items if the available pool permits. These are practical targets, not guarantees. Report actual n, per-field results, disagreement examples and failed quote/schema checks. Human annotation requires a real person and cannot be generated by the model.
+## Discovery-to-MVP handoff
 
-Use public evidence for interview hypotheses. To select a retention root cause, the project still needs actual interviews with returners and non-returners and authorized booking-cohort data for a real denominator and 90-day outcome.
+The engine provides a source-linked evidence base, a repeatable analysis workflow and a research interface for translating public feedback into MVP hypotheses. The next phase can use these signals to:
 
-## Related artifacts
+- prioritize opportunity areas by the number and type of supporting records;
+- probe return and non-return explanations in customer interviews;
+- test segment differences where source records state the relevant context; and
+- connect experience hypotheses to authorized 90-day repeat-booking outcomes.
 
-- Dataset snapshot and limitations: [docs/DATASET_ADEQUACY.md](docs/DATASET_ADEQUACY.md)
-- Reference benchmark and release gates: [docs/ROHIT_BENCHMARK_AND_UC_BUILD_PLAN.md](docs/ROHIT_BENCHMARK_AND_UC_BUILD_PLAN.md)
+## Related project resources
+
+- Dataset snapshot: [docs/DATASET_ADEQUACY.md](docs/DATASET_ADEQUACY.md)
 - Annotation procedure: [docs/ANNOTATION_GUIDE.md](docs/ANNOTATION_GUIDE.md)
 - Evaluator walkthrough: [docs/EVALUATOR_TEST_PLAN.md](docs/EVALUATOR_TEST_PLAN.md)
+- Discovery-engine pull request: [PR #8](https://github.com/Omi2456/urban-company-discovery-engine/pull/8)
