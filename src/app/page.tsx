@@ -38,22 +38,40 @@ const frictionNames: Record<string, string> = {
   unknown: "Not stated",
 };
 
-const questions = [
-  { id: "after", question: "What do customers expect once a booking is complete?", answer: `${data.findings.stageCounts.service_delivery} labelled stories focus on service delivery, ${data.findings.stageCounts.post_service} on what happened afterwards, and ${data.findings.stageCounts.issue_resolution} on resolving an issue. Together, they highlight expectations around dependable delivery, follow-through and recovery.`, evidence: ["post_service", "issue_resolution", "service_delivery"] },
-  { id: "need", question: "How do customers decide a service is needed, and when?", answer: `The labelled stories capture both planned needs (${data.findings.triggerCounts.planned ?? 0}) and in-the-moment needs (${data.findings.triggerCounts.reactive ?? 0}). These moments give the team concrete prompts for exploring household triggers, timing and service context in interviews.`, evidence: ["need_recognition", "booking_decision"] },
-  { id: "who", question: "Who or what do people turn to for the same or a different service?", answer: "Recommendation pathways are an important discovery lens. Search public posts for family, neighbours, local providers, WhatsApp groups and online recommendations, then inspect each excerpt to understand the context behind the choice.", evidence: [] },
-  { id: "why_return", question: "How do people explain why they did or did not book again, in their own words?", answer: "The engine brings together first-person language about service quality, reliability, price clarity and issue resolution. These themes provide a focused starting point for interviews about what encouraged another booking or led someone to choose a different option.", evidence: [] },
-  { id: "alternatives", question: "What do customers do outside the app when they need a service?", answer: "The discovery workflow surfaces alternatives mentioned in public conversations, including local providers and personal recommendations. Inspect each excerpt for context, then explore those paths in interviews.", evidence: [] },
-  { id: "return", question: "What separates customers who return from customers who do not?", answer: "The strongest interview starting points are dependable service delivery, clear pricing and effective recovery when something goes wrong. Pair these themes with returner and non-returner interviews to understand how they relate to the 90-day journey.", evidence: [] },
-  { id: "segments", question: "How do patterns vary by service category, city, household type and discovery source?", answer: "Compare public conversations by source and inspect the service and household context in each excerpt. Use these differences to shape focused interview prompts by city, category and household type.", evidence: ["category"] },
-  { id: "opportunities", question: "Which unmet needs could be opportunity areas?", answer: `Reliability and punctuality (${data.findings.frictionCounts.reliability_and_punctuality ?? 0}) and support and recovery (${data.findings.frictionCounts.customer_support_and_recovery ?? 0}) are the leading labelled friction themes, followed by price clarity (${data.findings.frictionCounts.price_transparency ?? 0}). These signals point to three clear opportunity areas for deeper customer discovery.`, evidence: ["friction"] },
-  { id: "metric", question: "Can public feedback quantify 90-day repeat booking?", answer: "Use this engine to discover and prioritize experience themes that may shape repeat booking. The next step is to connect those themes to 90-day booking-cohort analysis and customer interviews.", evidence: [] },
-];
-
 const featuredQuestions = [
   { title: "What makes a service visit feel reliable?", theme: "reliability_and_punctuality", prompt: "What do public posts say about reliability and punctuality during a home service?" },
   { title: "What do customers expect when plans change?", theme: "customer_support_and_recovery", prompt: "What do customers expect when a home-service booking needs support or recovery?" },
   { title: "How do people describe price clarity?", theme: "price_transparency", prompt: "What do public reviews say about price transparency and estimates?" },
+] as const;
+
+const discoverySnapshots = [
+  {
+    title: "Across the service journey",
+    rows: [
+      ["Service delivery", data.findings.stageCounts.service_delivery],
+      ["After the service", data.findings.stageCounts.post_service],
+      ["Issue resolution", data.findings.stageCounts.issue_resolution],
+    ] as const,
+    prompt: "What do customers expect after a home service booking is complete?",
+  },
+  {
+    title: "When service needs arise",
+    rows: [
+      ["Planned", data.findings.triggerCounts.planned ?? 0],
+      ["In the moment", data.findings.triggerCounts.reactive ?? 0],
+      ["Not stated", data.findings.triggerCounts.unknown ?? 0],
+    ] as const,
+    prompt: "How do people decide a home service is needed, and when?",
+  },
+  {
+    title: "Leading experience themes",
+    rows: [
+      ["Reliability", data.findings.frictionCounts.reliability_and_punctuality ?? 0],
+      ["Support and recovery", data.findings.frictionCounts.customer_support_and_recovery ?? 0],
+      ["Price clarity", data.findings.frictionCounts.price_transparency ?? 0],
+    ] as const,
+    prompt: "What experience themes point to opportunities to improve home services?",
+  },
 ] as const;
 
 function askDiscoveryQuestion(question: string) {
@@ -91,28 +109,24 @@ function EvidenceCard({ item }: { item: Evidence }) {
 }
 
 export default function Home() {
-  const [questionId, setQuestionId] = useState(questions[0].id);
   const [query, setQuery] = useState("");
   const [source, setSource] = useState("all");
   const [evidenceMode, setEvidenceMode] = useState("labelled");
   const [dateRange, setDateRange] = useState("2024-2026");
-  const currentQuestion = questions.find((question) => question.id === questionId) ?? questions[0];
   const findings = data.findings;
   const stageRows = Object.entries(findings.stageCounts).filter(([key]) => key !== "unknown").sort((a, b) => b[1] - a[1]);
-  const frictionRows = Object.entries(findings.frictionCounts).filter(([key]) => key !== "unknown").sort((a, b) => b[1] - a[1]);
   const allEvidence = evidenceMode === "labelled" ? data.findings.relevantEvidence as Evidence[] : data.evidence as Evidence[];
   const filteredEvidence = useMemo(() => allEvidence.filter((item) =>
     (source === "all" || item.source === source) &&
     (dateRange === "all" || (Number(item.date.slice(0, 4)) >= 2024 && Number(item.date.slice(0, 4)) <= 2026)) &&
     (!query || `${item.excerpt} ${item.source} ${item.date}`.toLowerCase().includes(query.toLowerCase()))
   ), [allEvidence, dateRange, query, source]);
-  const maxFriction = Math.max(1, ...frictionRows.map(([, count]) => count));
 
   return <>
     <header className="topbar"><a href="#top" className="brand"><span className="brand-mark"><i /><i /><i /><i /></span><span>UC <b>Discovery Engine</b></span></a><nav><a href="#method">How it works</a><a href="#journey">The journey</a><a href="#opportunities">Opportunities</a><a href="#ask">Ask</a><a href="#evidence">Evidence</a></nav><a className="top-cta" href="#questions">Explore findings <span>↓</span></a></header>
     <main id="top">
       <section className="hero wrap" aria-labelledby="hero-title">
-        <div className="hero-copy"><p className="eyebrow">URBAN COMPANY · PUBLIC FEEDBACK · AI DISCOVERY</p><h1 id="hero-title">What makes home services worth coming back to?</h1><p className="hero-lede">Ask across the customer journey. Explore what people expect, what brings them back, and where better experiences could begin.</p><DiscoveryChat compact /><div className="hero-note"><span className="status-dot" />Source-linked themes · Exact public excerpts · Customer discovery</div></div>
+        <div className="hero-copy"><p className="eyebrow">URBAN COMPANY · PUBLIC FEEDBACK · AI DISCOVERY</p><h1 id="hero-title">What makes home services worth coming back to?</h1><p className="hero-lede">Ask across the customer journey. Explore what people expect, what brings them back, and where better experiences could begin.</p><div className="hero-note"><span className="status-dot" />Source-linked themes · Exact public excerpts · Customer discovery</div></div>
         <aside className="hero-snapshot"><div className="snapshot-topline"><span className="eyebrow">DISCOVERY SNAPSHOT</span><span className="snapshot-live"><i /> EVIDENCE THEMES</span></div><h2>Where experience signals cluster</h2><div className="snapshot-themes">{featuredQuestions.map((item, index) => {const count = findings.frictionCounts[item.theme] ?? 0; const maximum = Math.max(...featuredQuestions.map((entry) => findings.frictionCounts[entry.theme] ?? 0)); return <div className="snapshot-theme" key={item.theme}><div className="snapshot-theme-head"><span>{String(index + 1).padStart(2, "0")}</span><b>{frictionNames[item.theme]}</b><strong>{count}</strong></div><div className="snapshot-track"><i style={{ width: `${Math.max(8, (count / maximum) * 100)}%` }} /></div></div>;})}</div><div className="snapshot-bottom"><span>{findings.relevantOutputs} AI-labelled stories</span><span>{data.coverage.length} public source types</span><a href="#evidence">Explore evidence ↓</a></div></aside>
       </section>
 
@@ -132,7 +146,8 @@ export default function Home() {
 
       <section className="opportunity-band" id="opportunities"><div className="wrap section"><div className="section-heading"><div><p className="eyebrow">EARLY OPPORTUNITY SIGNALS</p><h2>What deserves a closer look?</h2></div><p className="section-aside">The discovery set surfaces signals across service delivery, support and price clarity.</p></div><div className="opportunity-grid"><article className="opportunity-card primary-card"><div className="card-top"><span className="card-number">01</span><span className="signal-tag">LEADING THEME</span></div><h3>Make service delivery feel dependable.</h3><p>Reliability and punctuality ties with support and recovery as the most frequently labelled friction themes. Explore what “reliable” means before, during and after the visit.</p><div className="signal-count"><strong>{findings.frictionCounts.reliability_and_punctuality ?? 0}</strong><span>labelled records</span></div><a href="#evidence">See supporting records ↗</a></article><article className="opportunity-card"><div className="card-top"><span className="card-number">02</span><span className="signal-tag signal-muted">LEADING THEME</span></div><h3>Make recovery clearer when plans change.</h3><p>Support and issue recovery is a leading theme. Explore what customers expect when a provider is late, a booking changes, or a service needs follow-up.</p><div className="signal-count"><strong>{findings.frictionCounts.customer_support_and_recovery ?? 0}</strong><span>labelled records</span></div><a href="#evidence">See supporting records ↗</a></article><article className="opportunity-card"><div className="card-top"><span className="card-number">03</span><span className="signal-tag signal-muted">PRICE & SCOPE</span></div><h3>Reduce uncertainty around price and scope.</h3><p>Posts raise price clarity and expectation-setting. Explore how estimates, inclusions and service outcomes shape a customer’s next choice.</p><div className="signal-count"><strong>{findings.frictionCounts.price_transparency ?? 0}</strong><span>labelled records</span></div><a href="#evidence">See supporting records ↗</a></article></div></div></section>
 
-      <section className="wrap section" id="questions"><div className="section-heading"><div><p className="eyebrow">RESEARCH QUESTIONS</p><h2>Explore what the evidence reveals</h2></div><p className="section-aside">Explore journey themes, recommendation paths, return motivations and opportunity areas.</p></div><div className="question-layout"><div className="question-list" role="tablist" aria-label="Predefined research questions">{questions.map((item, index) => <button role="tab" aria-selected={questionId === item.id} className={`question-tab ${questionId === item.id ? "active" : ""}`} key={item.id} onClick={() => setQuestionId(item.id)}><span>{String(index + 1).padStart(2, "0")}</span>{item.question}<b>↗</b></button>)}</div><article className="answer-panel" role="tabpanel"><div className="answer-kicker"><span className="answer-spark">✳</span> DISCOVERY INSIGHT</div><h3>{currentQuestion.question}</h3><p>{currentQuestion.answer}</p>{currentQuestion.id === "opportunities" ? <div className="mini-bars">{frictionRows.slice(0, 5).map(([key, count]) => <div className="mini-row" key={key}><span>{frictionNames[key] ?? prettyLabel(key)}</span><div><i style={{ width: `${(count / maxFriction) * 100}%` }} /></div><b>{count}</b></div>)}</div> : null}<a className="text-link" href="#evidence">Inspect the evidence below <span>↓</span></a></article></div></section>
+      <section className="wrap section research-section" id="questions"><div className="section-heading"><div><p className="eyebrow">DISCOVERY SNAPSHOTS</p><h2>Explore what the evidence reveals</h2></div><p className="section-aside">Choose a snapshot to ask the source-linked engine. Your answer and supporting excerpts will appear here.</p></div><div className="research-snapshot-grid">{discoverySnapshots.map((snapshot, snapshotIndex) => {const max = Math.max(1, ...snapshot.rows.map(([, count]) => count)); return <article className="research-snapshot" key={snapshot.title}><div className="research-snapshot-top"><span>0{snapshotIndex + 1}</span><span>DISCOVERY SNAPSHOT</span></div><h3>{snapshot.title}</h3><div className="research-snapshot-rows">{snapshot.rows.map(([label, count], rowIndex) => <div className="research-snapshot-row" key={label}><div><span>{label}</span><b>{count}</b></div><i><span className={`snapshot-bar-${rowIndex}`} style={{ width: `${count ? Math.max(5, (count / max) * 100) : 0}%` }} /></i></div>)}</div><button type="button" onClick={() => askDiscoveryQuestion(snapshot.prompt)}>Ask about this snapshot <span>↗</span></button></article>;})}</div></section>
+      <DiscoveryChat />
 
       <section className="evidence-section" id="evidence"><div className="wrap section"><div className="section-heading"><div><p className="eyebrow">OPEN SOURCE EVIDENCE</p><h2>Read the posts behind the patterns</h2></div><p className="section-aside">Explore public conversations from 2024–2026, or expand the view to include all available dates.</p></div><div className="source-coverage">{data.coverage.map((item) => {const recentCount = (data.evidence as Evidence[]).filter((record) => record.source === item.source && Number(record.date.slice(0, 4)) >= 2024 && Number(record.date.slice(0, 4)) <= 2026).length; return <div className="coverage-cell" key={item.source}><div className="coverage-title"><span className={`source-dot ${item.source}`} />{sourceNames[item.source] ?? item.source}</div><strong>{item.records.toLocaleString("en-IN")}</strong><span>{recentCount.toLocaleString("en-IN")} from 2024–2026 · {formatDate(item.first_published)} — {formatDate(item.last_published)}</span></div>})}</div><div className="evidence-toolbar"><div className="evidence-mode" role="group" aria-label="Evidence set"><button className={evidenceMode === "labelled" ? "selected" : ""} onClick={() => setEvidenceMode("labelled")}>AI-labelled set ({findings.relevantOutputs})</button><button className={evidenceMode === "all" ? "selected" : ""} onClick={() => setEvidenceMode("all")}>All collected records ({data.evidence.length.toLocaleString("en-IN")})</button></div><div className="evidence-controls"><label className="search-field"><span>⌕</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Find a word in the excerpts" aria-label="Search evidence excerpts" /></label><select value={dateRange} onChange={(event) => setDateRange(event.target.value)} aria-label="Filter by year"><option value="2024-2026">2024–2026</option><option value="all">All dates</option></select><select value={source} onChange={(event) => setSource(event.target.value)} aria-label="Filter by source"><option value="all">All sources</option><option value="google_play">Google Play Store</option><option value="apple_app_store">Apple App Store</option><option value="reddit">Reddit</option></select></div></div><p className="evidence-count">Showing {filteredEvidence.length.toLocaleString("en-IN")} {dateRange === "all" ? "records across all dates" : "records dated 2024–2026"} in {evidenceMode === "labelled" ? "the relevant AI-labelled set" : "the public corpus"}. Select a source to inspect its exact excerpt.</p><div className="evidence-grid">{filteredEvidence.slice(0, 18).map((item) => <EvidenceCard key={item.recordId} item={item} />)}</div>{filteredEvidence.length > 18 ? <p className="more-note">Showing the first 18 matches. Narrow the search or source filter to explore further.</p> : null}{filteredEvidence.length === 0 ? <p className="empty-state">No records match. Try another word or source.</p> : null}</div></section>
 
@@ -142,3 +157,4 @@ export default function Home() {
     </main>
   </>;
 }
+
