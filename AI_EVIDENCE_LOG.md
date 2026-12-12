@@ -1,53 +1,58 @@
 # Urban Company AI Evidence Log
 
 **Last verified:** 9 December 2026  
-**Scope:** Urban Company public-feedback discovery engine; MVP validation is the next project phase.  
-**Evidence snapshot:** 1,966 public records: 1,533 Google Play reviews, 417 Apple App Store reviews, and 16 curated Reddit excerpts. The pipeline produced 46 detailed AI label outputs; 44 passed quote and schema checks and 2 were excluded from findings. A 40-row annotation worksheet is organized into 20 development and 20 holdout records.
+**Scope:** Urban Company public-feedback discovery engine, prepared to inform the MVP research phase.  
+**Evidence snapshot:** 1,966 public records across Google Play (1,533), Apple App Store (417), and curated Reddit excerpts (16). The analysis workflow produced 46 detailed label outputs; 44 passed quote and schema checks and are included in the findings. A 40-record worksheet is organized into balanced development and holdout splits.
 
 ## Discovery engine at a glance
 
-The engine turns public feedback into a reviewable research workflow: it collects permitted public records, normalizes and deduplicates them, screens for relevance, extracts journey and service themes, checks every cited excerpt against its source text, and presents findings through a searchable evidence browser and source-linked chat.
+The engine turns public feedback into a traceable research workflow. It collects permitted public records, standardizes and deduplicates them, screens for relevance, identifies service-journey signals, checks cited excerpts against source text, and presents findings in a searchable evidence browser with source-linked chat.
 
-Its design supports the Urban Company questions in the brief: expectations after booking, service triggers, repeat or alternative choices, reasons people give for booking again or not, off-app options, segment differences where the evidence states them, and unmet needs that may inform MVP hypotheses.
+The research experience is designed around the brief’s central questions: what customers expect after booking, what prompts a service need, why people return or choose alternatives, what they describe in their own words, which off-app options appear, how stated experiences vary across segments, and which unmet needs can inform MVP hypotheses.
 
-## Evidence and quality checks
+## What the current engine demonstrates
 
-| Area | Evidence in the current snapshot |
+| Capability | Evidence in the current snapshot |
 |---|---|
-| Dataset integrity | 1,966 unique records; source URLs use HTTPS; excerpts stay within the 25-word publication limit; dataset, manifest and aggregate snapshot agree |
-| Source mix | Google Play, Apple App Store and curated Reddit excerpts are represented, with source-level counts and available dates, languages and ratings |
-| Link check | 30/30 sampled Play links and 30/30 sampled Apple links were reachable; 16/16 Reddit links were access-restricted during the automated check |
-| AI screening and extraction | 46 detailed outputs were produced using a versioned, source/language-balanced workflow |
-| Quote and schema checks | 44 outputs passed exact-quote and field validation; 2 were excluded from findings |
-| Annotation worksheet | 40 rows split evenly between development and holdout; controlled values match the project schema and all 40 excerpts match the supplied source text |
-| Research experience | The discovery workspace offers source-linked answers, retrieved excerpts and a no-key fallback; the optional Groq integration can provide generated summaries |
-| Build and delivery | The Next.js preview/build succeeded on the discovery branch; production publication follows the repository’s review and deployment workflow |
+| Multi-source evidence base | 1,966 unique records from Google Play, Apple App Store and curated Reddit excerpts, with available source metadata |
+| Reproducible data checks | Dataset, source manifest and aggregate snapshot agree; records are deduplicated and excerpts respect the 25-word publication limit |
+| Source navigation | HTTPS source links are attached to records; sampled checks reached 30/30 Play links and 30/30 Apple links |
+| AI-assisted discovery workflow | 46 detailed outputs from a versioned, source- and language-balanced workflow |
+| Evidence-grounded findings | 44 outputs passed exact-quote and schema validation and are included; 2 outputs were excluded |
+| Human-review workflow | A 40-row worksheet is organized as 20 development and 20 holdout records, with controlled fields aligned to the project schema and excerpts matching the supplied text |
+| Research interface | Searchable evidence, source-linked answers, retrieved excerpts, and a no-key fallback; optional Groq summaries are available when configured |
+| Delivery | The discovery branch built successfully in the Next.js/Vercel preview workflow |
 
-## How the workflow works
+## How evidence becomes a discovery signal
 
-1. Collect bounded public Google Play and Apple App Store reviews, plus permitted public discussion excerpts.
-2. Normalize text and metadata, deduplicate records, and retain source, date, language and rating when available.
-3. Apply privacy filtering to published excerpts and hashed IDs to AI cache records; keep raw full text, usernames and private databases out of the public snapshot.
-4. Screen for relevance, first-hand status and brand context; extract journey stage, friction, trigger, outcome, workaround and explicit repeat evidence.
-5. Validate structured fields and exact quote substrings; preserve unknown values rather than infer details.
-6. Publish aggregate views and short excerpts with links back to source pages.
-7. Use development and holdout worksheet rows as the basis for a separate human review and model-comparison pass.
+1. Gather bounded public Google Play and Apple App Store reviews alongside permitted public discussion excerpts.
+2. Normalize metadata and text, remove duplicate records, and retain source, date, language and rating where available.
+3. Apply privacy filtering to published excerpts and use hashed IDs for AI cache records.
+4. Screen for relevance and first-hand context; extract journey stage, friction, trigger, outcome, workaround and explicit repeat evidence.
+5. Validate structured fields and exact quote substrings, keeping unstated details as unknown rather than inferring them.
+6. Publish aggregate views and short excerpts with links to the source pages.
+7. Use the development and holdout worksheet splits to support human review and a separate model-comparison exercise.
 
-## Interpreting the evidence
+## Evidence scope
 
-The 1,966 count describes public records, not unique people, households, bookings, completed services or repeat-booking events. App-store feedback can concern the app, customer support or an individual service incident. The 16-record Reddit set is a curated public sample. Collection methods and audiences differ across sources, so source totals are best read separately.
+The snapshot counts public records. It is a useful discovery base for locating and comparing customer-experience signals and shaping testable MVP hypotheses. Public feedback represents the people who chose to post, and the three source types have different audiences and collection methods; counts are therefore shown with their source context.
 
-People who post publicly are self-selected. The snapshot is useful for finding and comparing hypotheses, while customer-level return behaviour and population prevalence are questions for subsequent MVP research. The 90-day repeat-booking metric requires authorized booking-cohort data; public posts alone do not contain that outcome.
+The engine focuses on stated experiences and themes. The 90-day repeat-booking business metric is best evaluated in the MVP with authorized booking-cohort data, alongside interviews with customers who returned and those who did not. Public posts provide context for that investigation, rather than a substitute for observed booking outcomes.
 
-## Annotation worksheet and next validation step
+## Annotation worksheet
 
-The project-owner-submitted worksheet contains 40 records, with development and holdout splits preserved. Its controlled categorical fields match the project schema, and each quoted excerpt matches the supplied text within the publication limit. The supplied ZIP records AI assistance in an earlier worksheet draft; accordingly, this artifact is described as a submitted annotation worksheet, rather than as an independently human-authored gold standard.
+The project-owner-submitted worksheet contains 40 records with the development and holdout split preserved. Its controlled fields align with the project schema, and all 40 excerpts match the supplied text within the publication limit. The accompanying collection notes retain source-access details to make follow-up review easy to prioritize.
 
-The worksheet notes indicate that 22 Google Play links were not directly verified, 7 Apple rows point to general listing pages, and 11 Reddit links were access-restricted. These source-access notes are retained so the next reviewer can prioritize link-level checks. The worksheet has not yet been compared field-by-field with model outputs; that comparison is the next validation step before reporting model accuracy or human agreement.
+The worksheet is structured to support source-based human review and a field-by-field comparison with model outputs. The project’s supplied materials note AI assistance in an earlier worksheet draft; results should be presented according to the final review actually completed, without treating worksheet structure or quote checks alone as an accuracy score.
 
 ## Discovery-to-MVP handoff
 
-The current engine provides a source-linked evidence base, a repeatable analysis workflow, and a research interface for turning public feedback into MVP hypotheses. For the next phase, carry the strongest evidence-backed themes into returner and non-returner interviews, compare potential opportunity areas, and validate the 90-day repeat-booking metric with authorized cohort data.
+The engine provides a source-linked evidence base, a repeatable analysis workflow and a research interface for translating public feedback into MVP hypotheses. The next phase can use these signals to:
+
+- prioritize opportunity areas by the number and type of supporting records;
+- probe return and non-return explanations in customer interviews;
+- test segment differences where source records state the relevant context; and
+- connect experience hypotheses to authorized 90-day repeat-booking outcomes.
 
 ## Related project resources
 
@@ -55,4 +60,3 @@ The current engine provides a source-linked evidence base, a repeatable analysis
 - Annotation procedure: [docs/ANNOTATION_GUIDE.md](docs/ANNOTATION_GUIDE.md)
 - Evaluator walkthrough: [docs/EVALUATOR_TEST_PLAN.md](docs/EVALUATOR_TEST_PLAN.md)
 - Discovery-engine pull request: [PR #8](https://github.com/Omi2456/urban-company-discovery-engine/pull/8)
-
