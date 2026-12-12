@@ -2,8 +2,9 @@
 
 import { FormEvent, useState } from "react";
 
-type Evidence = { id: string; source: string; date: string; excerpt: string; url: string };
-type Result = { answer: string; claims?: { text: string; evidence_ids: string[] }[]; evidence: Evidence[]; mode: "ai-grounded" | "retrieval" };
+type Citation = { source: string; date: string; quote: string; url: string; linkKind?: string; linkLabel?: string };
+type Evidence = { source: string; date: string; excerpt: string; url: string; linkKind?: string; linkLabel?: string };
+type Result = { answer: string; claims?: { text: string; sources: Citation[] }[]; evidence: Evidence[]; mode: "ai-grounded" | "retrieval" };
 const suggestions = [
   "What friction do people describe after a service visit?",
   "What do reviews say about price transparency?",
@@ -12,6 +13,8 @@ const suggestions = [
 ];
 
 const sourceName: Record<string, string> = { google_play: "Google Play", apple_app_store: "Apple App Store", reddit: "Reddit" };
+const sourceDate = (date: string) => date ? new Date(date).toLocaleDateString("en-IN") : "Date not provided";
+const citationLabel = (source: Citation) => source.linkKind === "listing" ? `${sourceName[source.source] ?? source.source} listing (review not individually linked)` : source.linkLabel || "Open source";
 
 export default function DiscoveryChat() {
   const [question, setQuestion] = useState("");
@@ -52,8 +55,8 @@ export default function DiscoveryChat() {
       </form>
       <div className="ask-suggestions">{suggestions.map((item) => <button key={item} type="button" onClick={() => void ask(item)} disabled={busy}>{item}</button>)}</div>
       {error ? <p className="ask-error" role="alert">{error}</p> : null}
-      {result ? <div className="ask-result" aria-live="polite"><div className="answer-kicker"><span className="answer-spark">✳</span>{result.mode === "ai-grounded" ? "AI ANSWER · EACH CLAIM HAS SOURCE IDS" : "RETRIEVAL ANSWER · NO MODEL CLAIMS"}</div>{result.claims?.length ? <ul className="ask-claims">{result.claims.map((claim, index) => <li key={`${claim.evidence_ids.join("-")}-${index}`}><p>{claim.text}</p><span>Source record{claim.evidence_ids.length > 1 ? "s" : ""}: {claim.evidence_ids.join(", ")}</span></li>)}</ul> : <p className="ask-answer">{result.answer}</p>}
-        {result.evidence.length ? <div className="ask-evidence"><h3>Retrieved public excerpts ({result.evidence.length})</h3><div className="ask-evidence-list">{result.evidence.map((item) => <article key={item.id}><div><b>{sourceName[item.source] ?? item.source}</b><span>{item.date ? new Date(item.date).toLocaleDateString("en-IN") : "Date not provided"}</span></div><p>“{item.excerpt}”</p><a href={item.url} target="_blank" rel="noreferrer">Open source ↗</a></article>)}</div></div> : <p className="ask-empty">No matching excerpt was retrieved. Try a broader phrase.</p>}
+      {result ? <div className="ask-result" aria-live="polite"><div className="answer-kicker"><span className="answer-spark">✳</span>{result.mode === "ai-grounded" ? "AI ANSWER · CLICKABLE SOURCE CITATIONS" : "RETRIEVAL ANSWER · NO MODEL CLAIMS"}</div>{result.claims?.length ? <ul className="ask-claims">{result.claims.map((claim, index) => <li key={`${claim.text.slice(0,32)}-${index}`}><p>{claim.text}</p><div className="claim-citations">{claim.sources.map((source, sourceIndex) => <div className="claim-citation" key={`${source.source}-${source.date}-${sourceIndex}`}><blockquote>“{source.quote}”</blockquote><span>{sourceName[source.source] ?? source.source} · {sourceDate(source.date)}</span><a href={source.url} target="_blank" rel="noreferrer">{citationLabel(source)} ↗</a></div>)}</div></li>)}</ul> : <p className="ask-answer">{result.answer}</p>}
+        {result.evidence.length ? <div className="ask-evidence"><h3>Retrieved public excerpts ({result.evidence.length})</h3><div className="ask-evidence-list">{result.evidence.map((item, index) => <article key={`${item.source}-${item.date}-${index}`}><div><b>{sourceName[item.source] ?? item.source}</b><span>{sourceDate(item.date)}</span></div><p>“{item.excerpt}”</p><a href={item.url} target="_blank" rel="noreferrer">{item.linkLabel || "Open source"} ↗</a>{item.linkKind === "listing" ? <small>App listing link; this review is not individually linked.</small> : null}</article>)}</div></div> : <p className="ask-empty">No matching excerpt was retrieved. Try a broader phrase.</p>}
       </div> : null}
       <p className="ask-foot">With a Groq key configured, the optional model summarizes retrieved excerpts. Exact excerpts and source links remain visible; unsupported answers fall back to retrieval.</p>
     </div>

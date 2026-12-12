@@ -55,11 +55,12 @@ export async function POST(request: Request) {
   if (!withinRateLimit(request)) return Response.json({ error: "This instance has reached its short-term question limit. Try again later." }, { status: 429 });
 
   const matches = retrieve(question);
-  const evidence = matches.map((item) => ({ id: item.recordId, source: item.source, date: item.date, excerpt: item.excerpt, url: item.sourceUrl }));
+  const evidence = matches.map((item) => ({ id: item.recordId, source: item.source, date: item.date, excerpt: item.excerpt, url: item.sourceUrl, linkKind: item.linkKind, linkLabel: item.linkLabel }));
+  const publicEvidence = evidence.map(({ source, date, excerpt, url, linkKind, linkLabel }) => ({ source, date, excerpt, url, linkKind, linkLabel }));
   const key = process.env.GROQ_API_KEY;
   const model = process.env.GROQ_MODEL || "qwen/qwen3.8-27b";
   if (!key || isRetentionMetric(question)) {
-    return Response.json({ answer: fallback(question, matches), evidence, mode: "retrieval" });
+    return Response.json({ answer: fallback(question, matches), evidence: publicEvidence, mode: "retrieval" });
   }
 
   try {
@@ -89,11 +90,15 @@ export async function POST(request: Request) {
         return Boolean(source && typeof item.quote === "string" && item.quote.trim() && item.quote.split(/\s+/).length <= 25 && source.excerpt.includes(item.quote));
       });
       if (!quotes.length) return [];
-      return [{ text: claim.text.trim(), evidence_ids: [...new Set(quotes.map((item) => item.id!))] }];
+      const sources = [...new Map(quotes.map((item) => {
+        const source = sourceById.get(item.id!)!;
+        return [item.id!, { source: source.source, date: source.date, quote: item.quote!, url: source.url, linkKind: source.linkKind, linkLabel: source.linkLabel }];
+      })).values()];
+      return [{ text: claim.text.trim(), sources }];
     }).slice(0, 4);
     const claimAnswer = claims.map((claim) => claim.text!.trim()).join(" ");
-    return Response.json({ answer: claimAnswer || fallback(question, matches), claims: claimAnswer ? claims : [], evidence, mode: claimAnswer ? "ai-grounded" : "retrieval" });
+    return Response.json({ answer: claimAnswer || fallback(question, matches), claims: claimAnswer ? claims : [], evidence: publicEvidence, mode: claimAnswer ? "ai-grounded" : "retrieval" });
   } catch {
-    return Response.json({ answer: fallback(question, matches), evidence, mode: "retrieval" });
+    return Response.json({ answer: fallback(question, matches), evidence: publicEvidence, mode: "retrieval" });
   }
 }
