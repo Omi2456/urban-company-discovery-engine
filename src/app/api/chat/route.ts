@@ -30,18 +30,27 @@ function retrieve(question: string) {
   const records = data.evidence as Record[];
   return records.map((record) => {
     const labels = record.labels ?? {};
-    const haystack = `${record.excerpt} ${record.source} ${Object.values(labels).flatMap((value) => typeof value === "string" ? [value] : []).join(" ")}`.toLowerCase();
+    const searchContext = [
+      labels.repeat_evidence === "explicit_repeat" ? "repeat rebook returner returning booked again came back" : "",
+      labels.repeat_evidence === "explicit_non_repeat" ? "not repeat non-returner stopped switched away did not book again" : "",
+      labels.alternative_or_workaround && labels.alternative_or_workaround !== "unknown" ? "alternative outside app local provider neighbour neighbor family friends whatsapp" : "",
+      labels.recommendation_source && labels.recommendation_source !== "unknown" ? "recommendation referral word of mouth discovery" : "",
+      labels.acquisition_channel && labels.acquisition_channel !== "unknown" ? "discovery source found the app acquisition" : "",
+    ].join(" ");
+    const haystack = `${record.excerpt} ${record.source} ${searchContext} ${Object.values(labels).flatMap((value) => typeof value === "string" ? [value] : []).join(" ")}`.toLowerCase();
     const score = terms.reduce((sum, term) => sum + (haystack.includes(term) ? 1 : 0), 0);
     return { record, score };
   }).filter((item) => item.score > 0).sort((a, b) => b.score - a.score || b.record.date.localeCompare(a.record.date)).slice(0, 8).map(({ record }) => record);
 }
 
-function isRetentionMetric(question: string) {
-  return /(90\s*[- ]?day|repeat|rebook|retention|returners?|returning|customers?.{0,25}return|book.{0,12}again)/i.test(question);
+function isBookingOutcomeMetric(question: string) {
+  const asksForMetric = /\b(rate|retention|measure|quantif|calculat|cohort|customer[- ]level|how many|what percentage)\b/i.test(question);
+  const aboutRepeatBooking = /\b(repeat|rebook|return|booking|booked|book again)\b/i.test(question);
+  return asksForMetric && aboutRepeatBooking;
 }
 
 function fallback(question: string, matches: Record[]) {
-  if (isRetentionMetric(question)) {
+  if (isBookingOutcomeMetric(question)) {
     return "Use public feedback themes to identify experience opportunities that may shape repeat booking, then connect them to 90-day booking-cohort analysis and customer interviews.";
   }
   if (!matches.length) return "Try another phrase or browse the evidence library to explore related public conversations.";
@@ -59,7 +68,7 @@ export async function POST(request: Request) {
   const publicEvidence = evidence.map(({ source, excerpt, url, linkKind, linkLabel }) => ({ source, excerpt, url, linkKind, linkLabel }));
   const key = process.env.GROQ_API_KEY;
   const model = process.env.GROQ_MODEL || "qwen/qwen3.8-27b";
-  if (!key || isRetentionMetric(question)) {
+  if (!key || isBookingOutcomeMetric(question)) {
     return Response.json({ answer: fallback(question, matches), evidence: publicEvidence, mode: "retrieval" });
   }
 
