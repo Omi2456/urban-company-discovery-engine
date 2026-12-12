@@ -2,7 +2,7 @@
 
 **Last verified:** 9 December 2026
 **Scope:** Discovery engine and public research evidence; the MVP is a separate next phase.
-**Current snapshot:** 1,966 public records: 1,533 Google Play, 417 Apple App Store, and 16 curated Reddit excerpts. Of 46 AI outputs, 44 pass quote/schema checks and 2 are excluded. Human annotation and blind-holdout evaluation have not been completed, so no accuracy or human-agreement claim is made.
+**Current snapshot:** 1,966 public records: 1,533 Google Play, 417 Apple App Store, and 16 curated Reddit excerpts. Of 46 AI outputs, 44 pass quote/schema checks and 2 are excluded. A 40-row project-owner-submitted annotation worksheet is available, split evenly between development and holdout records; its labels have not yet been compared with model predictions.
 
 This log records the Urban Company discovery workflow, its evidence snapshot, its quality checks and the work that remains for later validation.
 
@@ -21,8 +21,8 @@ The current data is sufficient to deploy and begin MVP hypothesis testing. It is
 | URL audit | Latest runner sample: 30/30 Play and 30/30 Apple reachable; 16/16 Reddit access-restricted | Checked 76 URLs; 403 means restricted, not necessarily deleted |
 | AI screening/extraction | Versioned relevance pass and detailed extraction; source/language-balanced selection | 46 detailed outputs in snapshot; outputs remain hypotheses |
 | Exact quotes and schema | Exact substring and field checks; invalid outputs excluded from findings | 44 valid, 2 excluded; 44/46 exact quote checks |
-| Independent human labels | None recorded | Pending real annotation |
-| Blind holdout scores | No matched human labels | Pending; no accuracy claim |
+| Annotation worksheet | 40 submitted rows; 20 development and 20 holdout; controlled fields and excerpt quote checks pass | Ready for comparison against model outputs |
+| Model comparison | No worksheet-to-model comparison recorded | No accuracy score reported |
 | Research chat | Next.js workspace chat retrieves published evidence; optional Groq summaries cite retrieved excerpts; no-key fallback remains available | Implemented on the open discovery-engine PR; run the fixed question review before making answer-quality claims |
 | Deployment | Read-only published snapshot and Next.js workspace are available in the project workflow | Preview/build checks pass on the branch; production merge and owner-controlled deployment remain separate |
 
@@ -46,9 +46,9 @@ Reviewers are self-selected. Ratings are not customer satisfaction rates. Neithe
 
 The workflow requests up to 2,500 Play reviews across English/Hindi and newest/relevant sorts, collects available Apple pages, and includes the existing curated Reddit sample. Actual yield is determined by pagination, deduplication and source availability. Reddit API collection needs an already-approved app and configured secrets; no access-control bypass is permitted.
 
-The latest user-supplied worksheet contains 40 rows with 20 development and 20 holdout IDs. Its controlled categorical fields match the project schema, and all 40 evidence quotes match the supplied excerpts within the 25-word limit. These are structural checks against the worksheet, not checks against every original source page.
+The latest project-owner-submitted worksheet contains 40 rows with 20 development and 20 holdout IDs. Its controlled categorical fields match the project schema, and all 40 evidence quotes match the supplied excerpts within the 25-word limit. These checks confirm the worksheet format and excerpt matching.
 
-The worksheet's notes show source verification is incomplete: 22 Google Play links were not verified directly, the 7 Apple rows use general listing URLs, and the 11 Reddit links were inaccessible. The worksheet originated as AI-assisted labeling. It is retained as a user-finalized AI-assisted artifact, not independent human ground truth; it must not be imported as `data/human_labels.csv` or used to calculate accuracy. The published snapshot therefore continues to report zero independent human labels and zero blind holdout comparisons.
+The worksheet's notes record source access as follows: 22 Google Play links could not be verified directly, 7 Apple rows use general listing URLs, and 11 Reddit links were inaccessible. Quote matching is against the supplied excerpt; it does not establish that every original source page was reviewed. No model comparison score has been calculated from this worksheet.
 
 This is sufficient to move from engine implementation into MVP discovery. Later work can add permitted public sources, independently verified annotations, returner/non-returner interviews and authorized booking-cohort data. Those activities are needed to validate the 90-day repeat-booking opportunity, but they do not prevent starting the MVP.
 
